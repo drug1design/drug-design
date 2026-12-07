@@ -1,0 +1,39 @@
+{
+  "model": "Dual-GRU DTI classifier",
+  "inputs": [
+    "SMILES",
+    "protein FASTA"
+  ],
+  "sequence_handling": "packed sequences; padding excluded from GRU state",
+  "split": "cold-protein holdout",
+  "dominant_protein_kept_in_training": true,
+  "positive_rule": "pChEMBL >= 6",
+  "negative_rule": "random unrecorded pairs; not confirmed inactive",
+  "samples": 2544,
+  "training_samples": 2000,
+  "test_samples": 544,
+  "training_positive_pairs": 1000,
+  "training_positive_cap": 1000,
+  "test_positive_pairs": 272,
+  "training_proteins": 71,
+  "held_out_proteins": 18,
+  "epochs": 2,
+  "metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.49816176470588236,
+    "precision": 0.4864864864864865,
+    "recall": 0.0661764705882353,
+    "f1": 0.11650485436893206,
+    "roc_auc": 0.4765084342560554,
+    "average_precision": 0.49675855485363973,
+    "brier_score_balanced_sample": 0.42679785727409303,
+    "probability_entropy_mean": 0.2747598728495432
+  },
+  "limitations": [
+    "The dominant EGFR target is in training; the metric measures held-out non-dominant targets.",
+    "Unrecorded pairs are not experimentally confirmed negatives.",
+    "Balanced-sample probabilities do not estimate real-world interaction prevalence.",
+    "The result is not prospective or clinical validation.",
+    "Training positives are randomly capped to 1000 for local CPU training."
+  ]
+}

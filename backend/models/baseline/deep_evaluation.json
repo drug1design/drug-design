@@ -1,0 +1,253 @@
+{
+  "model": "PyTorch MLP (research evaluation only)",
+  "feature_spec": "same RDKit Morgan 512-bit + protein amino-acid-composition/length features as random-forest baseline",
+  "split_source": "TDC DTI default random split and documented cold entity split recipe",
+  "seed": 42,
+  "fractions": [
+    0.7,
+    0.1,
+    0.2
+  ],
+  "deep_ship_gate": {
+    "minimum_rmse_improvement_fraction": 0.05,
+    "maximum_allowed_pearson_or_spearman_drop": 0.02,
+    "must_pass_splits": [
+      "random",
+      "cold_target",
+      "cold_compound"
+    ]
+  },
+  "datasets": {
+    "davis": {
+      "splits": {
+        "random": {
+          "usable_rows": {
+            "train": 18041,
+            "valid": 2577,
+            "test": 5154
+          },
+          "random_forest": {
+            "rmse": 0.6022897795886283,
+            "pearson": 0.6778377762396923,
+            "spearman": 0.5977958423386033,
+            "concordance_index": 0.8390968200068508
+          },
+          "pytorch_mlp": {
+            "rmse": 0.6948629490451912,
+            "pearson": 0.5212246775627136,
+            "spearman": 0.49243503631226937,
+            "concordance_index": 0.7758687460994993
+          },
+          "rmse_improvement_fraction_vs_rf": -0.1537020427605323,
+          "correlations_within_0_02_of_rf": false,
+          "best_epoch": 13,
+          "validation_rmse": 0.7102021826733904
+        },
+        "cold_target": {
+          "usable_rows": {
+            "train": 18020,
+            "valid": 2584,
+            "test": 5168
+          },
+          "random_forest": {
+            "rmse": 0.6765369608659563,
+            "pearson": 0.5177774280069729,
+            "spearman": 0.4609098470257399,
+            "concordance_index": 0.757186451914221
+          },
+          "pytorch_mlp": {
+            "rmse": 0.697358517910307,
+            "pearson": 0.4691246747970581,
+            "spearman": 0.44407647646892673,
+            "concordance_index": 0.7474484465398127
+          },
+          "rmse_improvement_fraction_vs_rf": -0.030776673336072403,
+          "correlations_within_0_02_of_rf": false,
+          "best_epoch": 6,
+          "validation_rmse": 0.795486811813282,
+          "rmse_drop_from_random_fraction": 0.0035914547876598757
+        },
+        "cold_compound": {
+          "usable_rows": {
+            "train": 17813,
+            "valid": 2653,
+            "test": 5306
+          },
+          "random_forest": {
+            "rmse": 0.7998960076855328,
+            "pearson": 0.18688991144727807,
+            "spearman": 0.16130374932241828,
+            "concordance_index": 0.583534141208872
+          },
+          "pytorch_mlp": {
+            "rmse": 0.8065521708983234,
+            "pearson": -0.07959602028131485,
+            "spearman": -0.0871344754077194,
+            "concordance_index": 0.45566840030688005
+          },
+          "rmse_improvement_fraction_vs_rf": -0.008321285703187785,
+          "correlations_within_0_02_of_rf": false,
+          "best_epoch": 1,
+          "validation_rmse": 0.6289305830329407,
+          "rmse_drop_from_random_fraction": 0.16073561269399095
+        }
+      },
+      "deployment_eligible": false,
+      "deployment_decision": "do not ship: failed clear-margin gate"
+    },
+    "kiba": {
+      "splits": {
+        "random": {
+          "usable_rows": {
+            "train": 82360,
+            "valid": 11766,
+            "test": 23530
+          },
+          "random_forest": {
+            "rmse": 0.5030090245103104,
+            "pearson": 0.8079812453965991,
+            "spearman": 0.8001859759654534,
+            "concordance_index": 0.8296755200273409
+          },
+          "pytorch_mlp": {
+            "rmse": 0.6414201732615804,
+            "pearson": 0.6401410698890686,
+            "spearman": 0.5672585137178401,
+            "concordance_index": 0.7183192267300432
+          },
+          "rmse_improvement_fraction_vs_rf": -0.27516633302159166,
+          "correlations_within_0_02_of_rf": false,
+          "best_epoch": 39,
+          "validation_rmse": 0.6384548086694667
+        },
+        "cold_target": {
+          "usable_rows": {
+            "train": 82325,
+            "valid": 12135,
+            "test": 23196
+          },
+          "random_forest": {
+            "rmse": 0.6766724185636219,
+            "pearson": 0.5795330158999277,
+            "spearman": 0.5180069140548108,
+            "concordance_index": 0.6977869832942578
+          },
+          "pytorch_mlp": {
+            "rmse": 0.6662311820401897,
+            "pearson": 0.5835884213447571,
+            "spearman": 0.5397711614144629,
+            "concordance_index": 0.7087721197449003
+          },
+          "rmse_improvement_fraction_vs_rf": 0.015430267640575488,
+          "correlations_within_0_02_of_rf": true,
+          "best_epoch": 15,
+          "validation_rmse": 0.6780122522594584,
+          "rmse_drop_from_random_fraction": 0.0386813664628709
+        },
+        "cold_compound": {
+          "usable_rows": {
+            "train": 82539,
+            "valid": 12023,
+            "test": 23094
+          },
+          "random_forest": {
+            "rmse": 0.5984438549064701,
+            "pearson": 0.7173998041895457,
+            "spearman": 0.7344816425312233,
+            "concordance_index": 0.7956745055256338
+          },
+          "pytorch_mlp": {
+            "rmse": 0.7902913109354909,
+            "pearson": 0.40589141845703125,
+            "spearman": 0.3599188046903913,
+            "concordance_index": 0.6317703965746304
+          },
+          "rmse_improvement_fraction_vs_rf": -0.3205772011127164,
+          "correlations_within_0_02_of_rf": false,
+          "best_epoch": 28,
+          "validation_rmse": 0.7359481357202787,
+          "rmse_drop_from_random_fraction": 0.2320961265014636
+        }
+      },
+      "deployment_eligible": false,
+      "deployment_decision": "do not ship: failed clear-margin gate"
+    },
+    "bindingdb_kd": {
+      "splits": {
+        "random": {
+          "usable_rows": {
+            "train": 36590,
+            "valid": 5227,
+            "test": 10455
+          },
+          "random_forest": {
+            "rmse": 0.8654126678311191,
+            "pearson": 0.7820398906620162,
+            "spearman": 0.7588772593887188,
+            "concordance_index": 0.8298325845291542
+          },
+          "pytorch_mlp": {
+            "rmse": 1.0069308305601998,
+            "pearson": 0.688306450843811,
+            "spearman": 0.6449539027745985,
+            "concordance_index": 0.773339799231892
+          },
+          "rmse_improvement_fraction_vs_rf": -0.1635267982426821,
+          "correlations_within_0_02_of_rf": false,
+          "best_epoch": 26,
+          "validation_rmse": 1.02200380032723
+        },
+        "cold_target": {
+          "usable_rows": {
+            "train": 36222,
+            "valid": 5908,
+            "test": 10142
+          },
+          "random_forest": {
+            "rmse": 1.1634938011983864,
+            "pearson": 0.5438358057654062,
+            "spearman": 0.5126786998265731,
+            "concordance_index": 0.7152424089621822
+          },
+          "pytorch_mlp": {
+            "rmse": 1.150042858569069,
+            "pearson": 0.559088945388794,
+            "spearman": 0.5152445336582948,
+            "concordance_index": 0.7218806546695464
+          },
+          "rmse_improvement_fraction_vs_rf": 0.011560820191274869,
+          "correlations_within_0_02_of_rf": true,
+          "best_epoch": 19,
+          "validation_rmse": 1.4049560103538323,
+          "rmse_drop_from_random_fraction": 0.14212697006133945
+        },
+        "cold_compound": {
+          "usable_rows": {
+            "train": 34700,
+            "valid": 7217,
+            "test": 10355
+          },
+          "random_forest": {
+            "rmse": 1.0354302344030772,
+            "pearson": 0.7141100214044727,
+            "spearman": 0.6691910106835367,
+            "concordance_index": 0.7774084574239079
+          },
+          "pytorch_mlp": {
+            "rmse": 1.38079134545559,
+            "pearson": 0.3119398057460785,
+            "spearman": 0.3323417300169004,
+            "concordance_index": 0.6286439770858401
+          },
+          "rmse_improvement_fraction_vs_rf": -0.3335435836984348,
+          "correlations_within_0_02_of_rf": false,
+          "best_epoch": 1,
+          "validation_rmse": 1.319623281952026,
+          "rmse_drop_from_random_fraction": 0.37128718631784774
+        }
+      },
+      "deployment_eligible": false,
+      "deployment_decision": "do not ship: failed clear-margin gate"
+    }
+  }
+}

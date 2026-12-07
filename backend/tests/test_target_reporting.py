@@ -1,0 +1,213 @@
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+from fastapi import HTTPException
+
+from app import main
+from app.config import Settings
+
+
+class TargetReportingApiTests(unittest.TestCase):
+    def setUp(self):
+        self.connection = sqlite3.connect(":memory:")
+        self.connection.row_factory = sqlite3.Row
+        self.connection.executescript(
+            """
+            CREATE TABLE proteins (
+              id INTEGER PRIMARY KEY, chembl_id TEXT, name TEXT, organism TEXT,
+              target_type TEXT, uniprot_id TEXT, pdb_id TEXT, fasta TEXT
+            );
+            CREATE TABLE compounds (
+              id INTEGER PRIMARY KEY, chembl_id TEXT, name TEXT, smiles TEXT
+            );
+            CREATE TABLE activities (
+              id INTEGER PRIMARY KEY, compound_id INTEGER, protein_id INTEGER,
+              assay_chembl_id TEXT, assay_description TEXT, assay_type TEXT,
+              standard_type TEXT, standard_value REAL, standard_units TEXT,
+              pchembl_value REAL, document_year INTEGER, document_journal TEXT
+            );
+            INSERT INTO proteins VALUES
+              (1, 'CHEMBL_REPORT', 'Report target', 'Homo sapiens', 'SINGLE PROTEIN', NULL, NULL, NULL),
+              (2, 'CHEMBL203', 'Epidermal growth factor receptor', 'Homo sapiens', 'SINGLE PROTEIN', NULL, NULL, NULL);
+            INSERT INTO compounds VALUES
+              (1, 'CHEMBL_ONE', 'One', 'C'),
+              (2, 'CHEMBL_TWO', 'Two', 'CC'),
+              (3, 'CHEMBL_THREE', 'Three', 'CCC'),
+              (4, 'CHEMBL_EXCEPTIONAL', 'Exceptional', 'CCCC'),
+              (5, 'CHEMBL_NO_PCHEMBL', 'No pChEMBL', 'CCCCC');
+            INSERT INTO activities VALUES
+              (1, 1, 1, 'A1', 'assay description', 'B', 'IC50', 10, 'nM', 9.0, 2020, 'Journal A'),
+              (2, 2, 1, 'A2', 'assay description', 'B', 'IC50', 20, 'nM', 8.0, 2020, 'Journal A'),
+              (3, 2, 1, 'A3', 'assay description', 'B', 'IC50', 15, 'nM', 8.2, 2021, 'Journal B'),
+              (4, 3, 1, 'A4', 'assay description', 'F', 'EC50', 30, 'nM', 7.0, 2022, NULL),
+              (5, 1, 2, 'A5', 'EGFR assay description', 'B', 'IC50', 25, 'nM', 7.5, 2021, 'Journal A'),
+              (6, 4, 1, 'A6', 'assay description', 'B', 'IC50', 5, 'nM', 10.5, 2022, 'Journal C'),
+              (7, 5, 1, 'A7', 'assay description', 'B', 'IC50', 10, 'nM', NULL, 2023, NULL);
+            """
+        )
+        self.database_patch = patch("app.main.db", return_value=self.connection)
+        self.database_patch.start()
+        self.addCleanup(self.database_patch.stop)
+        self.addCleanup(self.connection.close)
+
+    def test_report_supports_missing_pdb_few_compounds_and_both_languages(self):
+        english = main.target_report("CHEMBL_REPORT")
+        arabic = main.target_report("CHEMBL_REPORT", lang="ar")
+
+        self.assertIsNone(english["target"]["pdb_id"])
+        self.assertEqual(english["target"]["compound_count"], 5)
+        self.assertEqual(english["target"]["pchembl_compound_count"], 4)
+        self.assertEqual(english["target"]["activity_count"], 6)
+        self.assertEqual(english["target"]["pchembl_activity_count"], 5)
+        self.assertEqual(english["quality"]["total_scored_pairs"], 4)
+        self.assertEqual(len(english["top_compounds"]), 4)
+        self.assertEqual(english["language"], "en")
+        self.assertEqual(arabic["language"], "ar")
+        self.assertIn("تقيس درجة الثقة", arabic["limitations"][0])
+        self.assertIn("بقية السجلات لا تُقيَّم", arabic["pchembl_scope_note"])
+        self.assertIn(
+            "يجمع هدف EGFR",
+            main.target_report("CHEMBL203", lang="ar")["mutation_context_note"],
+        )
+        self.assertEqual(
+            english["top_compounds"][0]["compound_chembl_id"],
+            "CHEMBL_EXCEPTIONAL",
+        )
+        exceptional = next(
+            item for item in english["top_compounds"]
+            if item["compound_chembl_id"] == "CHEMBL_EXCEPTIONAL"
+        )
+        self.assertTrue(exceptional["exceptional_single_value"])
+        self.assertEqual(
+            [item["compound_chembl_id"] for item in english["data_gaps"]["exceptional_single_values"]],
+            ["CHEMBL_EXCEPTIONAL"],
+        )
+
+    def test_report_keeps_pchembl_order_and_scores_identical_to_existing_api(self):
+        report = main.target_report("CHEMBL_REPORT", lang="en")
+        existing = main.top_ligands("CHEMBL_REPORT", limit=15)
+
+        self.assertEqual(
+            [item["compound_chembl_id"] for item in report["top_compounds"]],
+            [item["chembl_id"] for item in existing],
+        )
+        self.assertEqual(
+            [item["pchembl_value"] for item in report["top_compounds"]],
+            [item["pchembl_value"] for item in existing],
+        )
+        self.assertEqual(
+            [item["score"] for item in report["top_compounds"]],
+            [item["evidence_confidence"]["score"] for item in existing],
+        )
+
+    def test_report_handles_missing_optional_activity_fields_and_pchembl(self):
+        connection = sqlite3.connect(":memory:")
+        connection.row_factory = sqlite3.Row
+        connection.executescript(
+            """
+            CREATE TABLE proteins (id INTEGER PRIMARY KEY, chembl_id TEXT);
+            CREATE TABLE compounds (id INTEGER PRIMARY KEY);
+            CREATE TABLE activities (
+              id INTEGER PRIMARY KEY, compound_id INTEGER, protein_id INTEGER
+            );
+            INSERT INTO proteins VALUES (1, 'CHEMBL_SPARSE');
+            INSERT INTO compounds VALUES (1);
+            INSERT INTO activities VALUES (1, 1, 1);
+            """
+        )
+        with patch("app.main.db", return_value=connection):
+            report = main.target_report("CHEMBL_SPARSE", lang="en")
+
+        self.assertEqual(report["target"]["activity_count"], 1)
+        self.assertEqual(report["target"]["compound_count"], 1)
+        self.assertEqual(report["target"]["pchembl_activity_count"], 0)
+        self.assertEqual(report["target"]["pchembl_compound_count"], 0)
+        self.assertEqual(report["top_compounds"], [])
+        self.assertEqual(report["quality"]["total_scored_pairs"], 0)
+        self.assertIsNone(report["mutation_context_note"])
+        connection.close()
+
+    def test_report_uses_recorded_chembl_metadata_and_explicit_missing_label(self):
+        with patch.object(main.settings, "chembl_version", ""), patch.object(
+            main.settings, "chembl_download_date", ""
+        ):
+            unrecorded = main.target_report("CHEMBL_REPORT")
+        self.assertIsNone(unrecorded["provenance"]["chembl_version"])
+        self.assertIsNone(unrecorded["provenance"]["chembl_download_date"])
+
+        with patch.object(main.settings, "chembl_version", "CHEMBL test version"), patch.object(
+            main.settings, "chembl_download_date", "2025-02-01"
+        ):
+            recorded = main.target_report("CHEMBL_REPORT")
+        self.assertEqual(recorded["provenance"]["chembl_version"], "CHEMBL test version")
+        self.assertEqual(recorded["provenance"]["chembl_download_date"], "2025-02-01")
+
+    def test_report_target_counts_match_database_aggregates(self):
+        report = main.target_report("CHEMBL203")
+        with main.db() as connection:
+            protein_id = connection.execute(
+                "SELECT id FROM proteins WHERE UPPER(chembl_id) = 'CHEMBL203'"
+            ).fetchone()[0]
+            counts = connection.execute(
+                """
+                SELECT COUNT(DISTINCT compound_id), COUNT(*),
+                       COUNT(DISTINCT CASE WHEN pchembl_value IS NOT NULL THEN compound_id END),
+                       SUM(CASE WHEN pchembl_value IS NOT NULL THEN 1 ELSE 0 END)
+                FROM activities WHERE protein_id = ?
+                """,
+                (protein_id,),
+            ).fetchone()
+
+        self.assertEqual(report["target"]["compound_count"], counts[0])
+        self.assertEqual(report["target"]["activity_count"], counts[1])
+        self.assertEqual(report["target"]["pchembl_compound_count"], counts[2])
+        self.assertEqual(report["target"]["pchembl_activity_count"], counts[3])
+
+    def test_tox21_is_disabled_by_default_and_can_be_enabled(self):
+        self.assertFalse(Settings(_env_file=None).ENABLE_TOX21)
+        with patch.object(main.settings, "ENABLE_TOX21", False):
+            self.assertEqual(
+                main.feature_flags(),
+                {"ENABLE_TOX21": False, "TOX21_AVAILABLE": False},
+            )
+            admet_status = main.model_status()["admet"]
+            self.assertFalse(admet_status["enabled"])
+            self.assertFalse(admet_status["available"])
+            self.assertIsNone(admet_status["type"])
+            self.assertIsNone(admet_status["metrics"])
+            self.assertIsNone(admet_status["scope"])
+            with self.assertRaises(HTTPException) as raised:
+                main.admet(main.AdmetRequest(smiles="CC"))
+        self.assertEqual(raised.exception.status_code, 404)
+        self.assertEqual(raised.exception.detail["error"], "feature_disabled")
+
+    def test_tox21_rejects_invalid_smiles(self):
+        with patch.object(main.settings, "ENABLE_TOX21", True):
+            with self.assertRaises(HTTPException) as raised:
+                main.admet(main.AdmetRequest(smiles="not-a-smiles"))
+
+        self.assertEqual(raised.exception.status_code, 422)
+        self.assertEqual(raised.exception.detail["error"], "validation_error")
+
+    def test_tox21_enabled_runtime_returns_assay_predictions(self):
+        expected = {
+            "available": True,
+            "predictions": [{"assay": "NR-AR", "assay_activity_score": 0.2}],
+        }
+        with patch.object(main.settings, "ENABLE_TOX21", True), patch(
+            "app.main.tox21_runtime_available", return_value=True
+        ), patch("run.tox21_response", return_value=expected):
+            result = main.admet(main.AdmetRequest(smiles="CC"))
+
+        self.assertEqual(result, expected)
+
+    def test_unknown_target_returns_not_found(self):
+        with self.assertRaises(HTTPException) as raised:
+            main.target_report("CHEMBL_MISSING", lang="en")
+
+        self.assertEqual(raised.exception.status_code, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

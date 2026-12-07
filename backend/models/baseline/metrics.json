@@ -1,0 +1,145 @@
+{
+  "model": "RandomForestRegressor",
+  "feature_spec": {
+    "compound": "RDKit Morgan radius=2, 512 bits",
+    "target": "20 amino-acid composition fractions + normalized log sequence length"
+  },
+  "split": {
+    "source": "TDC DTI get_split default random split recipe",
+    "seed": 42,
+    "fractions": [
+      0.7,
+      0.1,
+      0.2
+    ],
+    "implementation": "TDC create_fold-compatible pandas sampling"
+  },
+  "datasets": {
+    "davis": {
+      "dataset": "DAVIS",
+      "affinity_scale": "pKd (calculated from nM)",
+      "raw_data_rows": {
+        "train": 18041,
+        "valid": 2577,
+        "test": 5154
+      },
+      "usable_rows": {
+        "train": 18041,
+        "valid": 2577,
+        "test": 5154
+      },
+      "invalid_or_nonpositive_rows_dropped": {
+        "train": 0,
+        "valid": 0,
+        "test": 0
+      },
+      "test_metrics": {
+        "rmse": 0.6022897795886283,
+        "pearson": 0.6778377762396923,
+        "spearman": 0.5977958423386033,
+        "concordance_index": 0.8390968200068508
+      },
+      "uncertainty_calibration": {
+        "method": "validation split-calibrated random-forest tree spread",
+        "nominal_coverage": 0.9,
+        "normalized_residual_quantile": 1.2061788834661185
+      },
+      "training_unique_compounds": 68,
+      "training_unique_proteins": 379,
+      "data_sha256": "6d4c6809dcb7c5da2b91a32d594d6935b75484940bde4d18055eb5e1059262f4",
+      "model_file": "davis_random_forest.joblib",
+      "model_sha256": "e664e925cb437853ffbf7fcbf0372c393e2fa550631e92c62af8b9f01f809851",
+      "dataverse_file_id": 5219748,
+      "domain_thresholds": {
+        "compound_tanimoto_min": 0.233599454164505,
+        "compound_tanimoto_median": 0.3478260934352875,
+        "protein_composition_cosine_min": 0.9966238141059875,
+        "protein_composition_cosine_median": 0.9984679818153381,
+        "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
+      }
+    },
+    "kiba": {
+      "dataset": "KIBA",
+      "affinity_scale": "KIBA score",
+      "raw_data_rows": {
+        "train": 82360,
+        "valid": 11766,
+        "test": 23531
+      },
+      "usable_rows": {
+        "train": 82360,
+        "valid": 11766,
+        "test": 23530
+      },
+      "invalid_or_nonpositive_rows_dropped": {
+        "train": 0,
+        "valid": 0,
+        "test": 1
+      },
+      "test_metrics": {
+        "rmse": 0.5030090245103104,
+        "pearson": 0.8079812453965991,
+        "spearman": 0.8001859759654534,
+        "concordance_index": 0.8296755200273409
+      },
+      "uncertainty_calibration": {
+        "method": "validation split-calibrated random-forest tree spread",
+        "nominal_coverage": 0.9,
+        "normalized_residual_quantile": 1.4100274665807657
+      },
+      "training_unique_compounds": 2068,
+      "training_unique_proteins": 229,
+      "data_sha256": "eb77bed3ba64cc0cd07e05ff7f4b94f94a866a54cf673bb2c798cfeb0ebe2322",
+      "model_file": "kiba_random_forest.joblib",
+      "model_sha256": "1e2920a559e2cacfd5346fa0017c0417d3846481752263d701f6e8e6b2499b54",
+      "dataverse_file_id": 5255037
+    },
+    "bindingdb_kd": {
+      "dataset": "BindingDB_Kd",
+      "affinity_scale": "pKd (calculated from nM)",
+      "raw_data_rows": {
+        "train": 36592,
+        "valid": 5227,
+        "test": 10455
+      },
+      "usable_rows": {
+        "train": 36590,
+        "valid": 5227,
+        "test": 10455
+      },
+      "invalid_or_nonpositive_rows_dropped": {
+        "train": 2,
+        "valid": 0,
+        "test": 0
+      },
+      "test_metrics": {
+        "rmse": 0.8654126678311191,
+        "pearson": 0.7820398906620161,
+        "spearman": 0.7588772593887188,
+        "concordance_index": 0.8298325845291542
+      },
+      "uncertainty_calibration": {
+        "method": "validation split-calibrated random-forest tree spread",
+        "nominal_coverage": 0.9,
+        "normalized_residual_quantile": 1.9208005053871586
+      },
+      "training_unique_compounds": 8385,
+      "training_unique_proteins": 1311,
+      "data_sha256": "b72a38ae07a75d5d4c269d2776b6e62e0edde29ff7cf8a323158c08951f808d1",
+      "model_file": "bindingdb_kd_random_forest.joblib",
+      "model_sha256": "3aeb5290ebcf5a340a7f34a4148e69035b4ce69e838b01a734f94c68b8ddcd2a",
+      "dataverse_file_id": 4291555
+    }
+  },
+  "trained_on": "2026-12-07",
+  "tdc_source": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/21LKWG",
+  "tdc_dataset_docs": "https://tdcommons.ai/multi_pred_tasks/dti/",
+  "tdc_split_docs": "https://tdcommons.ai/functions/data_split/",
+  "model_parameters": {
+    "n_estimators": 100,
+    "max_depth": 26,
+    "min_samples_leaf": 2,
+    "max_features": 0.35,
+    "random_state": 42
+  }
+}

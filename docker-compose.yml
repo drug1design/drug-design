@@ -1,0 +1,51 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      API_HOST: ${API_HOST:-0.0.0.0}
+      API_PORT: 8000
+      DATABASE_URL: sqlite:///./data/dti.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      ENABLE_TOX21: ${ENABLE_TOX21:-false}
+      DEBUG: ${DEBUG:-false}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+      SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-dti_session}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-8}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      RATE_LIMIT_DEFAULT: ${RATE_LIMIT_DEFAULT:-120/minute}
+      RATE_LIMIT_AUTH: ${RATE_LIMIT_AUTH:-5/minute}
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-true}
+      BACKUP_DIR: ${BACKUP_DIR:-/app/backups}
+      BACKUP_RETENTION_COUNT: ${BACKUP_RETENTION_COUNT:-7}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CHEMBL_VERSION: ${CHEMBL_VERSION:-}
+      CHEMBL_DOWNLOAD_DATE: ${CHEMBL_DOWNLOAD_DATE:-}
+    expose:
+      - "8000"
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/backups:/app/backups
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ""
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

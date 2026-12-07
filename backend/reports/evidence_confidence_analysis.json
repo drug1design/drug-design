@@ -1,0 +1,183 @@
+{
+  "database": "D:\\IT project\\dti-platform\\backend\\data\\dti.db",
+  "total_pairs": 13137,
+  "activity_field_availability": {
+    "confidence_score": {
+      "available": false,
+      "field": "confidence_score"
+    },
+    "document_identifier": {
+      "available": false,
+      "fields_found": []
+    },
+    "publication_journal": {
+      "available": true,
+      "pairs_with_missing_journal": 3034
+    },
+    "assay_type": {
+      "available": true,
+      "pairs_with_missing_assay_type": 0
+    }
+  },
+  "independent_measurements_per_pair": [
+    {
+      "measurements": "1",
+      "pairs": 8605,
+      "percentage": 65.5
+    },
+    {
+      "measurements": "2",
+      "pairs": 2731,
+      "percentage": 20.79
+    },
+    {
+      "measurements": "3-4",
+      "pairs": 1301,
+      "percentage": 9.9
+    },
+    {
+      "measurements": "5+",
+      "pairs": 500,
+      "percentage": 3.81
+    }
+  ],
+  "zero_point_factors": {
+    "measurements": {
+      "single_measurement": 8605
+    },
+    "agreement": {
+      "single_measurement_not_evaluable": 8605,
+      "weak_or_conflicting_values": 1065
+    },
+    "sources": {
+      "one_journal_only": 9661,
+      "publication_journal_unavailable": 3034
+    },
+    "assay_type": {},
+    "confidence_score": {
+      "field_not_available_in_activities_table": 13137
+    }
+  },
+  "raw_score_histogram": [
+    {
+      "range": "0-9",
+      "pairs": 627,
+      "percentage": 4.77
+    },
+    {
+      "range": "10-19",
+      "pairs": 7985,
+      "percentage": 60.78
+    },
+    {
+      "range": "20-29",
+      "pairs": 358,
+      "percentage": 2.73
+    },
+    {
+      "range": "30-39",
+      "pairs": 732,
+      "percentage": 5.57
+    },
+    {
+      "range": "40-49",
+      "pairs": 1039,
+      "percentage": 7.91
+    },
+    {
+      "range": "50-59",
+      "pairs": 1850,
+      "percentage": 14.08
+    },
+    {
+      "range": "60-69",
+      "pairs": 439,
+      "percentage": 3.34
+    },
+    {
+      "range": "70-79",
+      "pairs": 63,
+      "percentage": 0.48
+    },
+    {
+      "range": "80-89",
+      "pairs": 44,
+      "percentage": 0.33
+    },
+    {
+      "range": "90-100",
+      "pairs": 0,
+      "percentage": 0.0
+    }
+  ],
+  "raw_score_maximum": {
+    "score": 83,
+    "pair": {
+      "compound_id": 878,
+      "protein_id": 1
+    }
+  },
+  "current_levels": {
+    "high": {
+      "pairs": 107,
+      "percentage": 0.81
+    },
+    "medium": {
+      "pairs": 3328,
+      "percentage": 25.33
+    },
+    "low": {
+      "pairs": 9702,
+      "percentage": 73.85
+    }
+  },
+  "normalized_levels": {
+    "high": {
+      "pairs": 241,
+      "percentage": 1.83
+    },
+    "medium": {
+      "pairs": 3379,
+      "percentage": 25.72
+    },
+    "low": {
+      "pairs": 9517,
+      "percentage": 72.44
+    }
+  },
+  "level_changes": {
+    "changed_pairs": 333,
+    "transitions": {
+      "medium->high": 141,
+      "low->medium": 185,
+      "high->medium": 7
+    },
+    "reason_groups": {
+      "confidence_score excluded; remaining available factors normalized": 167,
+      "High gate applied: source_unknown requires a known source": 7,
+      "confidence_score and source factor excluded; remaining available factors normalized": 159
+    }
+  },
+  "publication_journal_source_counts": {
+    "one_source": {
+      "pairs": 9661,
+      "percentage": 73.54
+    },
+    "more_than_one_source": {
+      "pairs": 442,
+      "percentage": 3.36
+    },
+    "no_source_available": {
+      "pairs": 3034,
+      "percentage": 23.1
+    }
+  },
+  "source_unknown_pairs": {
+    "pairs": 3034,
+    "percentage": 23.1
+  },
+  "single_measurement_pairs": {
+    "pairs": 8605,
+    "percentage": 65.5
+  }
+}

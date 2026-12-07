@@ -1,0 +1,4726 @@
+{
+  "selection_criteria": {
+    "minimum_pchembl_activities": 100,
+    "qualifying_limit": 500
+  },
+  "target_count": 524,
+  "target_classification_note": "The ChEMBL target endpoint does not expose a reliable pharmacological class field; no class was inferred.",
+  "targets": [
+    {
+      "target_chembl_id": "CHEMBL1075094",
+      "pref_name": "Nuclear factor erythroid 2-related factor 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 654,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075097",
+      "pref_name": "Arginase-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 591,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075101",
+      "pref_name": "Hydroxycarboxylic acid receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 322,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075104",
+      "pref_name": "Leucine-rich repeat serine/threonine-protein kinase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5682,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075115",
+      "pref_name": "Dual specificity tyrosine-phosphorylation-regulated kinase 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 333,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075126",
+      "pref_name": "Pyruvate kinase PKLR",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 888,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075132",
+      "pref_name": "Heat shock protein 75 kDa, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 173,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075138",
+      "pref_name": "Tyrosyl-DNA phosphodiesterase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 12693,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075144",
+      "pref_name": "Neuromedin-U receptor 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 184,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075145",
+      "pref_name": "Transitional endoplasmic reticulum ATPase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 723,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075152",
+      "pref_name": "Glucokinase regulatory protein",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 101,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075162",
+      "pref_name": "Uracil nucleotide/cysteinyl leukotriene receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 227,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075163",
+      "pref_name": "Serine/threonine-protein kinase haspin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 251,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075165",
+      "pref_name": "Phosphatidylinositol 3-kinase catalytic subunit type 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1047,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075167",
+      "pref_name": "Homeodomain-interacting protein kinase 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 366,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075178",
+      "pref_name": "Neuromedin-U receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 166,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075189",
+      "pref_name": "Pyruvate kinase PKM",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 13826,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075317",
+      "pref_name": "WD repeat-containing protein 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1858,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075319",
+      "pref_name": "Transient receptor potential cation channel subfamily M member 8",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 877,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075322",
+      "pref_name": "G-protein coupled receptor 55",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 736,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1075323",
+      "pref_name": "Endoplasmin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 302,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1163101",
+      "pref_name": "Serine/threonine-protein kinase/endoribonuclease IRE1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1813,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1163125",
+      "pref_name": "Bromodomain-containing protein 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 16292,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1250348",
+      "pref_name": "Myc proto-oncogene protein",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 323,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1250375",
+      "pref_name": "NADPH oxidase 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 176,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1250411",
+      "pref_name": "Short transient receptor potential channel 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 201,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1255126",
+      "pref_name": "Protein Mdm4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 598,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1255129",
+      "pref_name": "Proto-oncogene Wnt-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1205,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1255137",
+      "pref_name": "Protein Wnt-3a",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 826,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1275210",
+      "pref_name": "Stearoyl-CoA desaturase 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 242,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1275212",
+      "pref_name": "Ketohexokinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1016,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1275221",
+      "pref_name": "Protein arginine N-methyltransferase 6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 236,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1287622",
+      "pref_name": "Lethal(3)malignant brain tumor-like protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 13935,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1287623",
+      "pref_name": "Lethal(3)malignant brain tumor-like protein 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 186,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1287627",
+      "pref_name": "NADPH oxidase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 155,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1287628",
+      "pref_name": "NADPH oxidase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 224,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293194",
+      "pref_name": "Carnitine O-palmitoyltransferase 1, liver isoform",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 496,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293197",
+      "pref_name": "Acidic mammalian chitinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 214,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293222",
+      "pref_name": "Nucleotide-binding oligomerization domain-containing protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 491,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293224",
+      "pref_name": "Microtubule-associated protein tau",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 95345,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293226",
+      "pref_name": "Lysine-specific demethylase 4E",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 40074,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293227",
+      "pref_name": "Ubiquitin carboxyl-terminal hydrolase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7959,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293229",
+      "pref_name": "Nuclear receptor subfamily 4immunitygroup A member 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 263,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293230",
+      "pref_name": "Polypyrimidine tract-binding protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 310,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293232",
+      "pref_name": "Survival motor neuron protein",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 33736,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293235",
+      "pref_name": "Prelamin-A/C",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 36678,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293236",
+      "pref_name": "ATP-dependent DNA helicase Q1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5018,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293237",
+      "pref_name": "RecQ-like DNA helicase BLM",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3498,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293240",
+      "pref_name": "Plectin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 113,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293243",
+      "pref_name": "Mucolipin-3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 198,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293249",
+      "pref_name": "Krueppel-like factor 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 122,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293255",
+      "pref_name": "15-hydroxyprostaglandin dehydrogenase [NAD(+)]",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 25016,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293256",
+      "pref_name": "Thrombopoietin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 834,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293257",
+      "pref_name": "Galactokinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 751,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293266",
+      "pref_name": "Nucleotide-binding oligomerization domain-containing protein 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 540,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293267",
+      "pref_name": "G-protein coupled receptor 35",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 907,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293274",
+      "pref_name": "Eukaryotic translation initiation factor 4H",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 119,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293277",
+      "pref_name": "NPC intracellular cholesterol transporter 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 18602,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293278",
+      "pref_name": "Geminin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 309,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293286",
+      "pref_name": "Polyadenylate-binding protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 370,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293287",
+      "pref_name": "Insulin-degrading enzyme",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 263,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293289",
+      "pref_name": "Bromodomain-containing protein 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1470,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293292",
+      "pref_name": "ATP-sensitive inward rectifier potassium channel 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1729,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293293",
+      "pref_name": "Neuropeptides B/W receptor type 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 359,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293294",
+      "pref_name": "Ras-related protein Rab-9A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 21980,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293295",
+      "pref_name": "Ubiquitin carboxyl-terminal hydrolase 14",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 222,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293298",
+      "pref_name": "Peripheral myelin protein 22",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 699,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293299",
+      "pref_name": "Histone-lysine N-methyltransferase 2A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 17236,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1293316",
+      "pref_name": "Relaxin receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5384,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1613743",
+      "pref_name": "Neutrophil cytosol factor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 161,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1615381",
+      "pref_name": "Menin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 756,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1615382",
+      "pref_name": "Nuclear receptor coactivator 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 209,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1615387",
+      "pref_name": "Nuclear receptor coactivator 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 156,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1628465",
+      "pref_name": "Transient receptor potential cation channel subfamily V member 6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 109,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1628468",
+      "pref_name": "Transient receptor potential cation channel subfamily M member 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 210,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1628472",
+      "pref_name": "Relaxin-3 receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 193,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1628473",
+      "pref_name": "Relaxin-3 receptor 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 126,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1628481",
+      "pref_name": "Apelin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6152,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1681611",
+      "pref_name": "Prolactin-releasing peptide receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 372,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1697668",
+      "pref_name": "Solute carrier organic anion transporter family member 1B1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 283,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741165",
+      "pref_name": "Microphthalmia-associated transcription factor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3024,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741176",
+      "pref_name": "X-box-binding protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 584,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741179",
+      "pref_name": "DNA dC->dU-editing enzyme APOBEC-3A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 495,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741186",
+      "pref_name": "Nuclear receptor ROR-gamma",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 16639,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741189",
+      "pref_name": "FAD-linked sulfhydryl oxidase ALR",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1431,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741195",
+      "pref_name": "Enteropeptidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 565,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741200",
+      "pref_name": "Hexokinase HKDC1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 459,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741207",
+      "pref_name": "Sentrin-specific protease 8",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 695,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741208",
+      "pref_name": "NACHT, LRR and PYD domains-containing protein 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1069,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741213",
+      "pref_name": "Sentrin-specific protease 7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 900,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741215",
+      "pref_name": "Sentrin-specific protease 6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 751,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741217",
+      "pref_name": "DNA dC->dU-editing enzyme APOBEC-3G",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 966,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741220",
+      "pref_name": "Bromodomain adjacent to zinc finger domain protein 2B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 132,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1741221",
+      "pref_name": "Cysteine protease ATG4B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 479,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1743121",
+      "pref_name": "Solute carrier organic anion transporter family member 1B3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 208,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1743122",
+      "pref_name": "Solute carrier family 22 member 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 150,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1743125",
+      "pref_name": "Solute carrier family 15 member 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 119,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1743128",
+      "pref_name": "ATP-binding cassette sub-family C member 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 136,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1743183",
+      "pref_name": "Leukotriene C4 synthase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 285,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1744522",
+      "pref_name": "Endothelial PAS domain-containing protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 584,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1744525",
+      "pref_name": "Nicotinamide phosphoribosyltransferase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5641,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1764940",
+      "pref_name": "Replication protein A 70 kDa DNA-binding subunit",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 127,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1764946",
+      "pref_name": "Chromobox protein homolog 7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 172,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1770034",
+      "pref_name": "Phosphatidylinositol 5-phosphate 4-kinase type-2 gamma",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 211,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1772927",
+      "pref_name": "Serine hydroxymethyltransferase, cytosolic",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 103,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1772932",
+      "pref_name": "Mitotic checkpoint serine/threonine-protein kinase BUB1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1153,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1781",
+      "pref_name": "DNA topoisomerase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 545,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1782",
+      "pref_name": "Farnesyl pyrophosphate synthase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 780,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1783",
+      "pref_name": "Vascular endothelial growth factor A, long form",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 488,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1784",
+      "pref_name": "Glucagon-like peptide 1 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2312,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1785",
+      "pref_name": "Endothelin receptor type B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1259,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1786",
+      "pref_name": "Inositol monophosphatase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1787",
+      "pref_name": "3-oxo-5-alpha-steroid 4-dehydrogenase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 580,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1790",
+      "pref_name": "Vasopressin V2 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1263,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1792",
+      "pref_name": "Somatostatin receptor type 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1100,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1793",
+      "pref_name": "Parathyroid hormone/parathyroid hormone-related peptide receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 176,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795085",
+      "pref_name": "Ataxin-2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 183,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795087",
+      "pref_name": "Ubiquitin carboxyl-terminal hydrolase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 750,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795093",
+      "pref_name": "Apoptotic protease-activating factor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 527,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795098",
+      "pref_name": "Carboxy-terminal domain RNA polymerase II polypeptide A small phosphatase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1003,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795116",
+      "pref_name": "Protein arginine N-methyltransferase 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1526,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795117",
+      "pref_name": "Histone-lysine N-methyltransferase, H3 lysine-79 specific",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 327,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795129",
+      "pref_name": "Interleukin-6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 145,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795139",
+      "pref_name": "Transmembrane protease serine 6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 147,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795143",
+      "pref_name": "Poly(ADP-ribose) glycohydrolase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1244,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795148",
+      "pref_name": "Arginase-2, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 263,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795168",
+      "pref_name": "CDGSH iron-sulfur domain-containing protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 153,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795177",
+      "pref_name": "Histone-lysine N-methyltransferase SUV39H2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 770,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795184",
+      "pref_name": "Protein polybromo-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 176,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795185",
+      "pref_name": "Bromodomain testis-specific protein",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 514,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795186",
+      "pref_name": "Bromodomain-containing protein 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1433,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795192",
+      "pref_name": "Cyclin-dependent kinase 13",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 185,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795194",
+      "pref_name": "Phosphatidylinositol 5-phosphate 4-kinase type-2 alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 284,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1795199",
+      "pref_name": "Receptor-interacting serine/threonine-protein kinase 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 339,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1798",
+      "pref_name": "Cysteinyl leukotriene receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 276,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1800",
+      "pref_name": "Corticotropin-releasing factor receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2313,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1801",
+      "pref_name": "Plasminogen",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1139,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1803",
+      "pref_name": "Integrin alpha-L",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 112,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1804",
+      "pref_name": "Somatostatin receptor type 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1221,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1805",
+      "pref_name": "5-hydroxytryptamine receptor 1F",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 163,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1806",
+      "pref_name": "DNA topoisomerase 2-alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 460,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1807",
+      "pref_name": "Sodium/potassium-transporting ATPase subunit alpha-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 9,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1808",
+      "pref_name": "Angiotensin-converting enzyme",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 878,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1811",
+      "pref_name": "Prostaglandin E2 receptor EP1 subtype",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 967,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1812",
+      "pref_name": "Pancreatic triacylglycerol lipase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 74,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1821",
+      "pref_name": "Muscarinic acetylcholine receptor M4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2601,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1822",
+      "pref_name": "Inosine-5'-monophosphate dehydrogenase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 190,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1824",
+      "pref_name": "Receptor tyrosine-protein kinase erbB-2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3565,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1825",
+      "pref_name": "Tumor necrosis factor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2362,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1827",
+      "pref_name": "cGMP-specific 3',5'-cyclic phosphodiesterase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2577,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1828",
+      "pref_name": "DNA polymerase alpha catalytic subunit",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 83,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1829",
+      "pref_name": "Histone deacetylase 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3337,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1830",
+      "pref_name": "Ribonucleoside-diphosphate reductase large subunit",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 64,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1832",
+      "pref_name": "Calcitonin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 419,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1833",
+      "pref_name": "5-hydroxytryptamine receptor 2B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3411,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1835",
+      "pref_name": "Thromboxane-A synthase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 964,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1836",
+      "pref_name": "Prostaglandin E2 receptor EP4 subtype",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1778,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1839",
+      "pref_name": "Thyroid peroxidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 88,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1841",
+      "pref_name": "Tyrosine-protein kinase Fyn",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2146,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1842",
+      "pref_name": "Myeloid cell surface antigen CD33",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 0,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1843",
+      "pref_name": "Aromatic-L-amino-acid decarboxylase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1844",
+      "pref_name": "Macrophage colony-stimulating factor 1 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3834,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1845",
+      "pref_name": "Sodium channel protein type 1 subunit alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 979,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1846",
+      "pref_name": "Ryanodine receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 10,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1848",
+      "pref_name": "Tubulin beta-4B chain",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1850",
+      "pref_name": "D(1B) dopamine receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 514,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1851",
+      "pref_name": "Cytochrome P450 7A1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1853",
+      "pref_name": "Somatostatin receptor type 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2039,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1854",
+      "pref_name": "Lutropin-choriogonadotropic hormone receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 76,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1855",
+      "pref_name": "Gonadotropin-releasing hormone receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2817,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1856",
+      "pref_name": "3-oxo-5-alpha-steroid 4-dehydrogenase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 515,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1859",
+      "pref_name": "Voltage-dependent T-type calcium channel subunit alpha-1H",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 848,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1860",
+      "pref_name": "Thyroid hormone receptor alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 573,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1861",
+      "pref_name": "4-hydroxyphenylpyruvate dioxygenase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 113,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1862",
+      "pref_name": "Tyrosine-protein kinase ABL1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6314,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1864",
+      "pref_name": "Thrombopoietin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 281,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1865",
+      "pref_name": "Protein deacetylase HDAC6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 8930,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1867",
+      "pref_name": "Alpha-2A adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1973,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1868",
+      "pref_name": "Vascular endothelial growth factor receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1828,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1870",
+      "pref_name": "Retinoic acid receptor RXR-beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 425,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1871",
+      "pref_name": "Androgen receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5530,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1873",
+      "pref_name": "Tissue-type plasminogen activator",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 864,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1875",
+      "pref_name": "5-hydroxytryptamine receptor 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1090,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1878",
+      "pref_name": "Extracellular calcium-sensing receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 638,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1879",
+      "pref_name": "ADP/ATP translocase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1881",
+      "pref_name": "Prostaglandin E2 receptor EP2 subtype",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 964,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1882",
+      "pref_name": "Neuronal acetylcholine receptor subunit alpha-4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 123,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1886",
+      "pref_name": "ATP-sensitive inward rectifier potassium channel 11",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 100,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1889",
+      "pref_name": "Vasopressin V1a receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2153,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1892",
+      "pref_name": "Glutamate carboxypeptidase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 693,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1893",
+      "pref_name": "Synaptic vesicular amine transporter",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 149,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1898",
+      "pref_name": "5-hydroxytryptamine receptor 1B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1392,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1899",
+      "pref_name": "5-hydroxytryptamine receptor 3A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1459,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1900",
+      "pref_name": "Aldo-keto reductase family 1 member B1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1124,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1901",
+      "pref_name": "Cholecystokinin receptor type A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 880,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1902",
+      "pref_name": "Peptidyl-prolyl cis-trans isomerase FKBP1A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 821,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1903",
+      "pref_name": "Sodium- and chloride-dependent GABA transporter 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 128,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1904",
+      "pref_name": "Glutamate receptor ionotropic, NMDA 2B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2255,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1905",
+      "pref_name": "Integrin beta-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1906",
+      "pref_name": "RAF proto-oncogene serine/threonine-protein kinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4814,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1907",
+      "pref_name": "Aminopeptidase N",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 521,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1908",
+      "pref_name": "Cytochrome P450 11B1, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2162,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1908383",
+      "pref_name": "Phosphatidylinositol 4-phosphate 5-kinase type-1 gamma",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 105,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1908389",
+      "pref_name": "Mitogen-activated protein kinase kinase kinase 12",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1215,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1909484",
+      "pref_name": "Sentrin-specific protease 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 170,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1909490",
+      "pref_name": "Interleukin-1 beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 422,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1910",
+      "pref_name": "Adenosine deaminase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 258,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1913",
+      "pref_name": "Platelet-derived growth factor receptor beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2775,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1914",
+      "pref_name": "Cholinesterase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4618,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1916",
+      "pref_name": "Alpha-2C adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1499,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1917",
+      "pref_name": "Somatostatin receptor type 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 715,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1918",
+      "pref_name": "Glutamate receptor ionotropic, kainate 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 244,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1919",
+      "pref_name": "Voltage-dependent calcium channel subunit alpha-2/delta-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 873,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1921",
+      "pref_name": "Vasopressin V1b receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 975,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1926488",
+      "pref_name": "Protoporphyrinogen oxidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 175,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1926492",
+      "pref_name": "Tau-tubulin kinase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 108,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1929",
+      "pref_name": "Xanthine dehydrogenase/oxidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 851,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1932912",
+      "pref_name": "Histone acetyltransferase KAT8",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 428,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1935",
+      "pref_name": "Aldehyde dehydrogenase, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 213,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1936",
+      "pref_name": "Mast/stem cell growth factor receptor Kit",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5711,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1937",
+      "pref_name": "Histone deacetylase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3843,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1938210",
+      "pref_name": "Lysine-specific demethylase 2A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 148,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1938211",
+      "pref_name": "Lysine-specific demethylase 6B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 291,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1938212",
+      "pref_name": "Histone lysine demethylase PHF8",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 126,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1938222",
+      "pref_name": "1-phosphatidylinositol 3-phosphate 5-kinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 209,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1940",
+      "pref_name": "Voltage-dependent L-type calcium channel subunit alpha-1C",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 301,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1941",
+      "pref_name": "Histamine H2 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1018,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1942",
+      "pref_name": "Alpha-2B adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1238,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1944",
+      "pref_name": "Neprilysin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 834,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1944495",
+      "pref_name": "Proteasome subunit beta type-9",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 181,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1945",
+      "pref_name": "Melatonin receptor type 1A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1526,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1946",
+      "pref_name": "Melatonin receptor type 1B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1382,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1947",
+      "pref_name": "Thyroid hormone receptor beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6609,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1949",
+      "pref_name": "Peptidyl-prolyl cis-trans isomerase A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 536,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1950",
+      "pref_name": "Antithrombin-III",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1951",
+      "pref_name": "Amine oxidase [flavin-containing] A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4398,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1952",
+      "pref_name": "Thymidylate synthase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 874,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1955",
+      "pref_name": "Vascular endothelial growth factor receptor 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1009,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1957",
+      "pref_name": "Insulin-like growth factor 1 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3545,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1961783",
+      "pref_name": "Nuclear receptor subfamily 1 group D member 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 135,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1961790",
+      "pref_name": "COUP transcription factor 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 218,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1962",
+      "pref_name": "Gamma-aminobutyric acid receptor subunit alpha-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 384,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1963",
+      "pref_name": "Thyrotropin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 28887,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1966",
+      "pref_name": "Dihydroorotate dehydrogenase (quinone), mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2558,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1968",
+      "pref_name": "Epoxide hydrolase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 365,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1969",
+      "pref_name": "Tyrosine 3-monooxygenase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1970",
+      "pref_name": "Alcohol dehydrogenase 1A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 31,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1971",
+      "pref_name": "ATP-binding cassette sub-family C member 9",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 53,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1973",
+      "pref_name": "Tyrosinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 295,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1974",
+      "pref_name": "Receptor-type tyrosine-protein kinase FLT3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6681,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1976",
+      "pref_name": "Growth hormone receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 0,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1977",
+      "pref_name": "Vitamin D3 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 847,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1978",
+      "pref_name": "Aromatase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4477,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1980",
+      "pref_name": "Sodium channel protein type 5 subunit alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1706,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1981",
+      "pref_name": "Insulin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1085,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1983",
+      "pref_name": "5-hydroxytryptamine receptor 1D",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1779,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1985",
+      "pref_name": "Glucagon receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1772,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1987",
+      "pref_name": "Prostaglandin F2-alpha receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 612,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1991",
+      "pref_name": "Inhibitor of nuclear factor kappa-B kinase subunit beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1509,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1993",
+      "pref_name": "DNA (cytosine-5)-methyltransferase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 517,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1994",
+      "pref_name": "Mineralocorticoid receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1271,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1995",
+      "pref_name": "Prostacyclin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 516,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL1997",
+      "pref_name": "Equilibrative nucleoside transporter 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 400,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2000",
+      "pref_name": "Plasma kallikrein",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7066,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2001",
+      "pref_name": "P2Y purinoceptor 12",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1726,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2002",
+      "pref_name": "Inosine-5'-monophosphate dehydrogenase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 693,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2003",
+      "pref_name": "Retinoic acid receptor gamma",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 476,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2004",
+      "pref_name": "Retinoic acid receptor RXR-gamma",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 378,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2007",
+      "pref_name": "Platelet-derived growth factor receptor alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1193,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2007625",
+      "pref_name": "Isocitrate dehydrogenase [NADP] cytoplasmic",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 9140,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2007628",
+      "pref_name": "Tyrosine-protein phosphatase non-receptor type 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 449,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2007629",
+      "pref_name": "26S proteasome non-ATPase regulatory subunit 14",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 439,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2008",
+      "pref_name": "Retinoic acid receptor beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 506,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2009",
+      "pref_name": "Glutamate receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 413,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2010631",
+      "pref_name": "Atypical chemokine receptor 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1666,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2014",
+      "pref_name": "Nociceptin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3537,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2015",
+      "pref_name": "Glutamate receptor ionotropic, NMDA 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 151,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2016",
+      "pref_name": "Coagulation factor IX",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 974,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL202",
+      "pref_name": "Dihydrofolate reductase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1792,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2023",
+      "pref_name": "Catechol O-methyltransferase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 198,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2024",
+      "pref_name": "Follicle-stimulating hormone receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 118,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2027",
+      "pref_name": "NPC1-like intracellular cholesterol transporter 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 136,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2028",
+      "pref_name": "Somatostatin receptor type 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1117,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2029197",
+      "pref_name": "Rap guanine nucleotide exchange factor 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 142,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2029198",
+      "pref_name": "Rap guanine nucleotide exchange factor 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 115,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL203",
+      "pref_name": "Epidermal growth factor receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 21342,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2033",
+      "pref_name": "Cholesterol side-chain cleavage enzyme, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2034",
+      "pref_name": "Glucocorticoid receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6155,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2034807",
+      "pref_name": "DNA repair protein RAD51 homolog 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 178,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2035",
+      "pref_name": "Muscarinic acetylcholine receptor M5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1512,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2039",
+      "pref_name": "Amine oxidase [flavin-containing] B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6499,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL204",
+      "pref_name": "Prothrombin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6516,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2041",
+      "pref_name": "Proto-oncogene tyrosine-protein kinase receptor Ret",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 25184,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2046259",
+      "pref_name": "Kynurenine/alpha-aminoadipate aminotransferase, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 418,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2046267",
+      "pref_name": "Anoctamin-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 620,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2047",
+      "pref_name": "Bile acid receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4187,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2049",
+      "pref_name": "Oxytocin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1272,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL205",
+      "pref_name": "Carbonic anhydrase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 13051,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2052028",
+      "pref_name": "Eukaryotic initiation factor 4A-I",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 136,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2052031",
+      "pref_name": "Peptidyl-prolyl cis-trans isomerase FKBP5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 288,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2055",
+      "pref_name": "Retinoic acid receptor alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 431,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2056",
+      "pref_name": "D(1A) dopamine receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2792,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL206",
+      "pref_name": "Estrogen receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7966,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2061",
+      "pref_name": "Retinoic acid receptor RXR-alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1922,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2063",
+      "pref_name": "Ceramide glucosyltransferase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 418,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2066",
+      "pref_name": "Troponin C, slow skeletal and cardiac muscles",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 18,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2068",
+      "pref_name": "Ephrin type-A receptor 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 999,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2069",
+      "pref_name": "Thromboxane A2 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1518,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2069156",
+      "pref_name": "Kelch-like ECH-associated protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 581,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2069161",
+      "pref_name": "Probable G-protein coupled receptor 142",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 221,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL207",
+      "pref_name": "Integrin beta-3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 0,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2072",
+      "pref_name": "Sodium channel protein type 4 subunit alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 335,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2073",
+      "pref_name": "Tyrosine-protein kinase Yes",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 328,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2073663",
+      "pref_name": "Monocarboxylate transporter 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 780,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2074",
+      "pref_name": "Maltase-glucoamylase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 354,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2075",
+      "pref_name": "Peptidyl-prolyl cis-trans isomerase B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 152,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2079845",
+      "pref_name": "GTPase NRas",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 355,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2079846",
+      "pref_name": "Son of sevenless homolog 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1653,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2079849",
+      "pref_name": "Serine protease hepsin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 226,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL208",
+      "pref_name": "Progesterone receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3316,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2083",
+      "pref_name": "Fatty acid-binding protein, adipocyte",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 756,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2085",
+      "pref_name": "Macrophage migration inhibitory factor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 679,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL209",
+      "pref_name": "Serine protease 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1597,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL210",
+      "pref_name": "Beta-2 adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3285,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2104",
+      "pref_name": "P2X purinoceptor 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 433,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2107",
+      "pref_name": "C-X-C chemokine receptor type 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1476,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2108",
+      "pref_name": "Cyclin-T1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 192,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL211",
+      "pref_name": "Muscarinic acetylcholine receptor M2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3505,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2116",
+      "pref_name": "5'-AMP-activated protein kinase catalytic subunit alpha-2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 198,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL212",
+      "pref_name": "Integrin alpha-IIb",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 44,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2123",
+      "pref_name": "P2Y purinoceptor 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 230,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2127",
+      "pref_name": "Hepatic triacylglycerol lipase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 386,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL213",
+      "pref_name": "Beta-1 adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2032,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL214",
+      "pref_name": "5-hydroxytryptamine receptor 1A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 8419,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2140",
+      "pref_name": "Tryptophan 2,3-dioxygenase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1244,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2145",
+      "pref_name": "Kynurenine 3-monooxygenase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 321,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2146302",
+      "pref_name": "Glutaminase kidney isoform, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2490,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2146312",
+      "pref_name": "Bifunctional 3'-5' exonuclease/ATP-dependent helicase WRN",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 197,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2146346",
+      "pref_name": "Neurogenic locus notch homolog protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 118,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2147",
+      "pref_name": "Serine/threonine-protein kinase pim-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 8055,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2148",
+      "pref_name": "Tyrosine-protein kinase JAK3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 10824,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL215",
+      "pref_name": "Polyunsaturated fatty acid 5-lipoxygenase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3563,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2150837",
+      "pref_name": "ATPase family AAA domain-containing protein 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 367,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2150838",
+      "pref_name": "Succinate receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 126,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2157850",
+      "pref_name": "Ubiquitin carboxyl-terminal hydrolase 7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 840,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2157853",
+      "pref_name": "Ubiquitin carboxyl-terminal hydrolase 28",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 366,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL216",
+      "pref_name": "Muscarinic acetylcholine receptor M1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4091,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2163175",
+      "pref_name": "Gamma-butyrobetaine dioxygenase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 133,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2163176",
+      "pref_name": "Lysine-specific demethylase 5C",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 192,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2163182",
+      "pref_name": "NAD-dependent protein deacylase sirtuin-6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 106,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2163183",
+      "pref_name": "NAD-dependent protein deacylase sirtuin-5, mitochondrial",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 711,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2169716",
+      "pref_name": "N-lysine methyltransferase SMYD2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 222,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2169736",
+      "pref_name": "Tyrosyl-DNA phosphodiesterase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 533,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL217",
+      "pref_name": "D(2) dopamine receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 15078,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2176771",
+      "pref_name": "Complement factor D",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2040,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2176774",
+      "pref_name": "Bromodomain-containing protein 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 156,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2176777",
+      "pref_name": "Protein mono-ADP-ribosyltransferase PARP14",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 436,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2176778",
+      "pref_name": "Protein mono-ADP-ribosyltransferase PARP15",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 134,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2179",
+      "pref_name": "Lysosomal acid glucosylceramidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1919,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL218",
+      "pref_name": "Cannabinoid receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 8681,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2182",
+      "pref_name": "5-hydroxytryptamine receptor 1E",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 104,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2185",
+      "pref_name": "Aurora kinase B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3227,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2189110",
+      "pref_name": "Histone-lysine N-methyltransferase EZH2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2222,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2189117",
+      "pref_name": "Polycomb protein EED",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1294,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2189121",
+      "pref_name": "GTPase KRas",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5089,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2189127",
+      "pref_name": "Monoacylglycerol lipase ABHD6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 183,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL219",
+      "pref_name": "D(4) dopamine receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4461,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL220",
+      "pref_name": "Acetylcholinesterase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 8259,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2203",
+      "pref_name": "Motilin receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 399,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2208",
+      "pref_name": "MAP kinase-activated protein kinase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1364,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL221",
+      "pref_name": "Prostaglandin G/H synthase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2481,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2216739",
+      "pref_name": "Carnitine O-palmitoyltransferase 1, muscle isoform",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 254,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2219",
+      "pref_name": "Tyrosine-protein phosphatase non-receptor type 7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 441,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL222",
+      "pref_name": "Sodium-dependent noradrenaline transporter",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5437,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL223",
+      "pref_name": "Alpha-1D adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1717,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2231",
+      "pref_name": "Cytochrome P450 1A1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 703,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL224",
+      "pref_name": "5-hydroxytryptamine receptor 2A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 9204,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2243",
+      "pref_name": "Fatty-acid amide hydrolase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2881,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2249",
+      "pref_name": "Protein-lysine 6-oxidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 151,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL225",
+      "pref_name": "5-hydroxytryptamine receptor 2C",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5826,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2250",
+      "pref_name": "Tyrosine-protein kinase Blk",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 595,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2252",
+      "pref_name": "Dipeptidyl peptidase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2180,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL226",
+      "pref_name": "Adenosine receptor A1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6608,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2265",
+      "pref_name": "Liver carboxylesterase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 484,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL227",
+      "pref_name": "Type-1 angiotensin II receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1444,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2274",
+      "pref_name": "Sphingosine 1-phosphate receptor 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 660,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2276",
+      "pref_name": "Mitogen-activated protein kinase 8",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2272,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL228",
+      "pref_name": "Sodium-dependent serotonin transporter",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7535,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2285",
+      "pref_name": "A disintegrin and metalloproteinase with thrombospondin motifs 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1144,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2288",
+      "pref_name": "Peptidyl-prolyl cis-trans isomerase NIMA-interacting 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 661,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL229",
+      "pref_name": "Alpha-1A adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3156,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2292",
+      "pref_name": "Dual specificity tyrosine-phosphorylation-regulated kinase 1A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6834,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL230",
+      "pref_name": "Prostaglandin G/H synthase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6289,
+      "selection_basis": "activity_threshold+existing_database",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL231",
+      "pref_name": "Histamine H1 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2524,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2311243",
+      "pref_name": "D-3-phosphoglycerate dehydrogenase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1011,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2316",
+      "pref_name": "Granzyme B",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 107,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2318",
+      "pref_name": "A disintegrin and metalloproteinase with thrombospondin motifs 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 421,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2319",
+      "pref_name": "Kallikrein-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 765,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL232",
+      "pref_name": "Alpha-1B adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1786,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2321613",
+      "pref_name": "Potassium channel subfamily K member 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1364,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2321614",
+      "pref_name": "Potassium channel subfamily K member 9",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 428,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2321615",
+      "pref_name": "Potassium channel subfamily K member 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 112,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2321621",
+      "pref_name": "Ubiquitin-like modifier-activating enzyme ATG7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 460,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2321627",
+      "pref_name": "C-C chemokine receptor-like 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 165,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2321630",
+      "pref_name": "Alpha-1,6-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1584,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2321643",
+      "pref_name": "Histone-lysine N-methyltransferase SMYD3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1441,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2326",
+      "pref_name": "Carbonic anhydrase 7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2092,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2327",
+      "pref_name": "Substance-K receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1110,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL233",
+      "pref_name": "Mu-type opioid receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 11474,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2331053",
+      "pref_name": "6-phosphofructo-2-kinase/fructose-2,6-bisphosphatase 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 471,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2331064",
+      "pref_name": "Phosphatidylinositol 3,4,5-trisphosphate 5-phosphatase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 102,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2331065",
+      "pref_name": "Alpha-ketoglutarate-dependent dioxygenase FTO",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 342,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2334",
+      "pref_name": "Caspase-3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2325,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2335",
+      "pref_name": "Lysosomal Pro-X carboxypeptidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 450,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2337",
+      "pref_name": "Sodium- and chloride-dependent glycine transporter 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1140,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL234",
+      "pref_name": "D(3) dopamine receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 9936,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2343",
+      "pref_name": "Serine/threonine-protein kinase Sgk1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 915,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2345",
+      "pref_name": "Ribosomal protein S6 kinase alpha-3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1015,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2346486",
+      "pref_name": "Nicotinamide N-methyltransferase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 299,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2346488",
+      "pref_name": "Proliferating cell nuclear antigen",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 119,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2349",
+      "pref_name": "Phosphorylase b kinase gamma catalytic chain, liver/testis isoform",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 211,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL235",
+      "pref_name": "Peroxisome proliferator-activated receptor gamma",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6791,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2358",
+      "pref_name": "Casein kinase II subunit beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 191,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL236",
+      "pref_name": "Delta-type opioid receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7080,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2360",
+      "pref_name": "Hypoxanthine-guanine phosphoribosyltransferase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 214,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2362978",
+      "pref_name": "DNA repair protein RAD52 homolog",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 754,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2362979",
+      "pref_name": "SWI/SNF-related matrix-associated actin-dependent regulator of chromatin subfamily A member 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 297,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2362980",
+      "pref_name": "Paired box protein Pax-8",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1659,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL237",
+      "pref_name": "Kappa-type opioid receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 9933,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2373",
+      "pref_name": "C5a anaphylatoxin chemotactic receptor 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 987,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2378",
+      "pref_name": "M-phase inducer phosphatase 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 123,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL238",
+      "pref_name": "Sodium-dependent dopamine transporter",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5298,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2380188",
+      "pref_name": "Protein mono-ADP-ribosyltransferase TIPARP",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 718,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2382",
+      "pref_name": "Calpain-2 catalytic subunit",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 182,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2384898",
+      "pref_name": "N-arachidonyl glycine receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 106,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2386",
+      "pref_name": "Chymotrypsin-C",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 141,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL239",
+      "pref_name": "Peroxisome proliferator-activated receptor alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4257,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2392",
+      "pref_name": "DNA polymerase beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 23157,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL240",
+      "pref_name": "Voltage-gated inwardly rectifying potassium channel KCNH2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 14263,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2406899",
+      "pref_name": "Ubiquitin carboxyl-terminal hydrolase 9X",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 406,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2409",
+      "pref_name": "Bifunctional epoxide hydrolase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3399,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL241",
+      "pref_name": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 937,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2413",
+      "pref_name": "C-C chemokine receptor type 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1174,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2414",
+      "pref_name": "C-C chemokine receptor type 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 749,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2417347",
+      "pref_name": "Short transient receptor potential channel 6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 276,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL242",
+      "pref_name": "Estrogen receptor beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3433,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2424",
+      "pref_name": "Lactoylglutathione lyase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 246,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2424504",
+      "pref_name": "Lysine-specific demethylase 5A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1127,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2426",
+      "pref_name": "Casein kinase I isoform gamma-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 241,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2428",
+      "pref_name": "Myosin light chain kinase, smooth muscle",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 170,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2429708",
+      "pref_name": "Protein mono-ADP-ribosyltransferase PARP10",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 331,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2431",
+      "pref_name": "RAC-beta serine/threonine-protein kinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1750,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2434",
+      "pref_name": "C-X-C chemokine receptor type 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1380,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2439",
+      "pref_name": "Myeloperoxidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 966,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2439944",
+      "pref_name": "2-acylglycerol O-acyltransferase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 285,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL244",
+      "pref_name": "Coagulation factor X",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7525,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2443",
+      "pref_name": "Kallikrein-7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 424,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2447",
+      "pref_name": "Deoxycytidine kinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 200,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL245",
+      "pref_name": "Muscarinic acetylcholine receptor M3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3710,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL246",
+      "pref_name": "Beta-3 adrenergic receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2032,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2468",
+      "pref_name": "Death-associated protein kinase 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 456,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2473",
+      "pref_name": "Presenilin-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 194,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2474",
+      "pref_name": "Methionine aminopeptidase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 255,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2476",
+      "pref_name": "Potassium voltage-gated channel subfamily KQT member 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 103,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL248",
+      "pref_name": "Neutrophil elastase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3137,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2487",
+      "pref_name": "Amyloid-beta precursor protein",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2424,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL249",
+      "pref_name": "Substance-P receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3280,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2492",
+      "pref_name": "Neuronal acetylcholine receptor subunit alpha-7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2020,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2493",
+      "pref_name": "Calcium/calmodulin-dependent protein kinase type 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 128,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL250",
+      "pref_name": "Platelet-activating factor receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 476,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2506",
+      "pref_name": "Phosphatidylinositol 3-kinase regulatory subunit alpha",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 164,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2508",
+      "pref_name": "Cyclin-dependent kinase 6",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1053,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL251",
+      "pref_name": "Adenosine receptor A2a",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 8818,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2514",
+      "pref_name": "Neurotensin receptor type 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 175,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2518",
+      "pref_name": "Bifunctional purine biosynthesis protein ATIC",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 107,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL252",
+      "pref_name": "Endothelin-1 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1869,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2524",
+      "pref_name": "Alpha-galactosidase A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3000,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2525",
+      "pref_name": "Beta-secretase 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3181,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2527",
+      "pref_name": "Serine/threonine-protein kinase Chk2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 951,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL253",
+      "pref_name": "Cannabinoid receptor 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 10953,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2531",
+      "pref_name": "P2X purinoceptor 2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 872,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2534",
+      "pref_name": "3-phosphoinositide-dependent protein kinase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1476,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2535",
+      "pref_name": "Solute carrier family 2, facilitated glucose transporter member 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 830,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2536",
+      "pref_name": "Phospholipase D1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 239,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL254",
+      "pref_name": "3',5'-cyclic-AMP phosphodiesterase 4A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1197,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2543",
+      "pref_name": "Casein kinase I isoform gamma-2",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 310,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL255",
+      "pref_name": "Adenosine receptor A2b",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 4122,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2553",
+      "pref_name": "Ribosomal protein S6 kinase alpha-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 272,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2558",
+      "pref_name": "Death-associated protein kinase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 100,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL256",
+      "pref_name": "Adenosine receptor A3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7632,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2563",
+      "pref_name": "Histone deacetylase 5",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 670,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2568",
+      "pref_name": "Glycogen phosphorylase, liver form",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 715,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2569",
+      "pref_name": "Microsomal triglyceride transfer protein large subunit",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 189,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL258",
+      "pref_name": "Tyrosine-protein kinase Lck",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2999,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2581",
+      "pref_name": "Cathepsin D",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2369,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL259",
+      "pref_name": "Melanocortin receptor 4",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5614,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2593",
+      "pref_name": "Glycylpeptide N-tetradecanoyltransferase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 473,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2595",
+      "pref_name": "Serine/threonine-protein kinase D3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 559,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2598",
+      "pref_name": "Protein kinase C iota type",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 633,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2599",
+      "pref_name": "Tyrosine-protein kinase SYK",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7163,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL260",
+      "pref_name": "Mitogen-activated protein kinase 14",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 7043,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2608",
+      "pref_name": "Lysosomal alpha-glucosidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 35152,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL261",
+      "pref_name": "Carbonic anhydrase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 10922,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2611",
+      "pref_name": "Furin",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 560,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2617",
+      "pref_name": "Tryptase beta-1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 235,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL262",
+      "pref_name": "Glycogen synthase kinase-3 beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 8175,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2632",
+      "pref_name": "HLA class I histocompatibility antigen, A alpha chain",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 161,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2634",
+      "pref_name": "Tyrosine-protein kinase CSK",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 191,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2635",
+      "pref_name": "Dual specificity protein phosphatase 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 686,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2637",
+      "pref_name": "Mitogen-activated protein kinase 10",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 1965,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL264",
+      "pref_name": "Histamine H3 receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 6574,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2652",
+      "pref_name": "cGMP-dependent 3',5'-cyclic phosphodiesterase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 3789,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2664",
+      "pref_name": "Adenosylhomocysteinase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 267,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL267",
+      "pref_name": "Proto-oncogene tyrosine-protein kinase Src",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 5567,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL268",
+      "pref_name": "Cathepsin K",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2715,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2689",
+      "pref_name": "Macrophage-stimulating protein receptor",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 383,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2693",
+      "pref_name": "Leucyl-cystinyl aminopeptidase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 692,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2695",
+      "pref_name": "Focal adhesion kinase 1",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 2621,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2706",
+      "pref_name": "Receptor-type tyrosine-protein phosphatase beta",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 540,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2708",
+      "pref_name": "Mitogen-activated protein kinase kinase kinase 11",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 315,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2716",
+      "pref_name": "Histone deacetylase 7",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 548,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2717",
+      "pref_name": "Dual 3',5'-cyclic-AMP and -GMP phosphodiesterase 11A",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 279,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL2721",
+      "pref_name": "Excitatory amino acid transporter 3",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 208,
+      "selection_basis": "activity_threshold",
+      "pharmacological_class": null
+    },
+    {
+      "target_chembl_id": "CHEMBL402",
+      "pref_name": "3-hydroxy-3-methylglutaryl-coenzyme A reductase",
+      "organism": "Homo sapiens",
+      "target_type": "SINGLE PROTEIN",
+      "pchembl_activity_count": 367,
+      "selection_basis": "existing_database_retained",
+      "pharmacological_class": null
+    }
+  ]
+}

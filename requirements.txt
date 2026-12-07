@@ -1,0 +1,5 @@
+pytdc
+rdkit
+pandas
+numpy
+scikit-learn

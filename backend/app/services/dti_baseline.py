@@ -1,0 +1,141 @@
+﻿from __future__ import annotations
+
+import json
+import hashlib
+import math
+from functools import lru_cache
+from pathlib import Path
+
+import joblib
+import numpy as np
+from rdkit import Chem, DataStructs
+from rdkit.Chem import rdFingerprintGenerator
+
+ROOT = Path(__file__).resolve().parents[2]
+MODEL_DIR = ROOT / "models" / "baseline"
+METRICS_PATH = MODEL_DIR / "metrics.json"
+AA = "ACDEFGHIKLMNPQRSTVWY"
+_GENERATOR = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=512)
+
+
+def _protein_encoding(sequence: str):
+    clean = "".join(char for char in str(sequence).upper() if char in AA)
+    if not clean:
+        return None
+    counts = np.fromiter((clean.count(aa) for aa in AA), dtype=np.float32)
+    counts /= len(clean)
+    return np.concatenate((counts, np.array([math.log1p(len(clean)) / 10], dtype=np.float32)))
+
+
+def _fingerprint(smiles: str):
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return None
+    arr = np.zeros((512,), dtype=np.uint8)
+    DataStructs.ConvertToNumpyArray(_GENERATOR.GetFingerprint(mol), arr)
+    return arr
+
+
+def _max_tanimoto(query: np.ndarray, training: np.ndarray) -> float:
+    q = query.astype(np.int32)
+    train = training.astype(np.int32)
+    intersection = train @ q
+    union = train.sum(axis=1) + q.sum() - intersection
+    similarity = np.divide(intersection, union, out=np.zeros_like(intersection, dtype=np.float32), where=union > 0)
+    return float(similarity.max(initial=0))
+
+
+def _max_cosine(query: np.ndarray, training: np.ndarray) -> float:
+    qnorm = float(np.linalg.norm(query))
+    norms = np.linalg.norm(training, axis=1)
+    if not qnorm:
+        return 0.0
+    sims = training @ query / np.maximum(norms * qnorm, 1e-12)
+    return float(np.clip(sims.max(initial=0), -1.0, 1.0))
+
+
+def _domain_thresholds(bundle):
+    if bundle.get("domain_thresholds") and "compound_tanimoto_median" in bundle["domain_thresholds"]:
+        return bundle["domain_thresholds"]
+    fps = np.unique(bundle["train_fingerprints"], axis=0)
+    profiles = np.unique(bundle["train_protein_profiles"], axis=0)
+    rng = np.random.default_rng(42)
+    fp_sample = fps[rng.choice(len(fps), min(512, len(fps)), replace=False)].astype(np.int32)
+    fp_train = fps.astype(np.int32)
+    fp_inter = fp_sample @ fp_train.T
+    fp_union = fp_sample.sum(axis=1)[:, None] + fp_train.sum(axis=1)[None, :] - fp_inter
+    fp_sims = np.divide(fp_inter, fp_union, out=np.zeros_like(fp_inter, dtype=np.float32), where=fp_union > 0)
+    # The sampled queries are members of the training set; remove self-similarity.
+    for i, query in enumerate(fp_sample):
+        same = np.flatnonzero(np.all(fp_train == query, axis=1))
+        if len(same): fp_sims[i, same[0]] = -1
+    fp_nearest = fp_sims.max(axis=1)
+    p_train = profiles.astype(np.float32)
+    p_norm = np.linalg.norm(p_train, axis=1)
+    p_sims = p_train @ p_train.T / np.maximum(p_norm[:, None] * p_norm[None, :], 1e-12)
+    np.fill_diagonal(p_sims, -1)
+    protein_nearest = p_sims.max(axis=1) if len(p_sims) > 1 else np.array([0.0])
+    thresholds = {
+        "compound_tanimoto_min": float(np.quantile(fp_nearest, .05)),
+        "compound_tanimoto_median": float(np.quantile(fp_nearest, .50)),
+        "protein_composition_cosine_min": float(np.quantile(protein_nearest, .05)),
+        "protein_composition_cosine_median": float(np.quantile(protein_nearest, .50)),
+        "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities",
+    }
+    bundle["domain_thresholds"] = thresholds
+    model_path = MODEL_DIR / f"{bundle['dataset']}_random_forest.joblib"
+    joblib.dump(bundle, model_path, compress=3)
+    if METRICS_PATH.is_file():
+        report = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+        report["datasets"][bundle["dataset"]]["domain_thresholds"] = thresholds
+        report["datasets"][bundle["dataset"]]["model_sha256"] = hashlib.sha256(model_path.read_bytes()).hexdigest()
+        METRICS_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return thresholds
+
+
+@lru_cache(maxsize=3)
+def load_bundle(dataset: str):
+    if dataset not in {"davis", "kiba", "bindingdb_kd"}:
+        raise ValueError("Unknown baseline dataset.")
+    path = MODEL_DIR / f"{dataset}_random_forest.joblib"
+    if not path.is_file():
+        raise FileNotFoundError(f"No trained baseline is available for {dataset}.")
+    bundle = joblib.load(path)
+    _domain_thresholds(bundle)
+    return bundle
+
+
+def baseline_status():
+    if not METRICS_PATH.is_file():
+        return {"available": False, "datasets": {}}
+    return {"available": True, **json.loads(METRICS_PATH.read_text(encoding="utf-8"))}
+
+
+def predict(dataset: str, sequence: str, smiles_values: list[str]):
+    bundle = load_bundle(dataset)
+    model = bundle["model"]
+    thresholds = bundle["domain_thresholds"]
+    protein = _protein_encoding(sequence)
+    if protein is None:
+        raise ValueError("Target sequence contains no standard amino-acid residues.")
+    rows = []
+    for idx, smiles in enumerate(smiles_values, start=1):
+        fp = _fingerprint(smiles)
+        if fp is None:
+            rows.append({"input": smiles, "valid": False, "error": "RDKit could not parse this SMILES.", "prediction": None, "uncertainty": {"status": "not computed"}})
+            continue
+        compound_similarity = _max_tanimoto(fp, bundle["train_fingerprints"])
+        protein_similarity = _max_cosine(protein, bundle["train_protein_profiles"])
+        far = compound_similarity < thresholds["compound_tanimoto_min"] or protein_similarity < thresholds["protein_composition_cosine_min"]
+        domain = {"status": "outside" if far else "inside", "nearest_training_compound_tanimoto": compound_similarity, "nearest_training_target_composition_cosine": protein_similarity, "thresholds": thresholds}
+        if far:
+            rows.append({"input": smiles, "valid": True, "prediction": None, "affinity_scale": bundle["affinity_scale"], "confidence": "low", "confidence_basis": "nearest-neighbor support relative to the training-set distribution", "applicability_domain": domain, "uncertainty": {"status": "not estimated: query is outside the training applicability domain", "method": "nearest-neighbor domain check"}})
+            continue
+        X = np.concatenate((fp.astype(np.float32), protein))[None, :]
+        tree_values = np.fromiter((float(tree.predict(X)[0]) for tree in model.estimators_), dtype=np.float64)
+        mean = float(tree_values.mean())
+        spread = float(tree_values.std(ddof=1)) if len(tree_values) > 1 else 0.0
+        radius = max(spread * float(bundle["conformal_q90"]), 1e-6)
+        confidence = "high" if compound_similarity >= thresholds["compound_tanimoto_median"] and protein_similarity >= thresholds["protein_composition_cosine_median"] else "medium"
+        rows.append({"input": smiles, "valid": True, "prediction": mean, "affinity_scale": bundle["affinity_scale"], "confidence": confidence, "confidence_basis": "nearest-neighbor support relative to the training-set distribution", "applicability_domain": domain, "uncertainty": {"method": "validation-calibrated 90% split-conformal interval using random-forest tree spread", "nominal_coverage": 0.90, "lower": mean - radius, "upper": mean + radius, "half_width": radius}})
+    return {"dataset": bundle["dataset"], "affinity_scale": bundle["affinity_scale"], "feature_spec": bundle["feature_spec"], "results": rows}

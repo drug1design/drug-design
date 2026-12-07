@@ -1,0 +1,52 @@
+{
+  "model": "Hashed character n-gram logistic regression",
+  "representation": "SMILES and protein FASTA character 2-4 grams",
+  "split": "cold-protein holdout",
+  "seed": 42,
+  "epochs": 12,
+  "positive_rule": "pChEMBL >= 6",
+  "negative_rule": "random unrecorded pairs; not confirmed inactive",
+  "training_samples": 1712,
+  "validation_samples": 330,
+  "test_samples": 17818,
+  "training_positive_pairs": 856,
+  "validation_positive_pairs": 165,
+  "test_positive_pairs": 8909,
+  "training_proteins": 59,
+  "validation_proteins": 11,
+  "held_out_proteins": 19,
+  "dominant_protein_id": 1,
+  "dominant_protein_positive_share": 0.870896273917422,
+  "dominant_protein_in_test": true,
+  "test_positive_by_protein": {
+    "1": 8648,
+    "92": 25,
+    "56": 24,
+    "38": 23,
+    "48": 22,
+    "51": 21,
+    "82": 18,
+    "69": 17,
+    "54": 16,
+    "2": 15
+  },
+  "decision_threshold": 0.4182303249835968,
+  "balanced_sampling": true,
+  "metrics": {
+    "threshold": 0.4182303249835968,
+    "accuracy": 0.4398922437984061,
+    "precision": 0.333021515434986,
+    "recall": 0.11987877427320687,
+    "f1": 0.17629580719709473,
+    "roc_auc": 0.463630990546701,
+    "average_precision": 0.44345049234088696,
+    "brier_score_balanced_sample": 0.3510985446501309,
+    "probability_entropy_mean": 0.515141505251791
+  },
+  "limitations": [
+    "Unrecorded pairs are not experimentally confirmed negatives.",
+    "Balanced-sample probabilities do not estimate real-world interaction prevalence.",
+    "Cold-protein results do not replace prospective experimental validation.",
+    "Hashed character features are a baseline, not chemistry-aware molecular fingerprints."
+  ]
+}

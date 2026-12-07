@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r backend/requirements.txt
+      - run: python -m compileall backend/app backend/scripts backend/run.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: npm
+          cache-dependency-path: dti-platform/frontend/package-lock.json
+      - run: npm ci
+        working-directory: dti-platform/frontend
+      - run: npm test
+        working-directory: dti-platform/frontend
+      - run: npm run build
+        working-directory: dti-platform/frontend
