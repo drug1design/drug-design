@@ -1,8 +1,8 @@
-/* Overview screen. Mock data at the top; swap for your /api/stats and /api/activity. */
+/* Dataset summary, measured activity and live PDB structure metadata. */
 
 import React, { useEffect, useState } from "react";
 import { Stats, Bar, KV } from "../components/ui.jsx";
-import { ProteinArt } from "../components/Art.jsx";
+import Viewer from "../components/Viewer.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
@@ -12,6 +12,9 @@ function Overview({ onNavigate }) {
   const [stats, setStats] = useState(null);
   const [latest, setLatest] = useState([]);
   const [topTargets, setTopTargets] = useState([]);
+  const [structureMetadata, setStructureMetadata] = useState(null);
+  const [structureLoading, setStructureLoading] = useState(false);
+  const [structureError, setStructureError] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -27,11 +30,50 @@ function Overview({ onNavigate }) {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+  const structureTarget = topTargets.find((target) => target.chembl_id === "CHEMBL203" && target.pdb_id)
+    || topTargets.find((target) => target.pdb_id)
+    || null;
+  const structurePdbId = structureTarget?.pdb_id || "";
+  useEffect(() => {
+    if (!structurePdbId) {
+      setStructureMetadata(null);
+      setStructureError("");
+      setStructureLoading(false);
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    setStructureMetadata(null);
+    setStructureError("");
+    setStructureLoading(true);
+    fetch(`https://data.rcsb.org/rest/v1/core/entry/${encodeURIComponent(structurePdbId)}`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`RCSB request failed (${response.status}).`);
+        return response.json();
+      })
+      .then((entry) => {
+        if (entry?.entry?.id !== structurePdbId.toUpperCase()) {
+          throw new Error(`RCSB returned unexpected structure metadata for ${structurePdbId}.`);
+        }
+        setStructureMetadata({
+          title: entry.struct?.title || "",
+          resolution: entry.rcsb_entry_info?.resolution_combined?.[0] ?? null,
+        });
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") setStructureError(err.message || "Unable to load structure metadata from RCSB.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setStructureLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [structurePdbId]);
   const maxActivityCount = Math.max(1, ...topTargets.map((target) => Number(target.activity_count) || 0));
   return (
     <>
-      <h1 className="dd-h1">AI-guided drug–target screening</h1>
-      <p className="dd-sub">Machine learning and deep learning models rank compounds against a protein target with calibrated confidence and evidence from ChEMBL.</p>
+      <h1 className="dd-h1">Drug–target evidence and affinity analysis</h1>
+      <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
       <div className="dd-head-actions">
         <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}>Start screening</button>
         <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}>Browse bioactivity</button>
@@ -72,7 +114,7 @@ function Overview({ onNavigate }) {
                     <td className="is-num is-strong">{score(row.pchembl_value)}</td>
                   </tr>
                 ))}
-                {!loading && !error && latest.length === 0 && <tr><td colSpan="4">—</td></tr>}
+                {!loading && !error && latest.length === 0 && <tr><td colSpan="4">No measured bioactivity records are available.</td></tr>}
               </tbody>
             </table>
             </div>
@@ -97,16 +139,32 @@ function Overview({ onNavigate }) {
 
         <section className="dd-card">
           <div className="dd-card-head"><span className="dd-card-title">Structure</span></div>
-          <ProteinArt seed={4} height={150} />
+          {structureTarget?.pdb_id
+            ? <Viewer
+                pdbId={structureTarget.pdb_id}
+                title={`${structureTarget.name || structureTarget.chembl_id} structure from PDB ${structureTarget.pdb_id}`}
+                compact
+                className="dd-overview-structure-viewer"
+              />
+            : <p className="dd-tiny">{loading ? "Loading target structure..." : "No target with a PDB structure is available."}</p>}
+          {structureError && <p className="dd-overview-structure-error">{structureError}</p>}
           <div style={{ marginTop: 14 }}>
             <KV rows={[
-              { k: "Target", v: "EGFR" },
-              { k: "Resolution", v: "2.6 Å" },
-              { k: "Ligand", v: "Erlotinib" },
-              { k: "PDB", v: "1M17" },
-              { k: "Source", v: "RCSB" },
+              { k: "Target", v: structureTarget?.name || structureTarget?.chembl_id || "—" },
+              {
+                k: "Resolution",
+                v: structureLoading ? "Loading..." : structureMetadata?.resolution != null ? `${structureMetadata.resolution} Å` : structureMetadata ? "Not reported" : "—",
+              },
+              { k: "PDB", v: structureTarget?.pdb_id || "—" },
+              {
+                k: "Source",
+                v: structureTarget?.pdb_id
+                  ? <a href={`https://www.rcsb.org/structure/${encodeURIComponent(structureTarget.pdb_id)}`} target="_blank" rel="noreferrer">RCSB PDB ↗</a>
+                  : "—",
+              },
             ]} />
           </div>
+          {structureMetadata?.title && <p className="dd-overview-structure-title">{structureMetadata.title}</p>}
         </section>
       </div>
     </>

@@ -1,38 +1,64 @@
 import React, { useState } from "react";
 import { IconChevron } from "../components/Icons.jsx";
+import { BASE } from "../api.js";
 
 const ENDPOINTS = [
-  { method: "POST", path: "/api/baseline/predict", title: "ML screen", description: "Served RandomForest affinity predictions for SMILES + protein sequence", body: `{ "dataset": "davis", "target_sequence": "MKK...", "smiles": ["CCO", "CC(=O)Oc1ccccc1C(=O)O"] }` },
-  { method: "GET", path: "/api/model/status", title: "Model status", description: "Availability and cold-protein metrics for the served AI / ML stack", body: `{ "available": true, "type": "Davis RandomForest DTI regressor", "cold_protein_ci": 0.783 }` },
-  { method: "POST", path: "/api/predict", title: "Predict", description: "Rank compounds against a target", body: `{ "input_type": "protein", "value": "CHEMBL203", "top_n": 20 }` },
-  { method: "POST", path: "/api/batch-predict", title: "/v1/screen", description: "Run a compound library against a target", body: `{ "compounds": ["CHEMBL25", "CHEMBL553"], "protein": "CHEMBL203", "top_n": 20 }` },
-  { method: "POST", path: "/api/admet", title: "/v1/admet", description: "ADMET and Lipinski descriptors for a SMILES", body: `{ "smiles": "COc1ccccc1" }` },
-  { method: "GET", path: "/api/proteins", title: "/v1/targets", description: "List the target index", body: `{ "total": 126, "limit": 20, "offset": 0, "items": [] }` },
-  { method: "GET", path: "/api/proteins/{id}", title: "/v1/targets/{uniprot}", description: "One target with sequence metadata", body: `{ "chembl_id": "CHEMBL203", "uniprot_id": "P00533" }` },
-  { method: "GET", path: "/api/compounds", title: "/v1/compounds/{chembl}", description: "One compound with descriptors", body: `{ "chembl_id": "CHEMBL25", "molecular_weight": 180.16 }` },
-  { method: "GET", path: "/api/activities", title: "/v1/bioactivity", description: "Measured activity records", body: `{ "total": 100558, "limit": 20, "offset": 0, "items": [] }` },
+  { path: "/health", title: "Health", description: "Current API health status." },
+  { path: "/stats", title: "Dataset statistics", description: "Counts from the configured local dataset." },
+  { path: "/model/status", title: "Served model status", description: "Availability and evaluation metadata for the active DTI model." },
+  { path: "/baseline/status", title: "Baseline model status", description: "Available affinity datasets and benchmark metadata." },
+  { path: "/proteins?limit=5", title: "Protein targets", description: "First five protein targets and their linked PDB identifiers." },
+  { path: "/compounds?limit=5", title: "Compounds", description: "First five compound records with available ChEMBL properties." },
+  { path: "/activities?limit=5", title: "Bioactivity records", description: "First five measured activity records." },
 ];
 
 function ApiReference() {
   const [selected, setSelected] = useState(0);
+  const [response, setResponse] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const endpoint = ENDPOINTS[selected];
+
+  const runRequest = async () => {
+    setLoading(true);
+    setError("");
+    setResponse(null);
+    try {
+      const result = await fetch(`${BASE.replace(/\/$/, "")}${endpoint.path}`);
+      const text = await result.text();
+      let body;
+      try { body = text ? JSON.parse(text) : null; } catch { body = text; }
+      setResponse({ status: result.status, body });
+    } catch (err) {
+      setError(err.message || "Request failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const selectEndpoint = (index) => {
+    setSelected(index);
+    setResponse(null);
+    setError("");
+  };
+
   return (
     <>
-      <h1 className="dd-h1">API reference</h1>
-      <p className="dd-sub">REST endpoints for targets, compounds, bioactivity, ML screening, model status and ADMET — JSON in, JSON out.</p>
+      <h1 className="dd-h1">Live API explorer</h1>
+      <p className="dd-sub">Select a read endpoint and run it against the API configured for this application. Responses below are fetched live, not example payloads.</p>
 
       <div className="dd-split dd-mt24" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.02fr)" }}>
         <div className="dd-stack">
           {ENDPOINTS.map((item, index) => (
             <button
               type="button"
-              key={`${item.method}-${item.path}`}
-              className="dd-endpoint"
-              onClick={() => setSelected(index)}
+              key={item.path}
+              className={"dd-endpoint" + (selected === index ? " is-selected" : "")}
+              onClick={() => selectEndpoint(index)}
             >
-              <span className={"dd-method" + (item.method === "GET" ? " is-get" : "")}>{item.method}</span>
+              <span className="dd-method is-get">GET</span>
               <span>
-                <span className="dd-endpoint-path">{item.path}</span>
+                <span className="dd-endpoint-path">{BASE.replace(/\/$/, "")}{item.path}</span>
                 <span className="dd-endpoint-desc">{item.description}</span>
               </span>
               <IconChevron />
@@ -42,14 +68,19 @@ function ApiReference() {
 
         <section className="dd-code">
           <div className="dd-code-head">
-            <span className="dd-endpoint-path">{endpoint.method.toLowerCase()} {endpoint.path}</span>
-            <span className="dd-code-status">200 OK</span>
+            <span className="dd-endpoint-path">GET {BASE.replace(/\/$/, "")}{endpoint.path}</span>
+            <span className={`dd-code-status ${response ? response.status >= 200 && response.status < 300 ? "is-success" : "is-error" : "is-pending"}`}>
+              {loading ? "Requesting..." : response ? `HTTP ${response.status}` : "Not run"}
+            </span>
           </div>
-          <pre>{endpoint.body}</pre>
-          <div style={{ borderTop: "1px solid rgba(255,255,255,.07)", padding: "14px 18px", color: "#9fb2ac", fontSize: 10 }}>
-            <div><b style={{ color: "#dfe9e6" }}>Base URL</b><span style={{ float: "right" }}>http://127.0.0.1:8000</span></div>
-            <div style={{ marginTop: 8 }}><b style={{ color: "#dfe9e6" }}>Rate limit</b><span style={{ float: "right" }}>120 requests / minute</span></div>
-          </div>
+          <p className="dd-api-description">{endpoint.title}: {endpoint.description}</p>
+          <button type="button" className="dd-btn dd-btn-primary" onClick={runRequest} disabled={loading}>
+            {loading ? "Requesting..." : "Run GET request"}
+          </button>
+          {error && <p className="dd-api-error" role="alert">{error}</p>}
+          {response && <pre>{JSON.stringify(response.body, null, 2)}</pre>}
+          {!response && !error && !loading && <p className="dd-api-empty">No request has been run yet.</p>}
+          <div className="dd-api-base"><b>Configured API base</b><code>{BASE}</code></div>
         </section>
       </div>
     </>

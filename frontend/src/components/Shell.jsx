@@ -1,7 +1,6 @@
 /* App shell: sidebar, breadcrumb bar, footer. */
 
 import React from "react";
-import { NetworkBackdrop } from "./Art.jsx";
 import { IconGrid, IconFunnel, IconTarget, IconHex, IconPulse, IconFlask, IconChart, IconCode } from "./Icons.jsx";
 
 const NAV = [
@@ -20,13 +19,18 @@ function Shell({ page, onNavigate, children }) {
   const current = NAV.find((n) => n.id === page) || NAV[0];
   return (
     <div className="dd-app">
-      <NetworkBackdrop />
+      <div className="dd-background" aria-hidden="true">
+        <span className="dd-background-wash dd-background-wash-one" />
+        <span className="dd-background-wash dd-background-wash-two" />
+        <span className="dd-background-wash dd-background-wash-three" />
+        <span className="dd-background-grid" />
+      </div>
       <aside className="dd-sidebar">
         <div className="dd-logo">
           <div className="dd-logo-mark">DD</div>
           <div>
             <div className="dd-logo-name">Drug Design</div>
-            <div className="dd-logo-sub">AI · ML · DL platform</div>
+            <div className="dd-logo-sub">Drug–target research</div>
           </div>
         </div>
         <nav className="dd-nav">
@@ -43,8 +47,8 @@ function Shell({ page, onNavigate, children }) {
           ))}
         </nav>
         <div className="dd-sidebar-foot">
-          AI screening · ML baselines · DL models<br />
-          ChEMBL 37 · UniProt · PDB · Research use only
+          ChEMBL 37 · UniProt · RCSB PDB<br />
+          Research use only
         </div>
       </aside>
 
@@ -53,15 +57,11 @@ function Shell({ page, onNavigate, children }) {
           <div className="dd-crumbs">
             <span>Workspace</span><i>/</i><b>{current.label}</b>
           </div>
-          <div className="dd-top-tags" aria-label="Capability tags">
-            <span>AI</span><span>ML</span><span>DL</span>
-          </div>
-          <button type="button" className="dd-lang">EN</button>
         </header>
         <div className="dd-page">{children}</div>
         <footer className="dd-footer">
           <span>Research use only, not for clinical decisions.</span>
-          <span>Drug Design · AI / ML / DL · ChEMBL 37 · CC BY-SA 3.0</span>
+          <span>Data: ChEMBL 37 · Structures: RCSB PDB</span>
         </footer>
       </div>
     </div>

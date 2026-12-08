@@ -1,83 +1,107 @@
-/* Compounds screen. Mock rows; swap for GET /api/compounds. */
+/* Compound properties and activity counts from ChEMBL. */
 
 import React, { useEffect, useState } from "react";
-import { Stats, Bar } from "../components/ui.jsx";
-import { fetchCompound, fetchCompounds, fetchStats } from "../api.js";
+import { Stats } from "../components/ui.jsx";
+import { IconSearch } from "../components/Icons.jsx";
+import { fetchCompounds, fetchStats } from "../api.js";
+import { downloadCsv } from "../lib/utils.js";
 
 const formatCount = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
 const formatNumber = (value, digits = 1) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "-";
+const PAGE_SIZE = 10;
 
 function Compounds() {
   const [stats, setStats] = useState(null);
   const [compounds, setCompounds] = useState([]);
   const [total, setTotal] = useState(null);
+  const [searchInput, setSearchInput] = useState("");
+  const [query, setQuery] = useState("");
+  const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [statsError, setStatsError] = useState("");
   useEffect(() => {
     let active = true;
-    (async () => {
-      try {
-        const [nextStats, page] = await Promise.all([fetchStats(), fetchCompounds({ limit: 10, offset: 0 })]);
-        const details = await Promise.all((page?.items || []).map((item) => fetchCompound(item.chembl_id).catch(() => item)));
-        if (active) { setStats(nextStats); setCompounds(details); setTotal(page?.total ?? null); }
-      } catch (err) { if (active) setError(err.message || "Unable to load compounds."); }
-      finally { if (active) setLoading(false); }
-    })();
+    fetchStats().then((nextStats) => { if (active) setStats(nextStats); })
+      .catch((err) => { if (active) setStatsError(err.message || "Unable to load compound statistics."); });
     return () => { active = false; };
   }, []);
-  const rows = compounds.map((item) => ({
-    name: item.name || "-", id: item.chembl_id || "-", mw: formatNumber(item.molecular_weight),
-    logp: formatNumber(item.logp ?? item.alogp), hbd: formatCount(item.hbd ?? item.lipinski?.hbd), hba: formatCount(item.hba ?? item.lipinski?.hba),
-    tpsa: formatNumber(item.tpsa), rotb: formatCount(item.rotatable_bonds), qed: formatNumber(item.qed, 2), qpct: item.qed ? Math.round(item.qed * 100) : 0,
-    p: "-", tg: "-",
-  }));
-  const median = (values) => {
-    const sorted = values.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
-    if (!sorted.length) return "-";
-    const middle = Math.floor(sorted.length / 2);
-    return sorted.length % 2 ? sorted[middle].toFixed(1) : ((sorted[middle - 1] + sorted[middle]) / 2).toFixed(1);
-  };
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError("");
+    fetchCompounds({ limit: PAGE_SIZE, offset, q: query })
+      .then((page) => {
+        if (!active) return;
+        setCompounds(page?.items || []);
+        setTotal(page?.total ?? 0);
+      })
+      .catch((err) => { if (active) setError(err.message || "Unable to load compounds."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [offset, query]);
+  const pageNumber = Math.floor(offset / PAGE_SIZE) + 1;
+  const pageCount = Math.ceil((total || 0) / PAGE_SIZE);
+  const exportCompounds = () => downloadCsv("chembl-compounds.csv", [
+    ["ChEMBL ID", "Name", "SMILES", "Molecular weight", "cLogP", "Max phase", "Lipinski violations", "Activity records"],
+    ...compounds.map((item) => [
+      item.chembl_id, item.name, item.smiles, item.molecular_weight, item.alogp,
+      item.max_phase, item.ro5_violations, item.activity_count,
+    ]),
+  ]);
   return (
     <>
       <h1 className="dd-h1">Compound set</h1>
-      <p className="dd-sub">{formatCount(stats?.compounds)} unique compounds from ChEMBL 37, with the descriptors that drive screening and drug-likeness.</p>
+      <p className="dd-sub">{formatCount(stats?.compounds)} compounds from the local ChEMBL 37 dataset. Properties below are the fields returned by the compound index.</p>
+      {statsError && <p className="dd-error" role="alert">{statsError}</p>}
 
       <Stats items={[
         { value: formatCount(stats?.compounds), label: "Unique compounds" },
-        { value: formatCount(stats?.activities_with_pchembl), label: "Measured pChEMBL records" },
-        { value: median(compounds.map((item) => item.molecular_weight)), label: "Median molecular weight" },
-        { value: median(compounds.map((item) => item.logp ?? item.alogp)), label: "Median cLogP" },
+        { value: formatCount(stats?.activities), label: "Measured activity records" },
+        { value: formatCount(compounds.filter((item) => item.molecular_weight != null).length), label: "With molecular weight on this page" },
+        { value: formatCount(compounds.filter((item) => item.alogp != null).length), label: "With cLogP on this page" },
       ]} />
+
+      <form className="dd-search-form dd-mt16" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
+        <label className="dd-search">
+          <IconSearch />
+          <input value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search compound name, ChEMBL ID or SMILES" />
+        </label>
+        <button type="submit" className="dd-btn dd-btn-ghost">Search</button>
+      </form>
 
       <section className="dd-card dd-card-flush dd-mt16">
         <div className="dd-card-head" style={{ padding: "18px 20px 12px" }}>
           <span className="dd-card-title">Compounds</span>
-          <button type="button" className="dd-link">{formatCount(total)} rows · Export CSV →</button>
+          <button type="button" className="dd-link" onClick={exportCompounds} disabled={!compounds.length}>Export current page ({formatCount(compounds.length)}) CSV →</button>
         </div>
         <table className="dd-table">
           <thead>
             <tr>
               <th>Compound</th><th className="is-num">MW</th><th className="is-num">cLogP</th>
-              <th className="is-num">HBD</th><th className="is-num">HBA</th><th className="is-num">TPSA</th>
-              <th className="is-num">ROTB</th><th>QED</th><th className="is-num">Max pChEMBL</th><th className="is-num">Targets</th>
+              <th className="is-num">Max phase</th><th className="is-num">RO5 violations</th><th className="is-num">Activity records</th>
             </tr>
           </thead>
           <tbody>
-            {loading ? <tr><td colSpan="10">Loading...</td></tr> : error ? <tr><td colSpan="10">{error}</td></tr> : rows.length ? rows.map((c) => (
-              <tr key={c.id}>
-                <td><span className="dd-cell-name"><span className="is-strong">{c.name}</span><em>{c.id}</em></span></td>
-                <td className="is-num">{c.mw}</td><td className="is-num">{c.logp}</td>
-                <td className="is-num">{c.hbd}</td><td className="is-num">{c.hba}</td><td className="is-num">{c.tpsa}</td>
-                <td className="is-num">{c.rotb}</td>
-                <td><span style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontVariantNumeric: "tabular-nums" }}>{c.qed}</span><span className="dd-bar dd-bar-sm"><i style={{ width: `${c.qpct}%` }} /></span></span></td>
-                <td className="is-num" style={{ color: "var(--dd-brand)", fontWeight: 700 }}>{c.p}</td><td className="is-num">{c.tg}</td>
+            {loading ? <tr><td colSpan="6">Loading...</td></tr> : error ? <tr><td colSpan="6">{error}</td></tr> : compounds.length ? compounds.map((item) => (
+              <tr key={item.chembl_id}>
+                <td><span className="dd-cell-name"><span className="is-strong">{item.name || item.chembl_id}</span><em>{item.chembl_id}</em></span></td>
+                <td className="is-num">{formatNumber(item.molecular_weight)}</td>
+                <td className="is-num">{formatNumber(item.alogp)}</td>
+                <td className="is-num">{item.max_phase ?? "—"}</td>
+                <td className="is-num">{formatCount(item.ro5_violations)}</td>
+                <td className="is-num">{formatCount(item.activity_count)}</td>
               </tr>
-            )) : <tr><td colSpan="10">-</td></tr>}
+            )) : <tr><td colSpan="6">No compounds match this search.</td></tr>}
           </tbody>
         </table>
         <div className="dd-table-foot">
-          <span>Showing {formatCount(compounds.length)} of {formatCount(total)} · sorted by max pChEMBL</span>
-          <span>Page 1 of {total ? Math.ceil(total / 10).toLocaleString("en-US") : "-"}</span>
+          <span>{loading ? "Loading compounds..." : `Showing ${formatCount(offset + (compounds.length ? 1 : 0))}–${formatCount(offset + compounds.length)} of ${formatCount(total)} · ordered by activity record count`}</span>
+          <span className="dd-page-actions">
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} disabled={offset === 0 || loading}>Previous</button>
+            <span>Page {formatCount(pageNumber)} of {formatCount(pageCount)}</span>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(offset + PAGE_SIZE)} disabled={offset + PAGE_SIZE >= (total || 0) || loading}>Next</button>
+          </span>
         </div>
       </section>
     </>

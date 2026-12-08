@@ -1,69 +1,96 @@
-/* Bioactivity screen. Mock records; swap for GET /api/bioactivity. */
+/* ChEMBL 37 measured activity records. */
 
 import React, { useEffect, useState } from "react";
 import { Stats } from "../components/ui.jsx";
 import { IconSearch } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats } from "../api.js";
+import { downloadCsv } from "../lib/utils.js";
 
-const ASSAY_FILTERS = [
-  { label: "All", on: true }, { label: "IC50" }, { label: "Ki" }, { label: "Kd" }, { label: "EC50" }, { label: "% inhibition" },
-];
+const PAGE_SIZE = 9;
 
 function Bioactivity() {
   const [stats, setStats] = useState(null);
   const [records, setRecords] = useState([]);
   const [total, setTotal] = useState(null);
+  const [searchInput, setSearchInput] = useState("");
+  const [query, setQuery] = useState("");
+  const [standardType, setStandardType] = useState("");
+  const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [statsError, setStatsError] = useState("");
   useEffect(() => {
     let active = true;
-    Promise.all([fetchStats(), fetchBioactivity({ limit: 9 })])
-      .then(([nextStats, page]) => {
+    fetchStats().then((nextStats) => { if (active) setStats(nextStats); })
+      .catch((err) => { if (active) setStatsError(err.message || "Unable to load bioactivity statistics."); });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError("");
+    fetchBioactivity({ limit: PAGE_SIZE, offset, q: query, standard_type: standardType })
+      .then((page) => {
         if (!active) return;
-        setStats(nextStats); setRecords(page?.items || []); setTotal(page?.total ?? null);
+        setRecords(page?.items || []);
+        setTotal(page?.total ?? 0);
       })
       .catch((err) => { if (active) setError(err.message || "Unable to load bioactivity."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [offset, query, standardType]);
   const fmtCount = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
   const fmtScore = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toFixed(2) : "-";
   const formatValue = (row) => row.standard_value == null ? "-" : `${row.standard_value}${row.standard_units ? ` ${row.standard_units}` : ""}`;
+  const pageNumber = Math.floor(offset / PAGE_SIZE) + 1;
+  const pageCount = Math.ceil((total || 0) / PAGE_SIZE);
+  const exportRecords = () => downloadCsv("bioactivity-records.csv", [
+    ["Compound ID", "Compound", "Target ID", "Target", "Assay", "Relation", "Value", "Units", "pChEMBL", "Journal", "Year", "Assay ID"],
+    ...records.map((record) => [
+      record.compound_chembl_id, record.compound_name, record.protein_chembl_id, record.protein_name,
+      record.standard_type || record.assay_type, record.standard_relation, record.standard_value,
+      record.standard_units, record.pchembl_value, record.document_journal, record.document_year, record.assay_chembl_id,
+    ]),
+  ]);
   return (
     <>
       <h1 className="dd-h1">Bioactivity records</h1>
       <p className="dd-sub">{fmtCount(stats?.activities)} measured activities across {fmtCount(stats?.proteins)} targets and {fmtCount(stats?.compounds)} compounds, curated from ChEMBL 37.</p>
+      {statsError && <p className="dd-error" role="alert">{statsError}</p>}
 
       <Stats items={[
         { value: fmtCount(stats?.activities), label: "Measured records" },
         { value: fmtCount(stats?.activities_with_pchembl), label: "With pChEMBL" },
-        { value: fmtCount(stats?.assay_types?.length), label: "Assays" },
-        { value: "-", label: "Source documents" },
+        { value: fmtCount(stats?.standard_types?.length), label: "Standard activity types" },
       ]} />
 
       <div className="dd-row-between" style={{ marginTop: 20, flexWrap: "wrap", gap: 12 }}>
-        <div className="dd-pills" style={{ marginTop: 0 }}>
-          {ASSAY_FILTERS.map((f) => (
-            <button type="button" key={f.label} className={"dd-pill" + (f.on ? " is-on" : "")}>{f.label}</button>
-          ))}
-          <span className="dd-tiny" style={{ marginLeft: 6 }}>pChEMBL ≥ 5 · single-protein targets</span>
-        </div>
-        <label className="dd-search">
-          <IconSearch />
-          <input placeholder="Search compound or target" />
+        <label className="dd-field">
+          <span className="dd-label">Standard activity type</span>
+          <select className="dd-select" value={standardType} onChange={(event) => { setOffset(0); setStandardType(event.target.value); }}>
+            <option value="">All recorded types</option>
+            {(stats?.standard_types || []).map((type) => <option key={type} value={type}>{type}</option>)}
+          </select>
         </label>
+        <form className="dd-search-form" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
+          <label className="dd-search">
+            <IconSearch />
+            <input value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search compound, target or assay ID" />
+          </label>
+          <button type="submit" className="dd-btn dd-btn-ghost">Search</button>
+        </form>
       </div>
 
       <section className="dd-card dd-card-flush dd-mt16">
         <div className="dd-card-head" style={{ padding: "18px 20px 12px" }}>
           <span className="dd-card-title">Records</span>
-          <button type="button" className="dd-link">{fmtCount(total)} rows · Export CSV →</button>
+          <button type="button" className="dd-link" onClick={exportRecords} disabled={!records.length}>Export current page ({fmtCount(records.length)}) CSV →</button>
         </div>
         <table className="dd-table">
           <thead>
             <tr>
               <th>Compound</th><th>Target</th><th>Assay</th><th className="is-num">Value</th>
-              <th className="is-num">pChEMBL</th><th>Source</th><th className="is-num">Year</th>
+              <th className="is-num">pChEMBL</th><th>Journal / assay ID</th><th className="is-num">Year</th>
             </tr>
           </thead>
           <tbody>
@@ -74,12 +101,16 @@ function Bioactivity() {
                 <td className="is-num">{formatValue(r)}</td><td className="is-num" style={{ color: "var(--dd-brand)", fontWeight: 700 }}>{fmtScore(r.pchembl_value)}</td>
                 <td style={{ color: "var(--dd-mute)" }}>{r.document_journal || r.assay_chembl_id || "-"}</td><td className="is-num" style={{ color: "var(--dd-mute)" }}>{r.document_year ?? "-"}</td>
               </tr>
-            )) : <tr><td colSpan="7">-</td></tr>}
+            )) : <tr><td colSpan="7">No activity records match these filters.</td></tr>}
           </tbody>
         </table>
         <div className="dd-table-foot">
-          <span>Showing {fmtCount(records.length)} of {fmtCount(total)} · sorted by pChEMBL</span>
-          <span>Page 1 of {total ? Math.ceil(total / 9).toLocaleString("en-US") : "-"}</span>
+          <span>{loading ? "Loading records..." : `Showing ${fmtCount(offset + (records.length ? 1 : 0))}–${fmtCount(offset + records.length)} of ${fmtCount(total)} · sorted by pChEMBL`}</span>
+          <span className="dd-page-actions">
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} disabled={offset === 0 || loading}>Previous</button>
+            <span>Page {fmtCount(pageNumber)} of {fmtCount(pageCount)}</span>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(offset + PAGE_SIZE)} disabled={offset + PAGE_SIZE >= (total || 0) || loading}>Next</button>
+          </span>
         </div>
       </section>
     </>

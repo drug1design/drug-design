@@ -1,88 +1,139 @@
-/* Targets screen. Mock index; swap for GET /api/targets. */
+/* Protein target index and linked PDB structures. */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Bar } from "../components/ui.jsx";
-import { ProteinArt } from "../components/Art.jsx";
 import { IconChevron, IconSearch } from "../components/Icons.jsx";
+import Viewer from "../components/Viewer.jsx";
 import { fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
+const PAGE_SIZE = 6;
 
 function Targets() {
   const [targets, setTargets] = useState([]);
   const [targetCount, setTargetCount] = useState(null);
+  const [searchInput, setSearchInput] = useState("");
+  const [query, setQuery] = useState("");
+  const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedTarget, setSelectedTarget] = useState(null);
+  const detailDialog = useRef(null);
+  useEffect(() => {
+    const dialog = detailDialog.current;
+    if (selectedTarget && dialog && !dialog.open) dialog.showModal();
+  }, [selectedTarget]);
+  const closeDetails = () => detailDialog.current?.close();
   useEffect(() => {
     let active = true;
+    setLoading(true);
+    setError("");
     (async () => {
       try {
-        const first = await fetchTargets({ limit: 100, offset: 0 });
-        const all = [...(first?.items || [])];
-        for (let offset = 100; offset < (first?.total || 0); offset += 100) {
-          const next = await fetchTargets({ limit: 100, offset });
-          all.push(...(next?.items || []));
+        const page = await fetchTargets({ limit: PAGE_SIZE, offset, q: query });
+        if (active) {
+          setTargets(page?.items || []);
+          setTargetCount(page?.total ?? 0);
         }
-        if (active) { setTargets(all); setTargetCount(first?.total ?? all.length); }
       } catch (err) { if (active) setError(err.message || "Unable to load targets."); }
       finally { if (active) setLoading(false); }
     })();
     return () => { active = false; };
-  }, []);
-  const targetFilters = [
-    { label: "All", count: count(targetCount), on: true },
-    { label: "Kinase", count: "-" }, { label: "Protease", count: "-" },
-    { label: "GPCR", count: "-" }, { label: "Nuclear receptor", count: "-" },
-    { label: "Other", count: "-" },
-  ];
+  }, [offset, query]);
   const maxActivityCount = Math.max(1, ...targets.map((target) => Number(target.activity_count) || 0));
-  const targetNames = {
-    CHEMBL203: "EGFR",
-    CHEMBL1075104: "LRRK2",
-    CHEMBL1075189: "PKM",
-    CHEMBL1075138: "TDP1",
-  };
+  const pageNumber = Math.floor(offset / PAGE_SIZE) + 1;
+  const pageCount = Math.ceil((targetCount || 0) / PAGE_SIZE);
   return (
     <>
       <h1 className="dd-h1">Targets in the index</h1>
-      <p className="dd-sub">{count(targetCount)} protein targets with a solved structure, a defined binding site and measured bioactivity in ChEMBL 37.</p>
+      <p className="dd-sub">{count(targetCount)} protein targets with measured bioactivity in ChEMBL 37. A 3D structure is shown when a linked PDB entry is available.</p>
 
       <div className="dd-row-between" style={{ marginTop: 20, flexWrap: "wrap", gap: 12 }}>
-        <div className="dd-pills" style={{ marginTop: 0 }}>
-          {targetFilters.map((f) => (
-            <button type="button" key={f.label} className={"dd-pill" + (f.on ? " is-on" : "")}>
-              {f.label} <em>{f.count}</em>
-            </button>
-          ))}
-        </div>
-        <label className="dd-search">
-          <IconSearch />
-          <input placeholder="Search target, gene or UniProt" />
-        </label>
+        <span className="dd-pill is-on">{count(targetCount)} targets</span>
+        <form className="dd-search-form" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
+          <label className="dd-search">
+            <IconSearch />
+            <input value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search name, ChEMBL, UniProt or PDB" />
+          </label>
+          <button type="submit" className="dd-btn dd-btn-ghost">Search</button>
+        </form>
       </div>
 
       <div className="dd-grid-3 dd-mt16">
-                {loading && <div className="dd-card">Loading...</div>}
+        {loading && <div className="dd-card">Loading...</div>}
         {!loading && error && <div className="dd-card">{error}</div>}
-        {!loading && !error && targets.slice(0, 6).map((t, i) => (
+        {!loading && !error && targets.map((t) => (
           <article className="dd-target" key={t.chembl_id}>
-            <ProteinArt seed={i + 2} height={104} />
+            {t.pdb_id
+              ? <Viewer pdbId={t.pdb_id} title={`${t.name || t.chembl_id} protein structure`} compact className="dd-target-viewer" />
+              : <div className="dd-target-no-structure">No PDB structure available</div>}
             <div className="dd-target-body">
-              <div className="dd-target-top"><b>{targetNames[t.chembl_id] || t.name || t.chembl_id || "-"}</b><IconChevron /></div>
+              <div className="dd-target-top">
+                <button
+                  type="button"
+                  className="dd-target-open"
+                  onClick={() => setSelectedTarget(t)}
+                  aria-label={`View ${t.name || t.chembl_id || "target"} details`}
+                >
+                  {t.name || t.chembl_id || "-"}
+                </button>
+                <IconChevron aria-hidden="true" />
+              </div>
               <div className="dd-target-desc">{t.organism || t.target_type || "-"}</div>
               <div className="dd-target-meta">{t.uniprot_id || "-"} / {t.target_type || "-"} / {t.pdb_id || "-"}</div>
               <div className="dd-target-counts">
                 <div><b>{count(t.activity_count)}</b><span>records</span></div>
-                <div><b>-</b><span>compounds</span></div>
               </div>
               <Bar pct={Math.round((Number(t.activity_count) || 0) / maxActivityCount * 100)} />
             </div>
           </article>
         ))}
+        {!loading && !error && !targets.length && <div className="dd-card">No protein targets match this search.</div>}
       </div>
-      <p className="dd-tiny" style={{ textAlign: "right", marginTop: 12 }}>
-        Structure thumbnails are projected from each card's PDB entry. Record and compound counts are illustrative.
-      </p>
+      {!loading && !error && (
+        <div className="dd-table-foot">
+          <span>{targets.length ? `Showing ${count(offset + 1)}–${count(Math.min(offset + targets.length, targetCount || 0))} of ${count(targetCount)}` : `No targets found (${count(targetCount)} total matches)`}</span>
+          <span className="dd-page-actions">
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} disabled={offset === 0}>Previous</button>
+            <span>Page {count(pageNumber)} of {count(pageCount)}</span>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(offset + PAGE_SIZE)} disabled={offset + PAGE_SIZE >= (targetCount || 0)}>Next</button>
+          </span>
+        </div>
+      )}
+      <dialog
+        ref={detailDialog}
+        className="dd-target-dialog"
+        aria-labelledby="dd-target-dialog-title"
+        onClose={() => setSelectedTarget(null)}
+      >
+        {selectedTarget && (
+          <>
+            <div className="dd-target-dialog-head">
+              <div>
+                <h2 id="dd-target-dialog-title">{selectedTarget.name || selectedTarget.chembl_id}</h2>
+                <p>{selectedTarget.organism || selectedTarget.target_type || "Protein target"}</p>
+              </div>
+              <button type="button" className="dd-target-dialog-close" onClick={closeDetails} aria-label="Close target details">×</button>
+            </div>
+            <div className="dd-target-detail">
+              {selectedTarget.pdb_id
+                ? <Viewer pdbId={selectedTarget.pdb_id} title={`${selectedTarget.name || selectedTarget.chembl_id} protein structure`} />
+                : <div className="dd-target-no-structure">No PDB structure available</div>}
+              <dl className="dd-target-facts">
+                <div><dt>ChEMBL</dt><dd>{selectedTarget.chembl_id || "-"}</dd></div>
+                <div><dt>UniProt</dt><dd>{selectedTarget.uniprot_id || "-"}</dd></div>
+                <div><dt>PDB structure</dt><dd>{selectedTarget.pdb_id || "-"}</dd></div>
+                <div><dt>Bioactivity records</dt><dd>{count(selectedTarget.activity_count)}</dd></div>
+              </dl>
+            </div>
+            {selectedTarget.pdb_id && (
+              <a className="dd-btn dd-btn-ghost dd-target-rcsb" href={`https://www.rcsb.org/structure/${encodeURIComponent(selectedTarget.pdb_id)}`} target="_blank" rel="noreferrer">
+                Open structure at RCSB PDB
+              </a>
+            )}
+          </>
+        )}
+      </dialog>
     </>
   );
 }
