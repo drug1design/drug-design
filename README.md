@@ -7,7 +7,7 @@
 
 ## المميزات
 
-- **Backend احترافي**: FastAPI مع SQLAlchemy ORM
+- **Backend احترافي**: FastAPI مع SQLite عبر وحدة sqlite3
 - **Frontend حديث**: React + Vite مع تصميم عصري
 - **قاعدة بيانات**: SQLite مع دعم CSV و Excel
 - **API**: FastAPI مع توثيق اختياري، مخفي افتراضيًا في إعداد النشر
