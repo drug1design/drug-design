@@ -1,0 +1,84 @@
+{
+  "model": "RandomForestRegressor",
+  "model_file": "davis_served.joblib",
+  "model_parameters": {
+    "n_estimators": 200,
+    "max_features": 0.33,
+    "min_samples_leaf": 2,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "feature_spec": {
+    "compound": "RDKit Morgan fingerprint, radius=2, 512 bits",
+    "target": "20 amino-acid composition fractions in ACDEFGHIKLMNPQRSTVWY order + normalized log sequence length (log1p(length)/10)",
+    "input_width": 533
+  },
+  "training": {
+    "trained_on": "data/processed/davis_clean.csv",
+    "split": "random split train + validation; random test not used for fitting or calibration",
+    "training_rows": 23194,
+    "training_unique_compounds": 68,
+    "training_unique_targets": 379,
+    "test_metrics": {
+      "random": {
+        "mse": 0.340575,
+        "rmse": 0.583588,
+        "concordance_index": 0.825483,
+        "pearson": 0.669695,
+        "spearman": 0.578035
+      },
+      "cold_protein": {
+        "mse": 0.610138,
+        "rmse": 0.781113,
+        "concordance_index": 0.7833,
+        "pearson": 0.581732,
+        "spearman": 0.544424
+      },
+      "cold_drug": {
+        "mse": 0.434004,
+        "rmse": 0.658789,
+        "concordance_index": 0.739934,
+        "pearson": 0.483234,
+        "spearman": 0.456047
+      }
+    },
+    "cold_protein_per_drug_ci": 0.7390198701031354,
+    "cold_protein_ci_margin": 0.044280129896864584
+  },
+  "uncertainty_calibration": {
+    "method": "90th-percentile normalized residual calibrated from out-of-bag predictions on the serving training rows",
+    "nominal_coverage": 0.9,
+    "normalized_residual_quantile": 1.204794979744012,
+    "oob_calibration_rows": 23194
+  },
+  "domain_thresholds": {
+    "compound_tanimoto_min": 0.233599454164505,
+    "compound_tanimoto_median": 0.3478260934352875,
+    "protein_composition_cosine_min": 0.9966238141059875,
+    "protein_composition_cosine_median": 0.9984679818153381,
+    "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
+  },
+  "test_metrics": {
+    "random": {
+      "mse": 0.340575,
+      "rmse": 0.583588,
+      "concordance_index": 0.825483,
+      "pearson": 0.669695,
+      "spearman": 0.578035
+    },
+    "cold_protein": {
+      "mse": 0.610138,
+      "rmse": 0.781113,
+      "concordance_index": 0.7833,
+      "pearson": 0.581732,
+      "spearman": 0.544424
+    },
+    "cold_drug": {
+      "mse": 0.434004,
+      "rmse": 0.658789,
+      "concordance_index": 0.739934,
+      "pearson": 0.483234,
+      "spearman": 0.456047
+    }
+  }
+}

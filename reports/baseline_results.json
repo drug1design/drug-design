@@ -1,0 +1,127 @@
+{
+  "dataset": "data/processed/davis_clean.csv",
+  "splits": "data/processed/splits.json",
+  "evaluation": "train-only fitting; validation and test are prediction/evaluation only; reported metrics use test rows",
+  "results": [
+    {
+      "baseline": "B1 global mean",
+      "split": "random",
+      "n_test": 2578,
+      "mse": 0.6146248574281645,
+      "rmse": 0.783980138414338,
+      "pearson": null,
+      "spearman": null,
+      "concordance_index": 0.5
+    },
+    {
+      "baseline": "B2 per-target mean",
+      "split": "random",
+      "n_test": 2578,
+      "mse": 0.5771409277941741,
+      "rmse": 0.7596979187770453,
+      "pearson": 0.26668088965365183,
+      "spearman": 0.24372438581939534,
+      "concordance_index": 0.6341276120012777
+    },
+    {
+      "baseline": "B3 per-drug mean",
+      "split": "random",
+      "n_test": 2578,
+      "mse": 0.4605956250823806,
+      "rmse": 0.6786719568999301,
+      "pearson": 0.5014729615618635,
+      "spearman": 0.4563079702759833,
+      "concordance_index": 0.7533068635680451
+    },
+    {
+      "baseline": "B4 Morgan + protein 3-mer Ridge",
+      "split": "random",
+      "n_test": 2578,
+      "mse": 0.42187103760562117,
+      "rmse": 0.6495160025785517,
+      "pearson": 0.5668261302986429,
+      "spearman": 0.5134280496433807,
+      "concordance_index": 0.7878407456104513
+    },
+    {
+      "baseline": "B1 global mean",
+      "split": "cold_protein",
+      "n_test": 2584,
+      "mse": 0.9165576147562307,
+      "rmse": 0.9573701555596094,
+      "pearson": null,
+      "spearman": null,
+      "concordance_index": 0.5
+    },
+    {
+      "baseline": "B2 per-target mean",
+      "split": "cold_protein",
+      "n_test": 2584,
+      "mse": 0.9165576147562307,
+      "rmse": 0.9573701555596094,
+      "pearson": null,
+      "spearman": null,
+      "concordance_index": 0.5
+    },
+    {
+      "baseline": "B3 per-drug mean",
+      "split": "cold_protein",
+      "n_test": 2584,
+      "mse": 0.7189415916852261,
+      "rmse": 0.8479042349730458,
+      "pearson": 0.46943699459865296,
+      "spearman": 0.4629982181597009,
+      "concordance_index": 0.7390198701031354
+    },
+    {
+      "baseline": "B4 Morgan + protein 3-mer Ridge",
+      "split": "cold_protein",
+      "n_test": 2584,
+      "mse": 0.6476912160821688,
+      "rmse": 0.8047926540930707,
+      "pearson": 0.5376864812821813,
+      "spearman": 0.523821734823944,
+      "concordance_index": 0.7717279899097388
+    },
+    {
+      "baseline": "B1 global mean",
+      "split": "cold_drug",
+      "n_test": 2653,
+      "mse": 0.5571707518334564,
+      "rmse": 0.7464387127108671,
+      "pearson": null,
+      "spearman": null,
+      "concordance_index": 0.5
+    },
+    {
+      "baseline": "B2 per-target mean",
+      "split": "cold_drug",
+      "n_test": 2653,
+      "mse": 0.5017640257783658,
+      "rmse": 0.708353037530274,
+      "pearson": 0.32665837430277217,
+      "spearman": 0.30764546371819307,
+      "concordance_index": 0.6625461847563975
+    },
+    {
+      "baseline": "B3 per-drug mean",
+      "split": "cold_drug",
+      "n_test": 2653,
+      "mse": 0.5571707518334564,
+      "rmse": 0.7464387127108671,
+      "pearson": null,
+      "spearman": null,
+      "concordance_index": 0.5
+    },
+    {
+      "baseline": "B4 Morgan + protein 3-mer Ridge",
+      "split": "cold_drug",
+      "n_test": 2653,
+      "mse": 0.4707533677151926,
+      "rmse": 0.6861146899135687,
+      "pearson": 0.40751971192548425,
+      "spearman": 0.40400393498971654,
+      "concordance_index": 0.7149196713675682
+    }
+  ]
+}

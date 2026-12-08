@@ -1,0 +1,403 @@
+{
+  "targets": [
+    {
+      "target_id": "TESK1",
+      "sequence_length": 244
+    },
+    {
+      "target_id": "MTOR",
+      "sequence_length": 2549
+    }
+  ],
+  "smiles": [
+    "CNC(=O)c1ccccc1Sc1ccc2c(C=Cc3ccccn3)n[nH]c2c1",
+    "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O"
+  ],
+  "same_smiles_ordering_by_target": {
+    "TESK1": [
+      "CNC(=O)c1ccccc1Sc1ccc2c(C=Cc3ccccn3)n[nH]c2c1",
+      "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O"
+    ],
+    "MTOR": [
+      "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O",
+      "CNC(=O)c1ccccc1Sc1ccc2c(C=Cc3ccccn3)n[nH]c2c1"
+    ]
+  },
+  "ranking_changed": true,
+  "model_status": {
+    "available": true,
+    "type": "Davis RandomForest DTI regressor",
+    "reason": null,
+    "cold_protein_ci": 0.7833,
+    "per_drug_ci": 0.7390198701031354,
+    "margin": 0.044280129896864584,
+    "served_model_metrics": {
+      "model": "RandomForestRegressor",
+      "model_file": "davis_served.joblib",
+      "model_parameters": {
+        "n_estimators": 200,
+        "max_features": 0.33,
+        "min_samples_leaf": 2,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "feature_spec": {
+        "compound": "RDKit Morgan fingerprint, radius=2, 512 bits",
+        "target": "20 amino-acid composition fractions in ACDEFGHIKLMNPQRSTVWY order + normalized log sequence length (log1p(length)/10)",
+        "input_width": 533
+      },
+      "training": {
+        "trained_on": "data/processed/davis_clean.csv",
+        "split": "random split train + validation; random test not used for fitting or calibration",
+        "training_rows": 23194,
+        "training_unique_compounds": 68,
+        "training_unique_targets": 379,
+        "test_metrics": {
+          "random": {
+            "mse": 0.340575,
+            "rmse": 0.583588,
+            "concordance_index": 0.825483,
+            "pearson": 0.669695,
+            "spearman": 0.578035
+          },
+          "cold_protein": {
+            "mse": 0.610138,
+            "rmse": 0.781113,
+            "concordance_index": 0.7833,
+            "pearson": 0.581732,
+            "spearman": 0.544424
+          },
+          "cold_drug": {
+            "mse": 0.434004,
+            "rmse": 0.658789,
+            "concordance_index": 0.739934,
+            "pearson": 0.483234,
+            "spearman": 0.456047
+          }
+        },
+        "cold_protein_per_drug_ci": 0.7390198701031354,
+        "cold_protein_ci_margin": 0.044280129896864584
+      },
+      "uncertainty_calibration": {
+        "method": "90th-percentile normalized residual calibrated from out-of-bag predictions on the serving training rows",
+        "nominal_coverage": 0.9,
+        "normalized_residual_quantile": 1.204794979744012,
+        "oob_calibration_rows": 23194
+      },
+      "domain_thresholds": {
+        "compound_tanimoto_min": 0.233599454164505,
+        "compound_tanimoto_median": 0.3478260934352875,
+        "protein_composition_cosine_min": 0.9966238141059875,
+        "protein_composition_cosine_median": 0.9984679818153381,
+        "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
+      },
+      "test_metrics": {
+        "random": {
+          "mse": 0.340575,
+          "rmse": 0.583588,
+          "concordance_index": 0.825483,
+          "pearson": 0.669695,
+          "spearman": 0.578035
+        },
+        "cold_protein": {
+          "mse": 0.610138,
+          "rmse": 0.781113,
+          "concordance_index": 0.7833,
+          "pearson": 0.581732,
+          "spearman": 0.544424
+        },
+        "cold_drug": {
+          "mse": 0.434004,
+          "rmse": 0.658789,
+          "concordance_index": 0.739934,
+          "pearson": 0.483234,
+          "spearman": 0.456047
+        }
+      }
+    },
+    "dual_gru_metrics": {
+      "model": "Dual-GRU DTI classifier",
+      "inputs": [
+        "SMILES",
+        "protein FASTA"
+      ],
+      "sequence_handling": "packed sequences; padding excluded from GRU state",
+      "split": "cold-protein holdout",
+      "dominant_protein_kept_in_training": true,
+      "positive_rule": "pChEMBL >= 6",
+      "negative_rule": "random unrecorded pairs; not confirmed inactive",
+      "samples": 2544,
+      "training_samples": 2000,
+      "test_samples": 544,
+      "training_positive_pairs": 1000,
+      "training_positive_cap": 1000,
+      "test_positive_pairs": 272,
+      "training_proteins": 71,
+      "held_out_proteins": 18,
+      "epochs": 2,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.49816176470588236,
+        "precision": 0.4864864864864865,
+        "recall": 0.0661764705882353,
+        "f1": 0.11650485436893206,
+        "roc_auc": 0.4765084342560554,
+        "average_precision": 0.49675855485363973,
+        "brier_score_balanced_sample": 0.42679785727409303,
+        "probability_entropy_mean": 0.2747598728495432
+      },
+      "limitations": [
+        "The dominant EGFR target is in training; the metric measures held-out non-dominant targets.",
+        "Unrecorded pairs are not experimentally confirmed negatives.",
+        "Balanced-sample probabilities do not estimate real-world interaction prevalence.",
+        "The result is not prospective or clinical validation.",
+        "Training positives are randomly capped to 1000 for local CPU training."
+      ]
+    },
+    "metrics": {
+      "model": "Dual-GRU DTI classifier",
+      "inputs": [
+        "SMILES",
+        "protein FASTA"
+      ],
+      "sequence_handling": "packed sequences; padding excluded from GRU state",
+      "split": "cold-protein holdout",
+      "dominant_protein_kept_in_training": true,
+      "positive_rule": "pChEMBL >= 6",
+      "negative_rule": "random unrecorded pairs; not confirmed inactive",
+      "samples": 2544,
+      "training_samples": 2000,
+      "test_samples": 544,
+      "training_positive_pairs": 1000,
+      "training_positive_cap": 1000,
+      "test_positive_pairs": 272,
+      "training_proteins": 71,
+      "held_out_proteins": 18,
+      "epochs": 2,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.49816176470588236,
+        "precision": 0.4864864864864865,
+        "recall": 0.0661764705882353,
+        "f1": 0.11650485436893206,
+        "roc_auc": 0.4765084342560554,
+        "average_precision": 0.49675855485363973,
+        "brier_score_balanced_sample": 0.42679785727409303,
+        "probability_entropy_mean": 0.2747598728495432
+      },
+      "limitations": [
+        "The dominant EGFR target is in training; the metric measures held-out non-dominant targets.",
+        "Unrecorded pairs are not experimentally confirmed negatives.",
+        "Balanced-sample probabilities do not estimate real-world interaction prevalence.",
+        "The result is not prospective or clinical validation.",
+        "Training positives are randomly capped to 1000 for local CPU training."
+      ]
+    },
+    "metrics_caveat": "Not prospective or clinical validation.",
+    "ml_baseline": {
+      "available": true,
+      "type": "Hashed character n-gram logistic regression",
+      "metrics": {
+        "model": "Hashed character n-gram logistic regression",
+        "representation": "SMILES and protein FASTA character 2-4 grams",
+        "split": "cold-protein holdout",
+        "seed": 42,
+        "epochs": 12,
+        "positive_rule": "pChEMBL >= 6",
+        "negative_rule": "random unrecorded pairs; not confirmed inactive",
+        "training_samples": 1712,
+        "validation_samples": 330,
+        "test_samples": 17818,
+        "training_positive_pairs": 856,
+        "validation_positive_pairs": 165,
+        "test_positive_pairs": 8909,
+        "training_proteins": 59,
+        "validation_proteins": 11,
+        "held_out_proteins": 19,
+        "dominant_protein_id": 1,
+        "dominant_protein_positive_share": 0.870896273917422,
+        "dominant_protein_in_test": true,
+        "test_positive_by_protein": {
+          "1": 8648,
+          "92": 25,
+          "56": 24,
+          "38": 23,
+          "48": 22,
+          "51": 21,
+          "82": 18,
+          "69": 17,
+          "54": 16,
+          "2": 15
+        },
+        "decision_threshold": 0.4182303249835968,
+        "balanced_sampling": true,
+        "metrics": {
+          "threshold": 0.4182303249835968,
+          "accuracy": 0.4398922437984061,
+          "precision": 0.333021515434986,
+          "recall": 0.11987877427320687,
+          "f1": 0.17629580719709473,
+          "roc_auc": 0.463630990546701,
+          "average_precision": 0.44345049234088696,
+          "brier_score_balanced_sample": 0.3510985446501309,
+          "probability_entropy_mean": 0.515141505251791
+        },
+        "limitations": [
+          "Unrecorded pairs are not experimentally confirmed negatives.",
+          "Balanced-sample probabilities do not estimate real-world interaction prevalence.",
+          "Cold-protein results do not replace prospective experimental validation.",
+          "Hashed character features are a baseline, not chemistry-aware molecular fingerprints."
+        ]
+      },
+      "deployment_ready": false,
+      "reason": "Cold-protein benchmark is not deployment-ready."
+    },
+    "chemistry_tools": {
+      "rdkit_available": true,
+      "reason": null
+    },
+    "docking": {
+      "available": false,
+      "reason": "No molecular docking executable is configured"
+    },
+    "admet": {
+      "enabled": false,
+      "available": false,
+      "type": null,
+      "metrics": null,
+      "scope": null
+    }
+  },
+  "prediction_responses": {
+    "TESK1": {
+      "dataset": "davis",
+      "affinity_scale": "pKd (calculated from nM)",
+      "feature_spec": {
+        "compound": "RDKit Morgan fingerprint, radius=2, 512 bits",
+        "target": "20 amino-acid composition fractions in ACDEFGHIKLMNPQRSTVWY order + normalized log sequence length (log1p(length)/10)",
+        "input_width": 533
+      },
+      "results": [
+        {
+          "input": "CNC(=O)c1ccccc1Sc1ccc2c(C=Cc3ccccn3)n[nH]c2c1",
+          "valid": true,
+          "prediction": 5.379509575444493,
+          "affinity_scale": "pKd (calculated from nM)",
+          "confidence": "high",
+          "confidence_basis": "nearest-neighbor support relative to the training-set distribution",
+          "applicability_domain": {
+            "status": "inside",
+            "nearest_training_compound_tanimoto": 1.0,
+            "nearest_training_target_composition_cosine": 1.0,
+            "thresholds": {
+              "compound_tanimoto_min": 0.233599454164505,
+              "compound_tanimoto_median": 0.3478260934352875,
+              "protein_composition_cosine_min": 0.9966238141059875,
+              "protein_composition_cosine_median": 0.9984679818153381,
+              "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
+            }
+          },
+          "uncertainty": {
+            "method": "90th-percentile normalized residual calibrated from out-of-bag predictions on the serving training rows",
+            "nominal_coverage": 0.9,
+            "lower": 4.756636987257041,
+            "upper": 6.002382163631944,
+            "half_width": 0.6228725881874514
+          }
+        },
+        {
+          "input": "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O",
+          "valid": true,
+          "prediction": 5.1227553486743345,
+          "affinity_scale": "pKd (calculated from nM)",
+          "confidence": "high",
+          "confidence_basis": "nearest-neighbor support relative to the training-set distribution",
+          "applicability_domain": {
+            "status": "inside",
+            "nearest_training_compound_tanimoto": 1.0,
+            "nearest_training_target_composition_cosine": 1.0,
+            "thresholds": {
+              "compound_tanimoto_min": 0.233599454164505,
+              "compound_tanimoto_median": 0.3478260934352875,
+              "protein_composition_cosine_min": 0.9966238141059875,
+              "protein_composition_cosine_median": 0.9984679818153381,
+              "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
+            }
+          },
+          "uncertainty": {
+            "method": "90th-percentile normalized residual calibrated from out-of-bag predictions on the serving training rows",
+            "nominal_coverage": 0.9,
+            "lower": 4.694020780518596,
+            "upper": 5.551489916830073,
+            "half_width": 0.4287345681557388
+          }
+        }
+      ]
+    },
+    "MTOR": {
+      "dataset": "davis",
+      "affinity_scale": "pKd (calculated from nM)",
+      "feature_spec": {
+        "compound": "RDKit Morgan fingerprint, radius=2, 512 bits",
+        "target": "20 amino-acid composition fractions in ACDEFGHIKLMNPQRSTVWY order + normalized log sequence length (log1p(length)/10)",
+        "input_width": 533
+      },
+      "results": [
+        {
+          "input": "CNC(=O)c1ccccc1Sc1ccc2c(C=Cc3ccccn3)n[nH]c2c1",
+          "valid": true,
+          "prediction": 5.133719914366716,
+          "affinity_scale": "pKd (calculated from nM)",
+          "confidence": "high",
+          "confidence_basis": "nearest-neighbor support relative to the training-set distribution",
+          "applicability_domain": {
+            "status": "inside",
+            "nearest_training_compound_tanimoto": 1.0,
+            "nearest_training_target_composition_cosine": 1.0,
+            "thresholds": {
+              "compound_tanimoto_min": 0.233599454164505,
+              "compound_tanimoto_median": 0.3478260934352875,
+              "protein_composition_cosine_min": 0.9966238141059875,
+              "protein_composition_cosine_median": 0.9984679818153381,
+              "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
+            }
+          },
+          "uncertainty": {
+            "method": "90th-percentile normalized residual calibrated from out-of-bag predictions on the serving training rows",
+            "nominal_coverage": 0.9,
+            "lower": 4.64716794177731,
+            "upper": 5.620271886956122,
+            "half_width": 0.48655197258940613
+          }
+        },
+        {
+          "input": "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O",
+          "valid": true,
+          "prediction": 5.142700616632653,
+          "affinity_scale": "pKd (calculated from nM)",
+          "confidence": "high",
+          "confidence_basis": "nearest-neighbor support relative to the training-set distribution",
+          "applicability_domain": {
+            "status": "inside",
+            "nearest_training_compound_tanimoto": 1.0,
+            "nearest_training_target_composition_cosine": 1.0,
+            "thresholds": {
+              "compound_tanimoto_min": 0.233599454164505,
+              "compound_tanimoto_median": 0.3478260934352875,
+              "protein_composition_cosine_min": 0.9966238141059875,
+              "protein_composition_cosine_median": 0.9984679818153381,
+              "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
+            }
+          },
+          "uncertainty": {
+            "method": "90th-percentile normalized residual calibrated from out-of-bag predictions on the serving training rows",
+            "nominal_coverage": 0.9,
+            "lower": 4.6112481557361855,
+            "upper": 5.6741530775291205,
+            "half_width": 0.5314524608964671
+          }
+        }
+      ]
+    }
+  }
+}

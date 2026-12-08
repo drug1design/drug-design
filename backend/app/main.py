@@ -959,7 +959,6 @@ def tox21_runtime_available():
     return torch is not None
 
 
-@app.get("/api/model/status")
 @app.get("/api/baseline/status")
 def baseline_model_status():
     from app.services.dti_baseline import baseline_status
@@ -979,9 +978,11 @@ def baseline_predict(payload: BaselinePredictRequest):
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+@app.get("/api/model/status")
 def model_status():
     dl = read_metric(ROOT / "models" / "dti_metrics.json")
     ml = read_metric(ROOT / "models" / "dti_benchmark_metrics.json")
+    served = read_metric(ROOT / "models" / "baseline" / "served_metrics.json")
     tox21 = (
         read_metric(ROOT / "models" / "tox21_metrics.json")
         if settings.ENABLE_TOX21
@@ -989,11 +990,27 @@ def model_status():
     )
     rdkit_available = RDKIT_AVAILABLE
     tox21_available = tox21_runtime_available()
-    dl_available = bool(dl and dl.get("metrics", {}).get("roc_auc", 0) >= 0.55)
+    split_metrics = (served or {}).get("test_metrics", {})
+    cold_protein_ci = split_metrics.get("cold_protein", {}).get("concordance_index")
+    per_drug_ci = (served or {}).get("training", {}).get("cold_protein_per_drug_ci")
+    margin = (
+        float(cold_protein_ci) - float(per_drug_ci)
+        if cold_protein_ci is not None and per_drug_ci is not None
+        else None
+    )
+    served_available = bool(
+        cold_protein_ci is not None and per_drug_ci is not None
+        and float(cold_protein_ci) > 0.5 and float(cold_protein_ci) > float(per_drug_ci)
+    )
     return {
-        "available": dl_available,
-        "type": "Dual-GRU DTI classifier" if dl_available else "pChEMBL ranking fallback",
-        "reason": None if dl_available else "Trained model is missing or did not exceed chance on cold-protein validation.",
+        "available": served_available,
+        "type": "Davis RandomForest DTI regressor" if served_available else "pChEMBL ranking fallback",
+        "reason": None if served_available else "Trained model is missing or did not exceed chance on cold-protein validation.",
+        "cold_protein_ci": cold_protein_ci,
+        "per_drug_ci": per_drug_ci,
+        "margin": margin,
+        "served_model_metrics": served,
+        "dual_gru_metrics": dl,
         "metrics": dl,
         "metrics_caveat": "Not prospective or clinical validation.",
         "ml_baseline": {

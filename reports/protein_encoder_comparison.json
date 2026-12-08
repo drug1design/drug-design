@@ -1,0 +1,61 @@
+{
+  "dataset_rows": 25772,
+  "feature_shapes": {
+    "old": [
+      25772,
+      533
+    ],
+    "new": [
+      25772,
+      1537
+    ]
+  },
+  "protein_nearest_neighbor_cosine": {
+    "old": {
+      "protein_count": 303,
+      "min": 0.9908913917938302,
+      "median": 0.998386157494989,
+      "method": "cosine over full encoder output; nearest different target_id, self-comparison excluded"
+    },
+    "new": {
+      "protein_count": 303,
+      "min": 0.5910632727570708,
+      "median": 0.7617255979647947,
+      "method": "cosine over full encoder output; nearest different target_id, self-comparison excluded"
+    }
+  },
+  "cold_protein": {
+    "old_rf": {
+      "mse": 0.6101381672335082,
+      "rmse": 0.7811134150899651,
+      "pearson": 0.5817324463207648,
+      "spearman": 0.5444240799223078,
+      "concordance_index": 0.7832995502732234
+    },
+    "new_rf": {
+      "mse": 0.6698510857631199,
+      "rmse": 0.8184443082843939,
+      "pearson": 0.5184992500164333,
+      "spearman": 0.5078619789686348,
+      "concordance_index": 0.7628156882649522
+    },
+    "per_drug_mean": {
+      "mse": 0.7189415916852261,
+      "rmse": 0.8479042349730458,
+      "concordance_index": 0.7390198701031354,
+      "pearson": 0.46943699459865296,
+      "spearman": 0.4629982181597009
+    },
+    "old_margin": 0.04427968017008799,
+    "new_margin": 0.02379581816181675,
+    "margin_increase": -0.020483862008271236
+  },
+  "decision": "retain current served model",
+  "parameters": {
+    "n_estimators": 200,
+    "max_features": 0.33,
+    "min_samples_leaf": 2,
+    "random_state": 42,
+    "n_jobs": -1
+  }
+}

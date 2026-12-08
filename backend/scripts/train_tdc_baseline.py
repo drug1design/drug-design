@@ -1,4 +1,4 @@
-﻿"""Train TDC DTI random-forest baselines using TDC's default published split recipe.
+"""Train TDC DTI random-forest baselines using TDC's default published split recipe.
 
 The data files are the official TDC Dataverse resources. Features are a 512-bit
 RDKit Morgan fingerprint plus normalized target amino-acid composition and length.

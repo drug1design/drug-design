@@ -1,8 +1,9 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import hashlib
 import math
+import zlib
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,6 +26,28 @@ def _protein_encoding(sequence: str):
     counts = np.fromiter((clean.count(aa) for aa in AA), dtype=np.float32)
     counts /= len(clean)
     return np.concatenate((counts, np.array([math.log1p(len(clean)) / 10], dtype=np.float32)))
+
+
+def _protein_kmer_encoding(sequence: str, n_features: int = 1024):
+    """Stable hashed 3-mer counts, L2-normalized, plus normalized log length.
+
+    The 3-mer vector is hashed with CRC32 so feature indices are reproducible across
+    Python processes and versions. Nonstandard residues are omitted, matching the
+    existing sequence encoder's treatment of characters outside the 20 amino acids.
+    """
+    clean = "".join(char for char in str(sequence).upper() if char in AA)
+    if not clean:
+        return None
+    counts = np.zeros(n_features, dtype=np.float32)
+    for index in range(max(0, len(clean) - 2)):
+        kmer = clean[index:index + 3].encode("ascii")
+        bucket = zlib.crc32(kmer) % n_features
+        counts[bucket] += 1.0
+    norm = float(np.linalg.norm(counts))
+    if norm:
+        counts /= norm
+    length = np.array([math.log1p(len(clean)) / 10], dtype=np.float32)
+    return np.concatenate((counts, length))
 
 
 def _fingerprint(smiles: str):
@@ -54,7 +77,7 @@ def _max_cosine(query: np.ndarray, training: np.ndarray) -> float:
     return float(np.clip(sims.max(initial=0), -1.0, 1.0))
 
 
-def _domain_thresholds(bundle):
+def _domain_thresholds(bundle, persist=True):
     if bundle.get("domain_thresholds") and "compound_tanimoto_median" in bundle["domain_thresholds"]:
         return bundle["domain_thresholds"]
     fps = np.unique(bundle["train_fingerprints"], axis=0)
@@ -83,25 +106,37 @@ def _domain_thresholds(bundle):
         "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities",
     }
     bundle["domain_thresholds"] = thresholds
-    model_path = MODEL_DIR / f"{bundle['dataset']}_random_forest.joblib"
-    joblib.dump(bundle, model_path, compress=3)
-    if METRICS_PATH.is_file():
-        report = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-        report["datasets"][bundle["dataset"]]["domain_thresholds"] = thresholds
-        report["datasets"][bundle["dataset"]]["model_sha256"] = hashlib.sha256(model_path.read_bytes()).hexdigest()
-        METRICS_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    if persist:
+        model_path = _bundle_path(bundle["dataset"])
+        joblib.dump(bundle, model_path, compress=3)
+        if METRICS_PATH.is_file():
+            report = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+            report["datasets"][bundle["dataset"]]["domain_thresholds"] = thresholds
+            report["datasets"][bundle["dataset"]]["model_sha256"] = hashlib.sha256(model_path.read_bytes()).hexdigest()
+            METRICS_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return thresholds
+
+
+def _bundle_filename(dataset: str) -> str:
+    if dataset == "davis" and (MODEL_DIR / "davis_served.joblib").is_file():
+        return "davis_served.joblib"
+    return f"{dataset}_random_forest.joblib"
+
+
+def _bundle_path(dataset: str) -> Path:
+    return MODEL_DIR / _bundle_filename(dataset)
 
 
 @lru_cache(maxsize=3)
 def load_bundle(dataset: str):
     if dataset not in {"davis", "kiba", "bindingdb_kd"}:
         raise ValueError("Unknown baseline dataset.")
-    path = MODEL_DIR / f"{dataset}_random_forest.joblib"
+    path = _bundle_path(dataset)
     if not path.is_file():
         raise FileNotFoundError(f"No trained baseline is available for {dataset}.")
     bundle = joblib.load(path)
-    _domain_thresholds(bundle)
+    if not bundle.get("domain_thresholds"):
+        _domain_thresholds(bundle)
     return bundle
 
 
@@ -115,7 +150,10 @@ def predict(dataset: str, sequence: str, smiles_values: list[str]):
     bundle = load_bundle(dataset)
     model = bundle["model"]
     thresholds = bundle["domain_thresholds"]
-    protein = _protein_encoding(sequence)
+    if bundle.get("protein_encoder") == "hashed_3mer_crc32_l2":
+        protein = _protein_kmer_encoding(sequence)
+    else:
+        protein = _protein_encoding(sequence)
     if protein is None:
         raise ValueError("Target sequence contains no standard amino-acid residues.")
     rows = []
@@ -137,5 +175,8 @@ def predict(dataset: str, sequence: str, smiles_values: list[str]):
         spread = float(tree_values.std(ddof=1)) if len(tree_values) > 1 else 0.0
         radius = max(spread * float(bundle["conformal_q90"]), 1e-6)
         confidence = "high" if compound_similarity >= thresholds["compound_tanimoto_median"] and protein_similarity >= thresholds["protein_composition_cosine_median"] else "medium"
-        rows.append({"input": smiles, "valid": True, "prediction": mean, "affinity_scale": bundle["affinity_scale"], "confidence": confidence, "confidence_basis": "nearest-neighbor support relative to the training-set distribution", "applicability_domain": domain, "uncertainty": {"method": "validation-calibrated 90% split-conformal interval using random-forest tree spread", "nominal_coverage": 0.90, "lower": mean - radius, "upper": mean + radius, "half_width": radius}})
+        uncertainty_method = bundle.get("uncertainty_calibration", {}).get(
+            "method", "validation-calibrated 90% split-conformal interval using random-forest tree spread"
+        )
+        rows.append({"input": smiles, "valid": True, "prediction": mean, "affinity_scale": bundle["affinity_scale"], "confidence": confidence, "confidence_basis": "nearest-neighbor support relative to the training-set distribution", "applicability_domain": domain, "uncertainty": {"method": uncertainty_method, "nominal_coverage": 0.90, "lower": mean - radius, "upper": mean + radius, "half_width": radius}})
     return {"dataset": bundle["dataset"], "affinity_scale": bundle["affinity_scale"], "feature_spec": bundle["feature_spec"], "results": rows}

@@ -1,4 +1,4 @@
-﻿"""Train PyTorch DTI regressors and compare with RF on identical TDC splits.
+"""Train PyTorch DTI regressors and compare with RF on identical TDC splits.
 
 No model is deployed unless it has >=5% lower RMSE and Pearson/Spearman no
 worse by >0.02 than RF on random, cold-target, and cold-compound evaluations.
