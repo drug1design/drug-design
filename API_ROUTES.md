@@ -1,6 +1,6 @@
 ﻿# FastAPI routes
 
-The running application is defined in `backend/app/main.py`; the older modules in `backend/app/routers/` describe parallel endpoints but are not mounted by that app. The route shapes below follow the mounted application.
+The running application is defined in `backend/app/main.py`; every route is registered directly on that app. The route shapes below follow it.
 
 | Method | Full path | Query/path parameters | Request body | Response shape |
 |---|---|---|---|---|
