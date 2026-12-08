@@ -147,25 +147,34 @@ docker compose exec backend python scripts/backup_sqlite.py --keep 7
 dti-platform/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py          # FastAPI app
-│   │   ├── models.py        # SQLAlchemy models
-│   │   ├── schemas.py       # Pydantic schemas
-│   │   ├── database.py      # DB connection
-│   │   └── routers/         # API endpoints
-│   ├── scripts/
-│   │   └── import_chembl.py # Data import script
-│   ├── data/
-│   │   └── dti.db           # SQLite database
+│   │   ├── main.py          # FastAPI app (كل الـ routes متعرّفة هنا)
+│   │   ├── config.py        # الإعدادات (pydantic-settings)
+│   │   ├── db.py            # اتصال SQLite (sqlite3)
+│   │   ├── core/security.py # تشفير كلمات المرور
+│   │   └── services/        # chemistry, dti_baseline, evidence_confidence, target_reporting
+│   ├── scripts/             # استيراد ChEMBL، التدريب، النسخ الاحتياطي
+│   ├── tests/               # اختبارات pytest
+│   ├── data/dti.db          # قاعدة SQLite
+│   ├── models/              # نماذج مدرّبة (joblib / pt) ومقاييسها
 │   ├── requirements.txt
+│   ├── requirements-dev.txt # + pytest و httpx2
 │   └── run.py
-└── frontend/
-    ├── src/
-    │   ├── pages/           # React pages
-    │   ├── api.js           # API client
-    │   └── index.css        # Styles
-    ├── package.json
-    └── vite.config.js
+├── frontend/
+│   ├── src/
+│   │   ├── pages/           # Overview, Targets, Compounds, Bioactivity, Screening, Admet, Evaluation, ApiReference
+│   │   ├── components/      # Shell, Viewer, ui, Icons, ...
+│   │   ├── api.js           # API client
+│   │   └── i18n.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── pipeline/Makefile        # make curate / make test
+├── src/                     # خط بيانات Davis (fetch, clean, baselines, evaluation)
+├── data/                    # بيانات Davis الخام والمعالجة
+├── reports/                 # مخرجات src/
+└── docs/
 ```
+
+التفاصيل الكاملة في `PROJECT_STRUCTURE.md`.
 
 ## ملاحظات
 
