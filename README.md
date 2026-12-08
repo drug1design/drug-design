@@ -28,6 +28,23 @@ py -3.14 scripts\import_chembl_api.py --targets 100 --activities 25
 النشاط لكل بروتين. يتم توصيل معرفات PDB وUniProt والـFASTA من الخدمات العامة
 الموثوقة. تمت تجزئة البروتينات من حالة EGFR وحيدة إلى قاعدة تحتوي على 100 بروتين.
 
+### تسجيل إصدار ChEMBL وتاريخ التنزيل
+
+قاعدة `backend/data/dti.db` الحالية مفيهاش إصدار ChEMBL ولا تاريخ تنزيل مسجّلين،
+فالـ API بيرجّع `Not available (not recorded)`. لتسجيلهم، حط القيم الحقيقية
+(من ملاحظات إصدار ChEMBL للملف اللي اتنزّل فعلًا) في ملف `.env`:
+
+```
+CHEMBL_VERSION=
+CHEMBL_DOWNLOAD_DATE=        # بصيغة YYYY-MM-DD
+```
+
+- مع Docker Compose: ملف `.env` في جذر المشروع.
+- مع `python run.py` من داخل `backend/`: ملف `backend/.env` (الإعدادات بتقرا `.env` من مجلد التشغيل).
+
+القيم بتظهر في `GET /api/evidence` (`dataset.release` و`dataset.download_date`)
+وفي `GET /api/report/target/{target_id}` (`provenance`). سيبها فاضية لو مش معروفة.
+
 ## التشغيل
 
 ### المتطلبات
