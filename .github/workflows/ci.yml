@@ -21,6 +21,7 @@ jobs:
       - run: python -m compileall -q backend/app backend/scripts backend/run.py
       - run: python -m pytest tests -q
         working-directory: backend
+      - run: make -C pipeline test
 
   frontend:
     runs-on: ubuntu-latest
