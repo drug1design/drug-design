@@ -1,0 +1,4 @@
+-r requirements.txt
+# Test-only dependencies. starlette's TestClient imports httpx2.
+pytest>=9.2.0
+httpx2>=2.18.0
