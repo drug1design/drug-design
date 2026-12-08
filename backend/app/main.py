@@ -168,6 +168,8 @@ class PredictRequest(BaseModel):
     top_n: int = Field(default=20, ge=1, le=100)
     min_confidence: Literal["high", "medium", "low"] | None = None
     exclude_single_measurement: bool = False
+    ranking: Literal["experimental", "predicted"] = "experimental"
+    candidate_pool: int = Field(default=200, ge=1, le=500)
 
 
 class BatchRequest(BaseModel):
@@ -707,6 +709,31 @@ def activities(
     }
 
 
+def _served_model_predictions(sequence: str | None, smiles_values: list[str], dataset: str = "davis"):
+    """Score candidate SMILES against the served DTI regressor.
+
+    Returns the service payload, or None with a reason when the model cannot be
+    applied, so the caller can fall back to experimental ranking and say why.
+    """
+    if not model_status()["available"]:
+        return None, "The served model did not pass its cold-protein gate, so predicted ranking is unavailable."
+    if not sequence or not sequence.strip():
+        return None, "This target has no stored sequence, which the model needs as input."
+    if not smiles_values:
+        return None, "No candidate compound has a stored SMILES string."
+    try:
+        from app.services.dti_baseline import predict as baseline_predict
+
+        return baseline_predict(dataset, sequence, smiles_values), None
+    except Exception as error:  # pragma: no cover - depends on local model files
+        logger.warning(
+            "served model prediction failed: %s",
+            error,
+            extra={"error_type": type(error).__name__},
+        )
+        return None, f"The served model could not be loaded or applied: {error}"
+
+
 @app.post("/api/predict")
 def predict(
     payload: PredictRequest,
@@ -725,6 +752,8 @@ def predict(
         payload.exclude_single_measurement, exclude_single_measurement
     )
     needs_confidence_filter = bool(confidence_filter or exclude_single)
+    wants_prediction = payload.ranking == "predicted"
+    needs_full_scan = needs_confidence_filter or wants_prediction
     protein = None
     protein_id = None
     pdb = None
@@ -779,10 +808,10 @@ def predict(
 
         protein_id = protein["id"]
         pdb = protein["pdb_id"]
-        limit_clause = "" if needs_confidence_filter else " LIMIT ?"
+        limit_clause = "" if needs_full_scan else " LIMIT ?"
         arguments = (
             (protein["id"],)
-            if needs_confidence_filter
+            if needs_full_scan
             else (protein["id"], payload.top_n)
         )
         rows = connection.execute(
@@ -810,9 +839,8 @@ def predict(
                     confidence_filter,
                     exclude_single,
                 )
-            ][:payload.top_n]
-        else:
-            rows = rows[:payload.top_n]
+            ]
+        rows = rows[:payload.candidate_pool if wants_prediction else payload.top_n]
         evidence_rows = [
             {
                 "row": row,
@@ -826,12 +854,27 @@ def predict(
             }
             for row in rows
         ]
-    return {
-        "results": [
+
+    model_output = None
+    fallback_reason = None
+    if wants_prediction:
+        model_output, fallback_reason = _served_model_predictions(
+            protein["fasta"],
+            [item["row"]["smiles"] or "" for item in evidence_rows if item["row"]["smiles"]],
+        )
+    scored_by_smiles = {}
+    if model_output:
+        scored_by_smiles = {row["input"]: row for row in model_output["results"]}
+
+    results = []
+    for item in evidence_rows:
+        smiles = item["row"]["smiles"] or ""
+        scored = scored_by_smiles.get(smiles)
+        results.append(
             {
                 "name": item["row"]["name"] or "Unknown",
                 "chembl_id": item["row"]["chembl_id"],
-                "smiles": item["row"]["smiles"] or "",
+                "smiles": smiles,
                 "predicted_affinity": item["row"]["affinity"] or 0,
                 "dl_probability": None,
                 "ml_probability": None,
@@ -841,9 +884,50 @@ def predict(
                 "uncertainty": item["uncertainty"],
                 "evidence_confidence": item["evidence_confidence"],
                 "evidence_label": "Experimental",
+                "model_affinity": (scored or {}).get("prediction"),
+                "model_affinity_scale": (model_output or {}).get("affinity_scale"),
+                "model_confidence": (scored or {}).get("confidence"),
+                "model_uncertainty": (scored or {}).get("uncertainty"),
+                "model_applicability_domain": (scored or {}).get("applicability_domain"),
             }
-            for item in evidence_rows
-        ],
+        )
+
+    applied = "experimental"
+    if model_output:
+        applied = "predicted"
+        # Candidates the model declined to score (outside its applicability
+        # domain) keep their experimental order below every scored candidate.
+        results.sort(
+            key=lambda result: (
+                result["model_affinity"] is not None,
+                result["model_affinity"] if result["model_affinity"] is not None else 0.0,
+            ),
+            reverse=True,
+        )
+        for result in results:
+            if result["model_affinity"] is not None:
+                result["prediction_source"] = (
+                    f"{model_output['dataset']} RandomForest predicted {model_output['affinity_scale']}"
+                )
+        scored_count = sum(1 for result in results if result["model_affinity"] is not None)
+        if not scored_count:
+            applied = "experimental"
+            fallback_reason = (
+                "No candidate fell inside the model's applicability domain, "
+                "so the experimental order was kept."
+            )
+
+    return {
+        "results": results[:payload.top_n],
+        "ranking": {
+            "requested": payload.ranking,
+            "applied": applied,
+            "reason": fallback_reason,
+            "candidates_considered": len(evidence_rows),
+            "candidates_scored": sum(
+                1 for result in results if result["model_affinity"] is not None
+            ),
+        },
         "model": model_status(),
     }
 

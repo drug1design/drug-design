@@ -156,27 +156,40 @@ def predict(dataset: str, sequence: str, smiles_values: list[str]):
         protein = _protein_encoding(sequence)
     if protein is None:
         raise ValueError("Target sequence contains no standard amino-acid residues.")
-    rows = []
-    for idx, smiles in enumerate(smiles_values, start=1):
+    protein_similarity = _max_cosine(protein, bundle["train_protein_profiles"])
+    protein_far = protein_similarity < thresholds["protein_composition_cosine_min"]
+    uncertainty_method = bundle.get("uncertainty_calibration", {}).get(
+        "method", "validation-calibrated 90% split-conformal interval using random-forest tree spread"
+    )
+
+    rows: list[dict] = []
+    scorable: list[tuple[int, np.ndarray]] = []
+    for smiles in smiles_values:
         fp = _fingerprint(smiles)
         if fp is None:
             rows.append({"input": smiles, "valid": False, "error": "RDKit could not parse this SMILES.", "prediction": None, "uncertainty": {"status": "not computed"}})
             continue
         compound_similarity = _max_tanimoto(fp, bundle["train_fingerprints"])
-        protein_similarity = _max_cosine(protein, bundle["train_protein_profiles"])
-        far = compound_similarity < thresholds["compound_tanimoto_min"] or protein_similarity < thresholds["protein_composition_cosine_min"]
+        far = compound_similarity < thresholds["compound_tanimoto_min"] or protein_far
         domain = {"status": "outside" if far else "inside", "nearest_training_compound_tanimoto": compound_similarity, "nearest_training_target_composition_cosine": protein_similarity, "thresholds": thresholds}
         if far:
             rows.append({"input": smiles, "valid": True, "prediction": None, "affinity_scale": bundle["affinity_scale"], "confidence": "low", "confidence_basis": "nearest-neighbor support relative to the training-set distribution", "applicability_domain": domain, "uncertainty": {"status": "not estimated: query is outside the training applicability domain", "method": "nearest-neighbor domain check"}})
             continue
-        X = np.concatenate((fp.astype(np.float32), protein))[None, :]
-        tree_values = np.fromiter((float(tree.predict(X)[0]) for tree in model.estimators_), dtype=np.float64)
-        mean = float(tree_values.mean())
-        spread = float(tree_values.std(ddof=1)) if len(tree_values) > 1 else 0.0
-        radius = max(spread * float(bundle["conformal_q90"]), 1e-6)
         confidence = "high" if compound_similarity >= thresholds["compound_tanimoto_median"] and protein_similarity >= thresholds["protein_composition_cosine_median"] else "medium"
-        uncertainty_method = bundle.get("uncertainty_calibration", {}).get(
-            "method", "validation-calibrated 90% split-conformal interval using random-forest tree spread"
-        )
-        rows.append({"input": smiles, "valid": True, "prediction": mean, "affinity_scale": bundle["affinity_scale"], "confidence": confidence, "confidence_basis": "nearest-neighbor support relative to the training-set distribution", "applicability_domain": domain, "uncertainty": {"method": uncertainty_method, "nominal_coverage": 0.90, "lower": mean - radius, "upper": mean + radius, "half_width": radius}})
+        rows.append({"input": smiles, "valid": True, "prediction": None, "affinity_scale": bundle["affinity_scale"], "confidence": confidence, "confidence_basis": "nearest-neighbor support relative to the training-set distribution", "applicability_domain": domain, "uncertainty": None})
+        scorable.append((len(rows) - 1, np.concatenate((fp.astype(np.float32), protein))))
+
+    if scorable:
+        # One pass per tree over every in-domain query, instead of one call per
+        # (tree, query) pair: same values, far fewer scikit-learn round trips.
+        X = np.stack([features for _, features in scorable])
+        tree_values = np.stack([tree.predict(X) for tree in model.estimators_]).astype(np.float64)
+        means = tree_values.mean(axis=0)
+        spreads = tree_values.std(axis=0, ddof=1) if len(model.estimators_) > 1 else np.zeros(len(scorable))
+        for position, (row_index, _) in enumerate(scorable):
+            mean = float(means[position])
+            radius = max(float(spreads[position]) * float(bundle["conformal_q90"]), 1e-6)
+            rows[row_index]["prediction"] = mean
+            rows[row_index]["uncertainty"] = {"method": uncertainty_method, "nominal_coverage": 0.90, "lower": mean - radius, "upper": mean + radius, "half_width": radius}
+
     return {"dataset": bundle["dataset"], "affinity_scale": bundle["affinity_scale"], "feature_spec": bundle["feature_spec"], "results": rows}
