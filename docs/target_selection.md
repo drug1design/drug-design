@@ -24,7 +24,7 @@
 من مجلد `backend` شغّل:
 
 ```powershell
-py -3.14 scripts\select_chembl_targets.py --batch-size 200 --delay 0.2
+py -3 scripts/select_chembl_targets.py --batch-size 200 --delay 0.2
 ```
 
 يحفظ السكربت تقدمه في `backend/data/chembl_target_selection_checkpoint.json` ويستأنف منه. ملفات القائمة تُكتب بعد بلوغ العدد المطلوب، ولا يُكتب إصدار قاعدة البيانات إلى الإعدادات تلقائيًا.

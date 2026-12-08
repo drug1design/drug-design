@@ -1,4 +1,5 @@
-FROM python:3.11-slim
+# Same interpreter as CI and local development (see .github/workflows/ci.yml).
+FROM python:3.15.2-slim
 
 WORKDIR /app
 

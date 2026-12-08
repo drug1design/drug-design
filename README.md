@@ -21,7 +21,7 @@
 
 ```powershell
 cd "d:\IT project\dti-platform\backend"
-py -3.14 scripts\import_chembl_api.py --targets 100 --activities 25
+py -3 scripts/import_chembl_api.py --targets 100 --activities 25
 ```
 
 `--targets` يحدد عدد البروتينات البشرية، و`--activities` يحدد أعلى حد من سجلات
@@ -49,7 +49,7 @@ CHEMBL_DOWNLOAD_DATE=        # بصيغة YYYY-MM-DD
 
 ### المتطلبات
 
-- Python 3.9+
+- Python 3.10+ (‎3.15.2 هو الإصدار المستخدم في التطوير والـ CI وصورة Docker)
 - Node.js 18+
 - pip و npm
 
@@ -60,8 +60,11 @@ cd "d:\IT project\dti-platform\backend"
 
 # تثبيت المكتبات
 pip install -r requirements.txt
+# أو للتطوير والاختبارات: pip install -r requirements-dev.txt
 
-# استيراد البيانات (اختياري - إذا لم تكن البيانات موجودة)
+# استيراد البيانات — تخطَّ الخطوة دي لو backend\data\dti.db موجودة.
+# تحذير: ‎--reset بيحذف dti.db بالكامل قبل الاستيراد. القاعدة المرفوعة
+# مع المشروع فيها بيانات ChEMBL مستوردة؛ متشغّلهاش غير لو عايز تبدأ من الصفر.
 py -3 scripts\import_chembl.py --reset
 
 # تشغيل السيرفر
