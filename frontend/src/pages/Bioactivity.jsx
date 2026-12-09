@@ -1,7 +1,7 @@
 /* ChEMBL 37 measured activity records. */
 
 import React, { useEffect, useState } from "react";
-import { AssayBadge, Stats } from "../components/ui.jsx";
+import { AssayBadge, Missing, orMissing, Stats } from "../components/ui.jsx";
 import { IconChart, IconGrid, IconPulse, IconSearch } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
@@ -97,10 +97,10 @@ function Bioactivity() {
           <tbody>
             {loading ? <tr><td colSpan="7">Loading...</td></tr> : error ? <tr><td colSpan="7">{error}</td></tr> : records.length ? records.map((r, i) => (
               <tr key={`${r.id}-${i}`}>
-                <td><span className="dd-cell-name"><span className="is-strong">{r.compound_chembl_id || "-"}</span><em>{r.compound_name || "-"}</em></span></td>
-                <td className="is-strong">{r.protein_name || r.protein_chembl_id || "-"}</td><td>{r.standard_type ? <AssayBadge type={r.standard_type} /> : r.assay_type || "-"}</td>
-                <td className="is-num">{formatValue(r)}</td><td className="is-num" style={{ color: "var(--dd-brand)", fontWeight: 700 }}>{fmtScore(r.pchembl_value)}</td>
-                <td style={{ color: "var(--dd-mute)" }}>{r.document_journal || r.assay_chembl_id || "-"}</td><td className="is-num" style={{ color: "var(--dd-mute)" }}>{r.document_year ?? "-"}</td>
+                <td><span className="dd-cell-name"><span className="is-strong">{r.compound_chembl_id || <Missing />}</span><em>{r.compound_name || <Missing />}</em></span></td>
+                <td className="is-strong">{r.protein_name || r.protein_chembl_id || <Missing />}</td><td>{r.standard_type ? <AssayBadge type={r.standard_type} /> : r.assay_type || <Missing />}</td>
+                <td className="is-num">{orMissing(formatValue(r))}</td><td className="is-num" style={{ color: "var(--dd-brand)", fontWeight: 700 }}>{orMissing(fmtScore(r.pchembl_value))}</td>
+                <td style={{ color: "var(--dd-mute)" }}>{r.document_journal || r.assay_chembl_id || <Missing />}</td><td className="is-num" style={{ color: "var(--dd-mute)" }}>{r.document_year ?? <Missing />}</td>
               </tr>
             )) : <tr><td colSpan="7">No activity records match these filters.</td></tr>}
           </tbody>

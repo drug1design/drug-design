@@ -1,8 +1,8 @@
 /* Compound properties and activity counts from ChEMBL. */
 
 import React, { useEffect, useState } from "react";
-import { Stats } from "../components/ui.jsx";
-import { IconFlask, IconHex, IconPulse, IconSearch } from "../components/Icons.jsx";
+import { Missing, orMissing, Stats } from "../components/ui.jsx";
+import { IconHex, IconPulse, IconSearch } from "../components/Icons.jsx";
 import { fetchCompounds, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
 
@@ -58,8 +58,6 @@ function Compounds() {
       <Stats items={[
         { value: formatCount(stats?.compounds), label: "Unique compounds", icon: <IconHex /> },
         { value: formatCount(stats?.activities), label: "Measured activity records", icon: <IconPulse /> },
-        { value: formatCount(compounds.filter((item) => item.molecular_weight != null).length), label: "With molecular weight on this page", icon: <IconFlask /> },
-        { value: formatCount(compounds.filter((item) => item.alogp != null).length), label: "With cLogP on this page", icon: <IconFlask /> },
       ]} />
 
       <form className="dd-search-form dd-mt16" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
@@ -75,6 +73,12 @@ function Compounds() {
           <span className="dd-card-title">Compounds</span>
           <button type="button" className="dd-link" onClick={exportCompounds} disabled={!compounds.length}>Export current page ({formatCount(compounds.length)}) CSV →</button>
         </div>
+        {!loading && !error && compounds.length > 0 && (
+          <p className="dd-table-note">
+            Missing data on this page only: {formatCount(compounds.length - compounds.filter((item) => item.molecular_weight != null).length)} of {formatCount(compounds.length)} compounds
+            have no molecular weight and {formatCount(compounds.length - compounds.filter((item) => item.alogp != null).length)} of {formatCount(compounds.length)} have no cLogP.
+          </p>
+        )}
         <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Compounds table">
         <table className="dd-table">
           <thead>
@@ -86,12 +90,12 @@ function Compounds() {
           <tbody>
             {loading ? <tr><td colSpan="6">Loading...</td></tr> : error ? <tr><td colSpan="6">{error}</td></tr> : compounds.length ? compounds.map((item) => (
               <tr key={item.chembl_id}>
-                <td><span className="dd-cell-name"><span className="is-strong">{item.name || item.chembl_id}</span><em>{item.chembl_id}</em></span></td>
-                <td className="is-num">{formatNumber(item.molecular_weight)}</td>
-                <td className="is-num">{formatNumber(item.alogp)}</td>
-                <td className="is-num">{item.max_phase ?? "—"}</td>
-                <td className="is-num">{formatCount(item.ro5_violations)}</td>
-                <td className="is-num">{formatCount(item.activity_count)}</td>
+                <td><span className="dd-cell-name"><span className="is-strong">{item.name || item.chembl_id}</span>{item.name && <em>{item.chembl_id}</em>}</span></td>
+                <td className="is-num">{orMissing(formatNumber(item.molecular_weight))}</td>
+                <td className="is-num">{orMissing(formatNumber(item.alogp))}</td>
+                <td className="is-num">{item.max_phase ?? <Missing />}</td>
+                <td className="is-num">{orMissing(formatCount(item.ro5_violations))}</td>
+                <td className="is-num">{orMissing(formatCount(item.activity_count))}</td>
               </tr>
             )) : <tr><td colSpan="6">No compounds match this search.</td></tr>}
           </tbody>

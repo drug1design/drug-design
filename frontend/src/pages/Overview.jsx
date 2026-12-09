@@ -1,7 +1,7 @@
 /* Dataset summary, measured activity and live PDB structure metadata. */
 
 import React, { useEffect, useState } from "react";
-import { Stats, Bar, KV, AssayBadge } from "../components/ui.jsx";
+import { Stats, Bar, KV, AssayBadge, Missing, orMissing } from "../components/ui.jsx";
 import Viewer from "../components/Viewer.jsx";
 import { IconChart, IconFlask, IconHex, IconPlay, IconPulse, IconTarget } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
@@ -109,13 +109,13 @@ function Overview({ onNavigate }) {
                   <tr key={row.id}>
                     <td>
                       <span className="dd-cell-name">
-                        <span className="is-strong">{row.compound_name || row.compound_chembl_id || "—"}</span>
-                        <em>{row.compound_chembl_id || "—"}</em>
+                        <span className="is-strong">{row.compound_name || row.compound_chembl_id || <Missing />}</span>
+                        {row.compound_name && row.compound_chembl_id && <em>{row.compound_chembl_id}</em>}
                       </span>
                     </td>
-                    <td className="is-strong">{row.protein_name || row.protein_chembl_id || "—"}</td>
-                    <td>{row.standard_type ? <AssayBadge type={row.standard_type} /> : <span className="dd-chip">{row.assay_type || "—"}</span>}</td>
-                    <td className="is-num is-strong">{score(row.pchembl_value)}</td>
+                    <td className="is-strong">{row.protein_name || row.protein_chembl_id || <Missing />}</td>
+                    <td>{row.standard_type ? <AssayBadge type={row.standard_type} /> : row.assay_type ? <span className="dd-chip">{row.assay_type}</span> : <Missing />}</td>
+                    <td className="is-num is-strong">{orMissing(score(row.pchembl_value))}</td>
                   </tr>
                 ))}
                 {!loading && !error && latest.length === 0 && <tr><td colSpan="4">No measured bioactivity records are available.</td></tr>}

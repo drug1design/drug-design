@@ -46,4 +46,17 @@ const AssayBadge = ({ type }) => (
   <span className={`dd-badge dd-badge-${ASSAY_BADGE_TONES[String(type).toLowerCase()] || "other"}`}>{type}</span>
 );
 
-export { Stats, Bar, KV, AssayBadge };
+/* One symbol for a value the API did not return, in every table. Screen readers hear
+   "Not available" instead of "dash"; the title gives the same words on hover. */
+const MISSING_LABEL = "Not available";
+const Missing = () => (
+  <span className="dd-missing" title={MISSING_LABEL}>
+    <span aria-hidden="true">—</span>
+    <span className="dd-sr-only">{MISSING_LABEL}</span>
+  </span>
+);
+/* The page formatters return "-" when a value is absent. Only that exact placeholder (or
+   nothing at all) becomes <Missing />; real values, including negatives like "-0.3", pass through. */
+const orMissing = (text) => (text === "-" || text === null || text === undefined || text === "" ? <Missing /> : text);
+
+export { Stats, Bar, KV, AssayBadge, Missing, orMissing };

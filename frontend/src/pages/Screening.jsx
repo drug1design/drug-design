@@ -141,7 +141,7 @@ function Screening() {
                 <tr key={h.n}>
                   <td className="is-id">{h.n}</td>
                   <td>
-                    <span className="dd-cell-name"><span className="is-strong">{h.name}</span><em>{h.id}</em></span>
+                    <span className="dd-cell-name"><span className="is-strong">{h.name}</span>{h.id && h.id !== h.name && <em>{h.id}</em>}</span>
                   </td>
                   <td>
                     <span style={{ display: "grid", gap: 3 }}>
