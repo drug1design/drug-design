@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Stats, Bar, KV, AssayBadge } from "../components/ui.jsx";
 import Viewer from "../components/Viewer.jsx";
-import { IconChart, IconFunnel, IconHex, IconPulse, IconTarget } from "../components/Icons.jsx";
+import { IconChart, IconFlask, IconHex, IconPlay, IconPulse, IconTarget } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
@@ -74,11 +74,16 @@ function Overview({ onNavigate }) {
   return (
     <>
       <section className="dd-hero">
-        <h1 className="dd-h1 dd-hero-title">Drug–target evidence and <span className="dd-hero-accent">affinity analysis</span></h1>
+        <div className="dd-hero-art" aria-hidden="true">
+          <span className="dd-hero-ring" />
+          <span className="dd-hero-core" />
+          <span className="dd-hero-ring dd-hero-ring-2" />
+        </div>
+        <h1 className="dd-h1 dd-hero-title">Drug–Target Evidence and Affinity <span className="dd-hero-accent">Analysis</span></h1>
         <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
         <div className="dd-head-actions">
-          <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}><IconFunnel /> Start Screening</button>
-          <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}>Browse Bioactivity</button>
+          <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}><IconPlay /> Start Screening</button>
+          <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}><IconPulse /> Browse Bioactivity</button>
         </div>
       </section>
 
@@ -93,7 +98,7 @@ function Overview({ onNavigate }) {
         <div className="dd-stack">
           <section className="dd-card dd-card-flush">
             <div className="dd-card-head" style={{ padding: "18px 20px 14px" }}>
-              <span className="dd-card-title">Latest bioactivity records</span>
+              <span className="dd-card-title dd-card-title-icon"><IconFlask /> Latest bioactivity records</span>
               <button type="button" className="dd-link" onClick={() => onNavigate("bioactivity")}>All {count(stats?.activities)} →</button>
             </div>
             <div className="dd-latest-table-wrap">
@@ -141,7 +146,7 @@ function Overview({ onNavigate }) {
         </div>
 
         <section className="dd-card">
-          <div className="dd-card-head"><span className="dd-card-title dd-card-title-icon"><IconTarget /> Structure</span></div>
+          <div className="dd-card-head"><span className="dd-card-title dd-card-title-icon"><IconHex /> Structure</span></div>
           {structureTarget?.pdb_id
             ? <Viewer
                 pdbId={structureTarget.pdb_id}

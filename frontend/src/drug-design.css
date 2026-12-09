@@ -19,7 +19,7 @@
   --dd-card: #ffffff;
   --dd-radius: 16px;
   --dd-radius-lg: 20px;
-  --dd-shadow: 0 1px 2px rgba(15, 40, 90, 0.05), 0 10px 28px rgba(15, 40, 90, 0.06);
+  --dd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(15, 45, 120, 0.08), 0 14px 34px rgba(15, 45, 120, 0.16);
   --dd-warn: #b45309;
 
   display: flex;
@@ -34,17 +34,22 @@
 }
 .dd-app *, .dd-app *::before, .dd-app *::after { box-sizing: border-box; }
 
-/* Fixed, motionless background: soft blue light spots for depth. */
+/* Fixed, motionless background: a saturated blue gradient with white glows and one deep
+   spot for depth, all mixed from the tokens. Its darkest point is #3365cf; every surface
+   that carries text sits on at least 82% white over it (see the glass section). */
 .dd-background {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60vw 50vh at 10% 6%, rgba(56, 189, 248, 0.16), transparent 70%),
-    radial-gradient(55vw 55vh at 94% 28%, rgba(31, 90, 214, 0.12), transparent 70%),
-    radial-gradient(50vw 45vh at 40% 100%, rgba(99, 102, 241, 0.07), transparent 70%),
-    linear-gradient(180deg, var(--dd-card) 0%, var(--dd-bg) 60%);
+    radial-gradient(42vw 38vh at 80% 8%, color-mix(in srgb, var(--dd-card) 55%, transparent), transparent 70%),
+    radial-gradient(38vw 40vh at 4% 96%, color-mix(in srgb, var(--dd-card) 35%, transparent), transparent 70%),
+    radial-gradient(55vw 55vh at 70% 78%, color-mix(in srgb, var(--dd-brand-dark) 35%, transparent), transparent 70%),
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--dd-brand) 30%, var(--dd-card)) 0%,
+      color-mix(in srgb, var(--dd-brand) 60%, var(--dd-card)) 50%,
+      color-mix(in srgb, var(--dd-brand) 85%, var(--dd-card)) 100%);
 }
 
 /* ---------- sidebar ---------- */
@@ -62,7 +67,8 @@
 .dd-logo { display: flex; align-items: center; gap: 10px; padding: 2px 6px 0; }
 .dd-logo-mark {
   width: 34px; height: 34px; border-radius: 11px; flex: 0 0 34px;
-  background: var(--dd-brand); color: #fff;
+  background: linear-gradient(145deg, var(--dd-brand), var(--dd-brand-dark)); color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--dd-brand) 40%, transparent);
   display: grid; place-items: center;
   font-size: 13px; font-weight: 800; letter-spacing: .02em;
 }
@@ -81,7 +87,10 @@
 .dd-nav-item:hover { background: var(--dd-brand-soft); color: var(--dd-ink); }
 .dd-nav-item svg { flex: 0 0 16px; color: currentColor; }
 /* Active item: solid blue with white text (6.0:1). */
-.dd-nav-item.is-on { background: var(--dd-brand); color: var(--dd-card); font-weight: 600; }
+.dd-nav-item.is-on {
+  background: linear-gradient(135deg, var(--dd-brand), var(--dd-brand-dark)); color: var(--dd-card); font-weight: 600;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--dd-brand) 45%, transparent);
+}
 
 .dd-sidebar-foot { margin-top: auto; padding: 14px 8px 2px; font-size: 9.5px; line-height: 1.6; color: var(--dd-faint); }
 
@@ -102,25 +111,45 @@
 .dd-crumbs span:first-child { color: var(--dd-mute); }
 .dd-crumbs i { color: var(--dd-faint); font-style: normal; }
 .dd-crumbs b { font-weight: 600; color: var(--dd-ink); }
-.dd-page { padding: 26px 26px 0; flex: 1 1 auto; }
+.dd-page { margin-top: 14px; padding: 28px 28px 30px; border-radius: var(--dd-radius-lg); flex: 1 1 auto; }
 .dd-h1 { margin: 0; font-size: 38px; line-height: 1.08; font-weight: 750; letter-spacing: -.035em; color: var(--dd-ink); }
 .dd-sub { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: var(--dd-mute); max-width: 74ch; }
 .dd-head-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
 
 /* ---------- overview hero ---------- */
-/* A CSS-only glowing orb on the right stands in for the illustration; it sits
-   beside the text, never behind it, and is hidden where the hero gets narrow. */
-.dd-hero { position: relative; padding: 18px 0 8px; }
-.dd-hero::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  right: 4%; top: 50%; width: 260px; aspect-ratio: 1; transform: translateY(-50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 30%, var(--dd-card) 0 8%, transparent 32%),
-    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--dd-brand) 34%, transparent) 0 38%, color-mix(in srgb, var(--dd-brand) 10%, transparent) 62%, transparent 71%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dd-card) 70%, transparent);
+/* CSS-only stand-in for the protein illustration: a cluster of blue "atoms" with a light
+   highlight, two orbit rings and a glow. Decorative (aria-hidden), static, no images.
+   It sits beside the text, never behind it, and is hidden where the hero gets narrow. */
+.dd-hero { position: relative; isolation: isolate; padding: 8px 0 6px; }
+.dd-hero-art {
+  position: absolute; z-index: -1; pointer-events: none;
+  right: 3%; top: 50%; width: 320px; height: 250px; transform: translateY(-50%);
 }
-.dd-hero-title { font-size: 48px; max-width: 18ch; }
+.dd-hero-core {
+  position: absolute; left: 50%; top: 50%; width: 190px; height: 190px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 26%, var(--dd-card) 0 5%, transparent 16%),
+    radial-gradient(circle at 26% 46%, color-mix(in srgb, var(--dd-brand) 45%, var(--dd-card)) 0 11%, transparent 12%),
+    radial-gradient(circle at 46% 24%, color-mix(in srgb, var(--dd-brand) 50%, var(--dd-card)) 0 12%, transparent 13%),
+    radial-gradient(circle at 68% 30%, color-mix(in srgb, var(--dd-brand) 62%, var(--dd-card)) 0 13%, transparent 14%),
+    radial-gradient(circle at 74% 56%, color-mix(in srgb, var(--dd-brand) 78%, var(--dd-card)) 0 12%, transparent 13%),
+    radial-gradient(circle at 56% 74%, color-mix(in srgb, var(--dd-brand) 85%, var(--dd-card)) 0 13%, transparent 14%),
+    radial-gradient(circle at 32% 70%, color-mix(in srgb, var(--dd-brand) 70%, var(--dd-card)) 0 12%, transparent 13%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--dd-brand) 55%, var(--dd-card)) 0 14%, transparent 15%),
+    radial-gradient(circle at 38% 34%, color-mix(in srgb, var(--dd-brand) 40%, var(--dd-card)), var(--dd-brand) 62%, var(--dd-brand-dark));
+  box-shadow:
+    0 0 50px color-mix(in srgb, var(--dd-brand) 50%, transparent),
+    inset -14px -18px 34px color-mix(in srgb, var(--dd-brand-dark) 60%, transparent);
+}
+.dd-hero-ring {
+  position: absolute; left: 50%; top: 50%; width: 310px; height: 92px;
+  border-radius: 50%; transform: translate(-50%, -50%) rotate(-16deg);
+  border: 2px solid color-mix(in srgb, var(--dd-card) 75%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--dd-brand) 55%, transparent);
+}
+.dd-hero-ring-2 { width: 270px; height: 120px; transform: translate(-50%, -50%) rotate(22deg); opacity: .7; }
+.dd-hero-title { font-size: 52px; max-width: 17ch; }
 .dd-hero-accent { color: var(--dd-brand); }
 .dd-hero .dd-sub { max-width: 62ch; }
 .dd-card-title-icon { display: inline-flex; align-items: center; gap: 8px; }
@@ -128,7 +157,8 @@
 
 .dd-footer {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 20px 26px 16px; font-size: 9.5px; color: var(--dd-faint);
+  margin: 14px 0; padding: 14px 22px; border-radius: 14px;
+  font-size: 9.5px; color: var(--dd-faint);
 }
 
 /* ---------- buttons ---------- */
@@ -140,7 +170,11 @@
   transition: background .16s, border-color .16s, color .16s;
   white-space: nowrap;
 }
-.dd-btn-primary { background: var(--dd-brand); color: #fff; }
+/* Gradient starts at --dd-brand, so white text keeps 6.0:1 at its lightest point. */
+.dd-btn-primary {
+  background: linear-gradient(135deg, var(--dd-brand), var(--dd-brand-dark)); color: #fff;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--dd-brand) 40%, transparent);
+}
 .dd-btn-primary:hover { background: var(--dd-brand-dark); }
 /* Outline button: transparent, thin blue border (3:1 or more) and blue text. */
 .dd-btn-ghost { background: transparent; color: var(--dd-brand); border-color: var(--dd-brand); }
@@ -153,7 +187,8 @@
 }
 .dd-link:hover { text-decoration: underline; }
 .dd-link:disabled { opacity: .5; cursor: not-allowed; text-decoration: none; }
-.dd-error { color: #a34b3a; font-size: 12px; }
+/* Darker than before so it keeps 4.5:1 on the page panel over the darkest background (5.27:1). */
+.dd-error { color: #97402f; font-size: 12px; }
 .dd-search-form { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 .dd-page-actions { display: inline-flex; align-items: center; gap: 10px; }
 .dd-page-actions .dd-btn { height: 32px; padding: 0 12px; font-size: 11px; }
@@ -169,8 +204,11 @@
 .dd-card-flush { padding: 0; overflow: hidden; }
 
 /* ---------- glass surfaces ---------- */
-/* Translucent white over the fixed background, one blur layer per surface (never nested).
-   Text tokens keep 4.5:1 on this surface even over the brightest light spot. */
+/* Surfaces that sit straight on the saturated background (sidebar, top bar, the page
+   panel and the footer) are 82% white: the lowest opacity at which --dd-faint and
+   --dd-brand text keep 4.5:1 over the darkest background point (4.67:1).
+   Cards and stat cards sit on the page panel, so 72% white is enough there (5.61:1+).
+   Only one blur layer per stack: the page panel and footer have no blur. */
 .dd-sidebar,
 .dd-topbar,
 .dd-card,
@@ -179,6 +217,14 @@
   border-color: color-mix(in srgb, var(--dd-card) 85%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+}
+.dd-sidebar,
+.dd-topbar { background: color-mix(in srgb, var(--dd-card) 82%, transparent); }
+.dd-page,
+.dd-footer {
+  background: color-mix(in srgb, var(--dd-card) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-card) 70%, transparent);
+  box-shadow: var(--dd-shadow);
 }
 /* Cards that hold a WebGL 3D viewer stay solid: no blur layer under a live canvas. */
 .dd-card:has(.protein-structure-viewer) {
@@ -191,7 +237,19 @@
   .dd-sidebar,
   .dd-topbar,
   .dd-card,
-  .dd-stat { background: var(--dd-card); }
+  .dd-stat,
+  .dd-page,
+  .dd-footer { background: var(--dd-card); }
+}
+/* Without color-mix the translucent backgrounds above are dropped entirely and text would
+   land on the blue background: use solid surfaces there too. */
+@supports not (background: color-mix(in srgb, red 50%, transparent)) {
+  .dd-sidebar,
+  .dd-topbar,
+  .dd-card,
+  .dd-stat,
+  .dd-page,
+  .dd-footer { background: var(--dd-card); }
 }
 .dd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 14px; }
 .dd-card-title { font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; color: var(--dd-ink); }
@@ -210,11 +268,12 @@
   box-shadow: var(--dd-shadow);
 }
 .dd-stat-icon {
-  flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px;
+  flex: 0 0 46px; width: 46px; height: 46px; border-radius: 14px;
   display: grid; place-items: center;
-  background: var(--dd-brand-soft); color: var(--dd-brand);
+  background: linear-gradient(145deg, var(--dd-brand), var(--dd-brand-dark)); color: var(--dd-card);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--dd-brand) 38%, transparent);
 }
-.dd-stat-icon svg { width: 18px; height: 18px; }
+.dd-stat-icon svg { width: 22px; height: 22px; }
 .dd-stat-text { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
 .dd-stat-text b { font-size: 24px; font-weight: 750; letter-spacing: -.03em; line-height: 1.15; color: var(--dd-ink); overflow-wrap: anywhere; }
 .dd-stat-text > span { margin-top: 4px; font-size: 11px; color: var(--dd-mute); }
@@ -237,7 +296,8 @@
 .dd-table { width: 100%; border-collapse: collapse; }
 .dd-table th {
   text-align: left; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--dd-faint); padding: 0 12px 9px; border-bottom: 1px solid var(--dd-line);
+  color: var(--dd-brand); background: var(--dd-brand-soft);
+  padding: 10px 12px 9px; border-bottom: 1px solid var(--dd-line);
   white-space: nowrap;
 }
 .dd-table td { padding: 10px 12px; border-bottom: 1px solid rgba(18, 54, 47, .06); font-size: 11.5px; color: var(--dd-ink-2); vertical-align: middle; }
@@ -273,6 +333,7 @@
 .dd-badge {
   display: inline-flex; align-items: center; height: 20px; padding: 0 9px;
   border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 }
 .dd-badge-ic50 { background: #dbe7fe; color: #1e40af; }
 .dd-badge-ki { background: #ede9fe; color: #5b21b6; }
@@ -391,7 +452,7 @@
 .dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 190px; border: 0; border-radius: 14px; background: var(--dd-ink); }
 .dd-overview-structure-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 10px; color: #e3efeb; background: rgba(12, 26, 24, .82); font-size: 11px; text-align: center; }
 .dd-overview-structure-title { margin: 8px 0 0; color: var(--dd-mute); font-size: 10px; line-height: 1.5; }
-.dd-overview-structure-error { margin: 8px 0 0; color: #a34b3a; font-size: 11px; }
+.dd-overview-structure-error { margin: 8px 0 0; color: #97402f; font-size: 11px; }
 .dd-overview-structure-viewer + .dd-overview-structure-error { margin-top: 8px; }
 .dd-kv a { color: var(--dd-brand); }
 .dd-admet-compound-name { margin: 0; font-size: 18px; }
@@ -456,8 +517,11 @@
 .dd-rule { height: 1px; background: var(--dd-line); margin: 14px 0; }
 
 /* ---------- responsive ---------- */
+/* Below this width the art would reach the end of the hero title. */
+@media (max-width: 1320px) {
+  .dd-hero-art { display: none; }
+}
 @media (max-width: 1180px) {
-  .dd-hero::after { display: none; }
   .dd-split { grid-template-columns: 1fr; }
   .dd-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dd-controls { grid-template-columns: 1fr 1fr; }
@@ -468,7 +532,7 @@
   .dd-nav { flex-direction: row; overflow-x: auto; }
   .dd-nav-item { width: auto; white-space: nowrap; }
   .dd-body { padding: 12px 12px 0; }
-  .dd-page { padding: 20px 14px 0; }
+  .dd-page { padding: 20px 14px; }
   .dd-h1 { font-size: 28px; }
   .dd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dd-grid-3, .dd-grid-2, .dd-controls { grid-template-columns: 1fr; }
