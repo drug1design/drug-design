@@ -41,6 +41,7 @@ function Shell({ page, onNavigate, children }) {
             </button>
           ))}
         </nav>
+        <img className="dd-sidebar-art" src="/img/sidebar-dna.webp" alt="" width="210" height="312" loading="lazy" decoding="async" />
         <div className="dd-sidebar-foot">
           ChEMBL 37 · UniProt · RCSB PDB<br />
           Research use only

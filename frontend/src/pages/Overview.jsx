@@ -74,11 +74,7 @@ function Overview({ onNavigate }) {
   return (
     <>
       <section className="dd-hero">
-        <div className="dd-hero-art" aria-hidden="true">
-          <span className="dd-hero-ring" />
-          <span className="dd-hero-core" />
-          <span className="dd-hero-ring dd-hero-ring-2" />
-        </div>
+        <img className="dd-hero-img" src="/img/hero-protein.webp" alt="" width="625" height="358" loading="eager" decoding="async" />
         <h1 className="dd-h1 dd-hero-title">Drug–Target Evidence and Affinity <span className="dd-hero-accent">Analysis</span></h1>
         <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
         <div className="dd-head-actions">

@@ -34,22 +34,25 @@
 }
 .dd-app *, .dd-app *::before, .dd-app *::after { box-sizing: border-box; }
 
-/* Fixed, motionless background: a saturated blue gradient with white glows and one deep
-   spot for depth, all mixed from the tokens. Its darkest point is #3365cf; every surface
-   that carries text sits on at least 82% white over it (see the glass section). */
+/* Fixed, motionless background: the blurred lab photo under a light-blue veil.
+   The photo's darkest pixel is #264b8a. Without the veil, --dd-faint and --dd-brand on an
+   82% white surface fall to 4.49:1; a 30% veil of brand-mixed-with-white (#b1c5f1) lifts
+   the darkest point to #5070a9, which keeps them at 4.77:1 (see the glass section). */
 .dd-background {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(42vw 38vh at 80% 8%, color-mix(in srgb, var(--dd-card) 55%, transparent), transparent 70%),
-    radial-gradient(38vw 40vh at 4% 96%, color-mix(in srgb, var(--dd-card) 35%, transparent), transparent 70%),
-    radial-gradient(55vw 55vh at 70% 78%, color-mix(in srgb, var(--dd-brand-dark) 35%, transparent), transparent 70%),
-    linear-gradient(135deg,
-      color-mix(in srgb, var(--dd-brand) 30%, var(--dd-card)) 0%,
-      color-mix(in srgb, var(--dd-brand) 60%, var(--dd-card)) 50%,
-      color-mix(in srgb, var(--dd-brand) 85%, var(--dd-card)) 100%);
+  background: var(--dd-bg) url("/img/lab-background.webp") center / cover no-repeat;
+}
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .dd-background {
+    background:
+      linear-gradient(
+        color-mix(in srgb, color-mix(in srgb, var(--dd-brand) 35%, var(--dd-card)) 30%, transparent),
+        color-mix(in srgb, color-mix(in srgb, var(--dd-brand) 35%, var(--dd-card)) 30%, transparent)),
+      var(--dd-bg) url("/img/lab-background.webp") center / cover no-repeat;
+  }
 }
 
 /* ---------- sidebar ---------- */
@@ -93,6 +96,13 @@
 }
 
 .dd-sidebar-foot { margin-top: auto; padding: 14px 8px 2px; font-size: 9.5px; line-height: 1.6; color: var(--dd-faint); }
+/* Decorative DNA (alt=""). It sits in the flow between the menu and the footer note, so no
+   text is ever drawn on top of it and the menu's contrast is unaffected. */
+.dd-sidebar-art {
+  display: block; width: 100%; max-width: 190px; height: auto; max-height: 32vh;
+  object-fit: contain; margin: auto auto 0; opacity: .6; pointer-events: none;
+}
+.dd-sidebar-art + .dd-sidebar-foot { margin-top: 0; }
 
 /* ---------- main column ---------- */
 .dd-body { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; padding: 14px 16px 0; display: flex; flex-direction: column; }
@@ -117,38 +127,14 @@
 .dd-head-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
 
 /* ---------- overview hero ---------- */
-/* CSS-only stand-in for the protein illustration: a cluster of blue "atoms" with a light
-   highlight, two orbit rings and a glow. Decorative (aria-hidden), static, no images.
-   It sits beside the text, never behind it, and is hidden where the hero gets narrow. */
+/* Decorative protein illustration (alt="") on the right of the hero. It sits beside the
+   text, never behind it, and is hidden where the hero gets too narrow for both. */
 .dd-hero { position: relative; isolation: isolate; padding: 8px 0 6px; }
-.dd-hero-art {
+.dd-hero-img {
   position: absolute; z-index: -1; pointer-events: none;
-  right: 3%; top: 50%; width: 320px; height: 250px; transform: translateY(-50%);
+  right: -8px; top: 50%; transform: translateY(-50%);
+  width: min(42%, 470px); height: auto;
 }
-.dd-hero-core {
-  position: absolute; left: 50%; top: 50%; width: 190px; height: 190px;
-  transform: translate(-50%, -50%); border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 26%, var(--dd-card) 0 5%, transparent 16%),
-    radial-gradient(circle at 26% 46%, color-mix(in srgb, var(--dd-brand) 45%, var(--dd-card)) 0 11%, transparent 12%),
-    radial-gradient(circle at 46% 24%, color-mix(in srgb, var(--dd-brand) 50%, var(--dd-card)) 0 12%, transparent 13%),
-    radial-gradient(circle at 68% 30%, color-mix(in srgb, var(--dd-brand) 62%, var(--dd-card)) 0 13%, transparent 14%),
-    radial-gradient(circle at 74% 56%, color-mix(in srgb, var(--dd-brand) 78%, var(--dd-card)) 0 12%, transparent 13%),
-    radial-gradient(circle at 56% 74%, color-mix(in srgb, var(--dd-brand) 85%, var(--dd-card)) 0 13%, transparent 14%),
-    radial-gradient(circle at 32% 70%, color-mix(in srgb, var(--dd-brand) 70%, var(--dd-card)) 0 12%, transparent 13%),
-    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--dd-brand) 55%, var(--dd-card)) 0 14%, transparent 15%),
-    radial-gradient(circle at 38% 34%, color-mix(in srgb, var(--dd-brand) 40%, var(--dd-card)), var(--dd-brand) 62%, var(--dd-brand-dark));
-  box-shadow:
-    0 0 50px color-mix(in srgb, var(--dd-brand) 50%, transparent),
-    inset -14px -18px 34px color-mix(in srgb, var(--dd-brand-dark) 60%, transparent);
-}
-.dd-hero-ring {
-  position: absolute; left: 50%; top: 50%; width: 310px; height: 92px;
-  border-radius: 50%; transform: translate(-50%, -50%) rotate(-16deg);
-  border: 2px solid color-mix(in srgb, var(--dd-card) 75%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--dd-brand) 55%, transparent);
-}
-.dd-hero-ring-2 { width: 270px; height: 120px; transform: translate(-50%, -50%) rotate(22deg); opacity: .7; }
 .dd-hero-title { font-size: 52px; max-width: 17ch; }
 .dd-hero-accent { color: var(--dd-brand); }
 .dd-hero .dd-sub { max-width: 62ch; }
@@ -517,9 +503,9 @@
 .dd-rule { height: 1px; background: var(--dd-line); margin: 14px 0; }
 
 /* ---------- responsive ---------- */
-/* Below this width the art would reach the end of the hero title. */
-@media (max-width: 1320px) {
-  .dd-hero-art { display: none; }
+/* Below this width the illustration would reach the end of the hero title. */
+@media (max-width: 1360px) {
+  .dd-hero-img { display: none; }
 }
 @media (max-width: 1180px) {
   .dd-split { grid-template-columns: 1fr; }
@@ -531,6 +517,7 @@
   .dd-sidebar { width: auto; flex: 0 0 auto; margin: 12px 12px 0; }
   .dd-nav { flex-direction: row; overflow-x: auto; }
   .dd-nav-item { width: auto; white-space: nowrap; }
+  .dd-sidebar-art { display: none; }
   .dd-body { padding: 12px 12px 0; }
   .dd-page { padding: 20px 14px; }
   .dd-h1 { font-size: 28px; }
