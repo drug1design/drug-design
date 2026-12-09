@@ -75,6 +75,7 @@ function Compounds() {
           <span className="dd-card-title">Compounds</span>
           <button type="button" className="dd-link" onClick={exportCompounds} disabled={!compounds.length}>Export current page ({formatCount(compounds.length)}) CSV →</button>
         </div>
+        <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Compounds table">
         <table className="dd-table">
           <thead>
             <tr>
@@ -95,6 +96,7 @@ function Compounds() {
             )) : <tr><td colSpan="6">No compounds match this search.</td></tr>}
           </tbody>
         </table>
+        </div>
         <div className="dd-table-foot">
           <span>{loading ? "Loading compounds..." : `Showing ${formatCount(offset + (compounds.length ? 1 : 0))}–${formatCount(offset + compounds.length)} of ${formatCount(total)} · ordered by activity record count`}</span>
           <span className="dd-page-actions">

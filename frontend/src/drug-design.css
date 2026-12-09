@@ -200,6 +200,10 @@
 .dd-cell-name { display: flex; flex-direction: column; gap: 1px; }
 .dd-cell-name em { font-style: normal; font-size: 10px; color: var(--dd-faint); }
 .dd-table-foot { display: flex; justify-content: space-between; padding: 12px 20px 14px; font-size: 10px; color: var(--dd-faint); border-top: 1px solid var(--dd-line); }
+/* Wide tables scroll sideways inside the card; the card head and foot stay put. */
+.dd-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* The card clips anything outside it, so draw the keyboard ring inside the edge. */
+.dd-table-scroll:focus-visible { outline: 2px solid var(--dd-brand); outline-offset: -2px; }
 .dd-latest-table-wrap { width: 100%; min-width: 0; overflow: hidden; }
 .dd-latest-table { table-layout: fixed; }
 .dd-latest-table th:nth-child(1) { width: 18%; }
@@ -271,6 +275,20 @@
 }
 .dd-search input { border: 0; outline: 0; font-family: inherit; font-size: 11.5px; color: var(--dd-ink); background: transparent; width: 100%; }
 .dd-search input::placeholder { color: var(--dd-faint); }
+
+/* ---------- keyboard focus ---------- */
+/* One visible ring for every interactive element in the workspace. */
+.dd-app :is(button, a, select, textarea):focus-visible {
+  outline: 2px solid var(--dd-brand);
+  outline-offset: 2px;
+}
+/* The search input has no border of its own, so ring the whole search box. */
+.dd-search:has(input:focus-visible) {
+  outline: 2px solid var(--dd-brand);
+  outline-offset: 2px;
+}
+/* The API code panel is dark; the brand ring would not show against it. */
+.dd-app .dd-code :is(button, a):focus-visible { outline-color: var(--dd-brand-soft); }
 
 /* ---------- target card ---------- */
 .dd-target { background: var(--dd-card); border: 1px solid var(--dd-line); border-radius: var(--dd-radius); box-shadow: var(--dd-shadow); padding: 10px; }

@@ -128,6 +128,7 @@ function Screening() {
             <button type="button" className="dd-link" onClick={exportHits} disabled={!hits.length}>Export results CSV</button>
             </span>
           </div>
+          <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Ranked hits table">
           <table className="dd-table">
             <thead>
               <tr>
@@ -155,6 +156,7 @@ function Screening() {
               )) : <tr><td colSpan="5">Run the model to view predictions for these compounds.</td></tr>}
             </tbody>
           </table>
+          </div>
           <div className="dd-table-foot">
             <span>Input compound records: {formatCount(compounds.length)} of {formatCount(stats?.compounds)}</span>
             <span>Predictions are exploratory model estimates, not measured pKd or clinical evidence.</span>

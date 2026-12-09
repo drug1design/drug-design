@@ -50,6 +50,7 @@ function Evaluation() {
             <span className="dd-card-title">Reported dataset test metrics</span>
             <span className="dd-card-note">trained {status?.trained_on || "date not reported"}</span>
           </div>
+          <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Dataset test metrics table">
           <table className="dd-table">
             <thead>
               <tr>
@@ -73,6 +74,7 @@ function Evaluation() {
               {!loading && !error && !datasets.length && <tr><td colSpan="7">No dataset metrics are available.</td></tr>}
             </tbody>
           </table>
+          </div>
           <div className="dd-table-foot">
             <span>Metrics and split descriptions come from the backend benchmark status.</span>
             {status?.tdc_source && <a href={status.tdc_source} target="_blank" rel="noreferrer">Training data source</a>}

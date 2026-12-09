@@ -86,6 +86,7 @@ function Bioactivity() {
           <span className="dd-card-title">Records</span>
           <button type="button" className="dd-link" onClick={exportRecords} disabled={!records.length}>Export current page ({fmtCount(records.length)}) CSV →</button>
         </div>
+        <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Bioactivity records table">
         <table className="dd-table">
           <thead>
             <tr>
@@ -104,6 +105,7 @@ function Bioactivity() {
             )) : <tr><td colSpan="7">No activity records match these filters.</td></tr>}
           </tbody>
         </table>
+        </div>
         <div className="dd-table-foot">
           <span>{loading ? "Loading records..." : `Showing ${fmtCount(offset + (records.length ? 1 : 0))}–${fmtCount(offset + records.length)} of ${fmtCount(total)} · sorted by pChEMBL`}</span>
           <span className="dd-page-actions">
