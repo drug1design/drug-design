@@ -1,0 +1,41 @@
+# Backend deployment for Render (https://render.com).
+#
+# The FastAPI backend cannot run on Vercel: it serves a 28 MB scikit-learn
+# model bundle and reads an 81 MB SQLite file from disk, both of which exceed
+# Vercel's serverless function limits. The frontend goes to Vercel (see
+# frontend/vercel.json) and points at this service through VITE_API_URL.
+#
+# After the first deploy, set CORS_ORIGINS to the deployed frontend's origin.
+services:
+  - type: web
+    name: dti-platform-api
+    runtime: python
+    rootDir: backend
+    plan: starter
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.15.2
+      - key: DATABASE_URL
+        value: sqlite:///./data/dti.db
+      # Replace with the deployed frontend origin once Vercel assigns it.
+      - key: CORS_ORIGINS
+        value: http://localhost:5173
+      - key: DEBUG
+        value: "false"
+      - key: API_DOCS_ENABLED
+        value: "false"
+      # Leaving Tox21 off keeps torch out of the runtime image; see
+      # backend/requirements-deploy.txt.
+      - key: ENABLE_TOX21
+        value: "false"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
