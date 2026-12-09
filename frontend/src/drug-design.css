@@ -144,8 +144,10 @@
 .dd-card.dd-hero-copy { position: relative; max-width: calc(52% - 8px); padding: 35px; border-radius: var(--dd-radius-lg); }
 .dd-hero-img {
   position: absolute; z-index: -1; pointer-events: none;
-  right: 0; top: -72px;
-  width: min(48%, 640px); height: auto;
+  /* Reaches the right edge of the window and starts in the empty end of the title card (its
+     faded left edge is all that passes under the card, never under its text). */
+  right: -18px; top: -90px;
+  width: min(calc(48% + 120px), 880px); height: auto;
   /* The picture's own backdrop is lighter than the page, so straight edge fades still showed a
      pale box. A soft ellipse around the protein fades that backdrop out completely and leaves
      the protein floating on the page background. */
