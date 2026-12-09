@@ -238,7 +238,47 @@
     url("/img/sidebar-dna.webp") center / cover no-repeat,
     #fff;
 }
-.dd-footer {
+/* Glass shine (mock-up): a bright glare in the top-left corner, a soft gloss along the top
+   and a faint diagonal streak, drawn on a layer UNDER the content (isolation + z-index -1).
+   It only adds white, so every contrast figure above can only go up. Bright inner rim and a
+   soft blue halo around each surface. */
+.dd-sidebar,
+.dd-topbar,
+.dd-card,
+.dd-stat { isolation: isolate; }
+.dd-topbar,
+.dd-card,
+.dd-stat { position: relative; }
+.dd-sidebar::after,
+.dd-topbar::after,
+.dd-card::after,
+.dd-stat::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 32%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, .6) 45%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(70% 60% at 100% 100%, rgba(150, 205, 255, .22), rgba(150, 205, 255, 0) 70%);
+}
+.dd-sidebar::after { background: radial-gradient(90% 40% at 0% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%); }
+.dd-sidebar,
+.dd-topbar,
+.dd-card,
+.dd-stat {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 2px 0 0 rgba(255, 255, 255, .9),
+    inset 0 -2px 6px rgba(120, 175, 235, .28),
+    0 0 0 1px rgba(160, 205, 250, .75),
+    0 0 0 2.5px rgba(255, 255, 255, .55),
+    0 10px 28px rgba(12, 77, 145, .22),
+    0 0 26px rgba(80, 165, 255, .22);
+}
+/* Crisper hero picture: a little more contrast and colour, as in the mock-up. */
+.dd-hero-img { filter: contrast(1.07) saturate(1.12); }
+/* Gloss on the blue pill (button / active menu item): only the top quarter is lightened, above the text. */
+.dd-btn-primary, .dd-nav-item.is-on { background: linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 28%), var(--dd-accent-grad); }.dd-footer {
   background: rgba(255, 255, 255, 0.82);
   border: 1px solid color-mix(in srgb, var(--dd-card) 70%, transparent);
   box-shadow: var(--dd-shadow);
