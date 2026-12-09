@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Stats, KV } from "../components/ui.jsx";
+import { IconChart, IconCode, IconGrid } from "../components/Icons.jsx";
 import { fetchBaselineStatus } from "../api.js";
 
 const formatMetric = (value, digits = 3) => (
@@ -32,14 +33,16 @@ function Evaluation() {
 
   return (
     <>
-      <h1 className="dd-h1">Baseline model evaluation</h1>
-      <p className="dd-sub">Metrics are loaded from the backend's benchmark manifest. Each dataset's split and affinity scale are shown with its results.</p>
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Baseline model evaluation</h1>
+        <p className="dd-sub">Metrics are loaded from the backend's benchmark manifest. Each dataset's split and affinity scale are shown with its results.</p>
+      </header>
 
       <Stats items={[
-        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.concordance_index), label: "DAVIS test concordance index" },
-        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.rmse), label: "DAVIS test RMSE" },
-        { value: loading ? "Loading..." : formatCount(davis?.usable_rows?.train), label: "DAVIS training rows" },
-        { value: loading ? "Loading..." : status?.model || "Unavailable", label: "Baseline model" },
+        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.concordance_index), label: "DAVIS test concordance index", icon: <IconChart /> },
+        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.rmse), label: "DAVIS test RMSE", icon: <IconChart /> },
+        { value: loading ? "Loading..." : formatCount(davis?.usable_rows?.train), label: "DAVIS training rows", icon: <IconGrid /> },
+        { value: loading ? "Loading..." : status?.model || "Unavailable", label: "Baseline model", icon: <IconCode /> },
       ]} />
 
       {error && <section className="dd-card dd-mt16" role="alert">{error}</section>}
@@ -50,6 +53,7 @@ function Evaluation() {
             <span className="dd-card-title">Reported dataset test metrics</span>
             <span className="dd-card-note">trained {status?.trained_on || "date not reported"}</span>
           </div>
+          <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Dataset test metrics table">
           <table className="dd-table">
             <thead>
               <tr>
@@ -73,6 +77,7 @@ function Evaluation() {
               {!loading && !error && !datasets.length && <tr><td colSpan="7">No dataset metrics are available.</td></tr>}
             </tbody>
           </table>
+          </div>
           <div className="dd-table-foot">
             <span>Metrics and split descriptions come from the backend benchmark status.</span>
             {status?.tdc_source && <a href={status.tdc_source} target="_blank" rel="noreferrer">Training data source</a>}

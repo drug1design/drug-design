@@ -1,8 +1,8 @@
 /* ChEMBL 37 measured activity records. */
 
 import React, { useEffect, useState } from "react";
-import { Stats } from "../components/ui.jsx";
-import { IconSearch } from "../components/Icons.jsx";
+import { AssayBadge, Missing, orMissing, Stats, StatArt } from "../components/ui.jsx";
+import { IconGrid, IconSearch } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
 
@@ -54,17 +54,19 @@ function Bioactivity() {
   ]);
   return (
     <>
-      <h1 className="dd-h1">Bioactivity records</h1>
-      <p className="dd-sub">{fmtCount(stats?.activities)} measured activities across {fmtCount(stats?.proteins)} targets and {fmtCount(stats?.compounds)} compounds, curated from ChEMBL 37.</p>
-      {statsError && <p className="dd-error" role="alert">{statsError}</p>}
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Bioactivity records</h1>
+        <p className="dd-sub">{fmtCount(stats?.activities)} measured activities across {fmtCount(stats?.proteins)} targets and {fmtCount(stats?.compounds)} compounds, curated from ChEMBL 37.</p>
+        {statsError && <p className="dd-error" role="alert">{statsError}</p>}
+      </header>
 
       <Stats items={[
-        { value: fmtCount(stats?.activities), label: "Measured records" },
-        { value: fmtCount(stats?.activities_with_pchembl), label: "With pChEMBL" },
-        { value: fmtCount(stats?.standard_types?.length), label: "Standard activity types" },
+        { value: fmtCount(stats?.activities), label: "Measured records", icon: <StatArt name="bars" /> },
+        { value: fmtCount(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <StatArt name="molecule" /> },
+        { value: fmtCount(stats?.standard_types?.length), label: "Standard activity types", icon: <IconGrid /> },
       ]} />
 
-      <div className="dd-row-between" style={{ marginTop: 20, flexWrap: "wrap", gap: 12 }}>
+      <div className="dd-card dd-toolbar dd-row-between" style={{ marginTop: 16, flexWrap: "wrap", gap: 12 }}>
         <label className="dd-field">
           <span className="dd-label">Standard activity type</span>
           <select className="dd-select" value={standardType} onChange={(event) => { setOffset(0); setStandardType(event.target.value); }}>
@@ -86,6 +88,7 @@ function Bioactivity() {
           <span className="dd-card-title">Records</span>
           <button type="button" className="dd-link" onClick={exportRecords} disabled={!records.length}>Export current page ({fmtCount(records.length)}) CSV →</button>
         </div>
+        <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Bioactivity records table">
         <table className="dd-table">
           <thead>
             <tr>
@@ -96,14 +99,15 @@ function Bioactivity() {
           <tbody>
             {loading ? <tr><td colSpan="7">Loading...</td></tr> : error ? <tr><td colSpan="7">{error}</td></tr> : records.length ? records.map((r, i) => (
               <tr key={`${r.id}-${i}`}>
-                <td><span className="dd-cell-name"><span className="is-strong">{r.compound_chembl_id || "-"}</span><em>{r.compound_name || "-"}</em></span></td>
-                <td className="is-strong">{r.protein_name || r.protein_chembl_id || "-"}</td><td>{r.standard_type || r.assay_type || "-"}</td>
-                <td className="is-num">{formatValue(r)}</td><td className="is-num" style={{ color: "var(--dd-brand)", fontWeight: 700 }}>{fmtScore(r.pchembl_value)}</td>
-                <td style={{ color: "var(--dd-mute)" }}>{r.document_journal || r.assay_chembl_id || "-"}</td><td className="is-num" style={{ color: "var(--dd-mute)" }}>{r.document_year ?? "-"}</td>
+                <td><span className="dd-cell-name"><span className="is-strong">{r.compound_chembl_id || <Missing />}</span><em>{r.compound_name || <Missing />}</em></span></td>
+                <td className="is-strong">{r.protein_name || r.protein_chembl_id || <Missing />}</td><td>{r.standard_type ? <AssayBadge type={r.standard_type} /> : r.assay_type || <Missing />}</td>
+                <td className="is-num">{orMissing(formatValue(r))}</td><td className="is-num" style={{ color: "var(--dd-brand)", fontWeight: 700 }}>{orMissing(fmtScore(r.pchembl_value))}</td>
+                <td style={{ color: "var(--dd-mute)" }}>{r.document_journal || r.assay_chembl_id || <Missing />}</td><td className="is-num" style={{ color: "var(--dd-mute)" }}>{r.document_year ?? <Missing />}</td>
               </tr>
             )) : <tr><td colSpan="7">No activity records match these filters.</td></tr>}
           </tbody>
         </table>
+        </div>
         <div className="dd-table-foot">
           <span>{loading ? "Loading records..." : `Showing ${fmtCount(offset + (records.length ? 1 : 0))}–${fmtCount(offset + records.length)} of ${fmtCount(total)} · sorted by pChEMBL`}</span>
           <span className="dd-page-actions">

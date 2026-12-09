@@ -1,13 +1,31 @@
 /* Small shared building blocks. */
 
 import React from "react";
+import { IconChevron } from "./Icons.jsx";
 
+/* Stat cards. `icon` is optional. The arrow appears only when the card opens a page:
+   pass `onOpen` together with `openLabel`, the button's accessible name. */
 const Stats = ({ items }) => (
   <div className="dd-stats">
     {items.map((s) => (
-      <div className="dd-stat" key={s.label}><b>{s.value}</b><span>{s.label}</span></div>
+      <div className="dd-stat" key={s.label}>
+        {s.icon && <span className="dd-stat-icon" aria-hidden="true">{s.icon}</span>}
+        <span className="dd-stat-text"><b>{s.value}</b><span>{s.label}</span></span>
+        {s.onOpen && (
+          <button type="button" className="dd-stat-open" onClick={s.onOpen} aria-label={s.openLabel}>
+            <IconChevron />
+          </button>
+        )}
+      </div>
     ))}
   </div>
+);
+
+/* Rendered 3D stat icon, cut from the approved dashboard mock-up. Decorative: the stat's
+   label already names it, and the wrapper is aria-hidden. */
+const STAT_ART = ["protein", "capsule", "bars", "molecule"];
+const StatArt = ({ name }) => (
+  STAT_ART.includes(name) ? <img className="dd-stat-art" src={`/img/stat-${name}.png`} alt="" width="76" height="76" /> : null
 );
 
 const Bar = ({ pct, warn }) => (
@@ -25,4 +43,27 @@ const KV = ({ rows }) => (
   </dl>
 );
 
-export { Stats, Bar, KV };
+/* Measurement-type badge. Shows the API text exactly as returned. All types currently share
+   one blue style; the per-type class stays so a type can get its own colour again in CSS. */
+const ASSAY_BADGE_TONES = {
+  ic50: "ic50", ki: "ki", kd: "kd", ec50: "ec50", ed50: "ed50",
+  gi50: "gi50", potency: "potency", inhibition: "inhibition",
+};
+const AssayBadge = ({ type }) => (
+  <span className={`dd-badge dd-badge-${ASSAY_BADGE_TONES[String(type).toLowerCase()] || "other"}`}>{type}</span>
+);
+
+/* One symbol for a value the API did not return, in every table. Screen readers hear
+   "Not available" instead of "dash"; the title gives the same words on hover. */
+const MISSING_LABEL = "Not available";
+const Missing = () => (
+  <span className="dd-missing" title={MISSING_LABEL}>
+    <span aria-hidden="true">—</span>
+    <span className="dd-sr-only">{MISSING_LABEL}</span>
+  </span>
+);
+/* The page formatters return "-" when a value is absent. Only that exact placeholder (or
+   nothing at all) becomes <Missing />; real values, including negatives like "-0.3", pass through. */
+const orMissing = (text) => (text === "-" || text === null || text === undefined || text === "" ? <Missing /> : text);
+
+export { Stats, StatArt, Bar, KV, AssayBadge, Missing, orMissing };

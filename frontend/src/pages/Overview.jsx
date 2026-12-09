@@ -1,8 +1,9 @@
 /* Dataset summary, measured activity and live PDB structure metadata. */
 
 import React, { useEffect, useState } from "react";
-import { Stats, Bar, KV } from "../components/ui.jsx";
+import { Stats, StatArt, Bar, KV, AssayBadge, Missing, orMissing } from "../components/ui.jsx";
 import Viewer from "../components/Viewer.jsx";
+import { IconFlask, IconHex, IconPlay, IconPulse } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
@@ -72,25 +73,30 @@ function Overview({ onNavigate }) {
   const maxActivityCount = Math.max(1, ...topTargets.map((target) => Number(target.activity_count) || 0));
   return (
     <>
-      <h1 className="dd-h1">Drug–target evidence and affinity analysis</h1>
-      <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
-      <div className="dd-head-actions">
-        <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}>Start screening</button>
-        <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}>Browse bioactivity</button>
-      </div>
+      <section className="dd-hero">
+        <img className="dd-hero-img" src="/img/hero-protein.webp" alt="" width="625" height="358" loading="eager" decoding="async" />
+        <div className="dd-card dd-hero-copy">
+          <h1 className="dd-h1 dd-hero-title">Drug–Target Evidence and Affinity <span className="dd-hero-accent">Analysis</span></h1>
+          <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
+          <div className="dd-head-actions">
+            <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}><IconPlay /> Start Screening</button>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}><IconPulse /> Browse Bioactivity</button>
+          </div>
+        </div>
+      </section>
 
       <Stats items={[
-        { value: count(stats?.proteins), label: "Target proteins" },
-        { value: count(stats?.compounds), label: "Unique compounds" },
-        { value: count(stats?.activities), label: "Bioactivity records" },
-        { value: count(stats?.activities_with_pchembl), label: "With pChEMBL" },
+        { value: count(stats?.proteins), label: "Target proteins", icon: <StatArt name="protein" />, onOpen: () => onNavigate("targets"), openLabel: "Open target proteins" },
+        { value: count(stats?.compounds), label: "Unique compounds", icon: <StatArt name="capsule" />, onOpen: () => onNavigate("compounds"), openLabel: "Open compounds" },
+        { value: count(stats?.activities), label: "Bioactivity records", icon: <StatArt name="bars" />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records" },
+        { value: count(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <StatArt name="molecule" />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records, sorted by pChEMBL" },
       ]} />
 
       <div className="dd-split">
         <div className="dd-stack">
           <section className="dd-card dd-card-flush">
             <div className="dd-card-head" style={{ padding: "18px 20px 14px" }}>
-              <span className="dd-card-title">Latest bioactivity records</span>
+              <span className="dd-card-title dd-card-title-icon"><IconFlask /> Latest bioactivity records</span>
               <button type="button" className="dd-link" onClick={() => onNavigate("bioactivity")}>All {count(stats?.activities)} →</button>
             </div>
             <div className="dd-latest-table-wrap">
@@ -105,13 +111,13 @@ function Overview({ onNavigate }) {
                   <tr key={row.id}>
                     <td>
                       <span className="dd-cell-name">
-                        <span className="is-strong">{row.compound_name || row.compound_chembl_id || "—"}</span>
-                        <em>{row.compound_chembl_id || "—"}</em>
+                        <span className="is-strong">{row.compound_name || row.compound_chembl_id || <Missing />}</span>
+                        {row.compound_name && row.compound_chembl_id && <em>{row.compound_chembl_id}</em>}
                       </span>
                     </td>
-                    <td className="is-strong">{row.protein_name || row.protein_chembl_id || "—"}</td>
-                    <td><span className="dd-chip">{row.standard_type || row.assay_type || "—"}</span></td>
-                    <td className="is-num is-strong">{score(row.pchembl_value)}</td>
+                    <td className="is-strong">{row.protein_name || row.protein_chembl_id || <Missing />}</td>
+                    <td>{row.standard_type ? <AssayBadge type={row.standard_type} /> : row.assay_type ? <span className="dd-chip">{row.assay_type}</span> : <Missing />}</td>
+                    <td className="is-num is-strong">{orMissing(score(row.pchembl_value))}</td>
                   </tr>
                 ))}
                 {!loading && !error && latest.length === 0 && <tr><td colSpan="4">No measured bioactivity records are available.</td></tr>}
@@ -128,7 +134,7 @@ function Overview({ onNavigate }) {
             {loading && <p className="dd-tiny">Loading...</p>}
             {!loading && error && <p className="dd-tiny">{error}</p>}
             {!loading && !error && topTargets.map((target) => (
-              <div key={target.chembl_id} style={{ display: "grid", gridTemplateColumns: "70px 1fr 62px", alignItems: "center", gap: 14, padding: "8px 0" }}>
+              <div key={target.chembl_id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr) 62px", alignItems: "center", gap: 14, padding: "8px 0" }}>
                 <span style={{ fontSize: 11.5, fontWeight: 600 }}>{target.name || target.chembl_id || "—"}</span>
                 <Bar pct={Math.round((Number(target.activity_count) || 0) / maxActivityCount * 100)} />
                 <span className="is-num" style={{ fontSize: 11.5, textAlign: "right", color: "var(--dd-mute)" }}>{count(target.activity_count)}</span>
@@ -138,7 +144,7 @@ function Overview({ onNavigate }) {
         </div>
 
         <section className="dd-card">
-          <div className="dd-card-head"><span className="dd-card-title">Structure</span></div>
+          <div className="dd-card-head"><span className="dd-card-title dd-card-title-icon"><IconHex /> Structure</span></div>
           {structureTarget?.pdb_id
             ? <Viewer
                 pdbId={structureTarget.pdb_id}

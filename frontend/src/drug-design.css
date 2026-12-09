@@ -1,24 +1,28 @@
 /* ==========================================================================
    Drug Design — workspace UI
-   Single teal accent on a warm neutral mint ground. Namespaced .dd-*
+   Single blue accent on a very light blue ground. Namespaced .dd-*
+   Every text token keeps at least 4.5:1 against the page, the light spots
+   of the fixed background and the cards; --dd-line-strong keeps 3:1.
    ========================================================================== */
 
 .dd-app {
-  --dd-bg: #eef4f2;
-  --dd-ink: #10201d;
-  --dd-ink-2: #2b3d39;
-  --dd-mute: #6b807a;
-  --dd-faint: #8a9c96;
-  --dd-brand: #0e6a5b;
-  --dd-brand-dark: #0a5648;
-  --dd-brand-soft: #e3efeb;
-  --dd-line: rgba(18, 54, 47, 0.10);
-  --dd-line-strong: rgba(18, 54, 47, 0.16);
+  --dd-bg: #eef4fc;
+  --dd-ink: #0b1a33;
+  --dd-ink-2: #243552;
+  --dd-mute: #4a5d7c;
+  --dd-faint: #4b6390;
+  --dd-brand: #1f5ad6;
+  --dd-brand-dark: #1a4cb8;
+  --dd-brand-soft: #e2ecfd;
+  --dd-line: rgba(109, 169, 224, 0.30);
+  --dd-line-strong: #66799a;
   --dd-card: #ffffff;
-  --dd-radius: 16px;
-  --dd-radius-lg: 18px;
-  --dd-shadow: 0 1px 2px rgba(16, 40, 35, 0.04), 0 8px 24px rgba(16, 40, 35, 0.03);
-  --dd-warn: #b7791f;
+  --dd-radius: 22px;
+  --dd-radius-lg: 25px;
+  --dd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(12, 77, 145, 0.24);
+  /* Active nav item and primary button. White text keeps 4.84:1 on the lighter end. */
+  --dd-accent-grad: linear-gradient(100deg, #0a6fde, #0b55c4);
+  --dd-warn: #b45309;
 
   display: flex;
   min-height: 100vh;
@@ -32,113 +36,160 @@
 }
 .dd-app *, .dd-app *::before, .dd-app *::after { box-sizing: border-box; }
 
+/* Fixed, motionless background: the blurred lab photo under a light pale-blue veil that keeps
+   its colour. The photo's darkest pixel is #002092. A 25% veil of #e3eefc lifts it to
+   #3954ad; an 82% white surface over that keeps the weakest text tokens at 4.57:1 and
+   --dd-line-strong at 3.34:1. */
 .dd-background {
-  position: absolute;
-  z-index: 0;
+  position: fixed;
   inset: 0;
-  overflow: hidden;
+  z-index: -1;
   pointer-events: none;
-}
-.dd-background-wash {
-  position: absolute;
-  width: min(68vw, 900px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(11, 107, 91, .095) 0%, rgba(11, 107, 91, .04) 38%, transparent 70%);
-  opacity: .72;
-}
-.dd-background-wash-one { top: -34vw; left: -21vw; }
-.dd-background-wash-two { top: 16vh; right: -37vw; }
-.dd-background-wash-three { bottom: -42vw; left: 28vw; }
-.dd-background-grid {
-  position: absolute;
-  inset: -24px;
-  opacity: .04;
-  background-image:
-    radial-gradient(circle, rgba(11, 107, 91, .8) .8px, transparent 1px),
-    linear-gradient(30deg, transparent 49.5%, rgba(11, 107, 91, .55) 50%, transparent 50.5%),
-    linear-gradient(150deg, transparent 49.5%, rgba(11, 107, 91, .55) 50%, transparent 50.5%);
-  background-size: 72px 84px;
+  /* Calmer, greyer blue like the mock-up; the filter keeps lightness, so contrast is unchanged. */
+  filter: saturate(.72);
+  background:
+    linear-gradient(rgba(234, 242, 252, 0.42), rgba(234, 242, 252, 0.42)),
+    var(--dd-bg) url("/img/lab-background.webp") center / cover no-repeat;
 }
 
 /* ---------- sidebar ---------- */
+/* Pinned: the sidebar stays in place and fills the viewport height while the page scrolls.
+   If the menu is taller than the screen, only the menu scrolls (see .dd-nav). */
 .dd-sidebar {
-  position: relative; z-index: 2;
-  width: 218px; flex: 0 0 218px;
-  margin: 14px 0 14px 14px;
-  padding: 18px 12px 16px;
+  position: sticky; top: 14px; z-index: 2; align-self: flex-start;
+  width: 232px; flex: 0 0 232px;
+  height: calc(100vh - 28px);
+  height: calc(100dvh - 28px);
+  margin: 18px 0 18px 18px;
+  padding: 20px 12px 16px;
   background: var(--dd-card);
   border: 1px solid var(--dd-line);
   border-radius: var(--dd-radius-lg);
   box-shadow: var(--dd-shadow);
   display: flex; flex-direction: column;
 }
-.dd-logo { display: flex; align-items: center; gap: 10px; padding: 2px 6px 0; }
+.dd-logo { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 2px 6px 0; }
 .dd-logo-mark {
-  width: 34px; height: 34px; border-radius: 11px; flex: 0 0 34px;
-  background: var(--dd-brand); color: #fff;
+  width: 52px; height: 52px; border-radius: 50%; flex: 0 0 52px;
+  /* "DD" is 18px bold (large text, needs 3:1): white has 4.16:1 at the light end. */
+  background: linear-gradient(145deg, #087de3, #00336f); color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--dd-brand) 40%, transparent);
   display: grid; place-items: center;
-  font-size: 13px; font-weight: 800; letter-spacing: .02em;
+  font-size: 18px; font-weight: 800; letter-spacing: .02em;
 }
-.dd-logo-name { font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
-.dd-logo-sub { font-size: 10px; color: var(--dd-mute); margin-top: 2px; letter-spacing: .01em; }
+.dd-logo-name { font-size: 16px; font-weight: 700; color: #000a1f; letter-spacing: -.01em; line-height: 1.2; }
+.dd-logo-sub { font-size: 12px; font-weight: 600; color: #000a1f; margin-top: 4px; letter-spacing: .01em; }
 
-.dd-nav { margin-top: 22px; display: flex; flex-direction: column; gap: 2px; }
+/* min-height: 0 lets the menu shrink and scroll inside the pinned sidebar. The 4px padding
+   (offset by the negative margin) leaves room for the 2px focus ring + 2px offset, which
+   the scroll container would otherwise clip. */
+.dd-nav {
+  margin: 30px -4px 0; padding: 4px;
+  display: flex; flex-direction: column; gap: 6px;
+  flex: 0 1 auto; min-height: 0; overflow-y: auto;
+}
 .dd-nav-item {
+  flex: 0 0 auto;
   display: flex; align-items: center; gap: 10px;
-  height: 38px; padding: 0 10px; border-radius: 10px;
-  font-size: 12.5px; color: var(--dd-ink-2);
+  height: 50px; padding: 0 16px; border-radius: 15px;
+  font-size: 15px; font-weight: 700; color: #000a1f;
   background: transparent; border: 0; width: 100%; text-align: left;
   cursor: pointer; font-family: inherit;
   transition: background .15s, color .15s;
 }
-.dd-nav-item:hover { background: rgba(14, 106, 91, .05); }
-.dd-nav-item svg { flex: 0 0 16px; color: var(--dd-mute); }
-.dd-nav-item.is-on { background: var(--dd-brand-soft); color: var(--dd-ink); font-weight: 600; }
-.dd-nav-item.is-on svg { color: var(--dd-brand); }
+.dd-nav-item:hover { background: var(--dd-brand-soft); color: var(--dd-ink); }
+/* Inactive icons in near-black navy, as dark as the menu text (4.59:1 over the DNA). */
+.dd-nav-item svg { flex: 0 0 22px; width: 22px; height: 22px; color: #000a1f; stroke-width: 2; }
+.dd-nav-item.is-on svg { color: currentColor; }
+/* Active item: blue gradient with white text (4.84:1 at the lighter end) and a cyan glow. */
+.dd-nav-item.is-on {
+  background: var(--dd-accent-grad); color: var(--dd-card); font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px rgba(255, 255, 255, .6), 0 8px 22px rgba(4, 160, 255, .45);
+}
 
-.dd-sidebar-foot { margin-top: auto; padding: 14px 8px 2px; font-size: 9.5px; line-height: 1.6; color: var(--dd-faint); }
+.dd-sidebar-foot { flex: 0 0 auto; margin-top: auto; padding: 14px 8px 2px; font-size: 10px; font-weight: 600; line-height: 1.6; color: #000a1f; }
 
 /* ---------- main column ---------- */
-.dd-body { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; padding: 14px 16px 0; display: flex; flex-direction: column; }
+/* overflow-x: clip (not hidden) cuts the oversized hero picture at the window edge without
+   making a scroll container. */
+.dd-body { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; padding: 18px 18px 0; display: flex; flex-direction: column; overflow-x: clip; }
 
 .dd-topbar {
-  height: 52px; flex: 0 0 52px;
+  height: 56px; flex: 0 0 56px; align-self: flex-start; max-width: 100%; min-width: min(540px, 100%);
   background: var(--dd-card);
   border: 1px solid var(--dd-line);
-  border-radius: 14px;
+  border-radius: var(--dd-radius-lg);
   box-shadow: var(--dd-shadow);
   display: flex; align-items: center; gap: 12px;
-  padding: 0 14px 0 18px;
+  padding: 0 30px;
 }
 .dd-topbar .dd-crumbs { margin-right: auto; }
-.dd-crumbs { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-.dd-crumbs span:first-child { color: var(--dd-mute); }
+.dd-crumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.dd-crumbs span:first-child { color: var(--dd-brand); font-weight: 600; }
 .dd-crumbs i { color: var(--dd-faint); font-style: normal; }
-.dd-crumbs b { font-weight: 600; color: var(--dd-ink); }
-.dd-page { padding: 26px 26px 0; flex: 1 1 auto; }
+.dd-crumbs b { font-weight: 800; color: var(--dd-ink); }
+/* The page itself has no surface: every block of text sits in its own glass card, so the
+   background shows between cards and a short page leaves no empty white panel. */
+.dd-page { margin-top: 16px; flex: 1 1 auto; }
+.dd-card.dd-page-head { padding: 26px 28px 24px; }
+.dd-page-head .dd-error { margin: 10px 0 0; }
+.dd-page-head .dd-sub { font-size: 14px; font-weight: 600; color: var(--dd-ink-2); }
+.dd-card.dd-toolbar { padding: 12px 16px; }
 .dd-h1 { margin: 0; font-size: 38px; line-height: 1.08; font-weight: 750; letter-spacing: -.035em; color: var(--dd-ink); }
 .dd-sub { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: var(--dd-mute); max-width: 74ch; }
 .dd-head-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
 
+/* ---------- overview hero ---------- */
+/* Decorative protein illustration (alt="") on the right of the hero. It sits beside the
+   text, never behind it, and is hidden where the hero gets too narrow for both. */
+/* The text sits in its own glass card on the left; the illustration stands outside it on the
+   right and reaches up beside the (short) top bar, so no text is ever drawn over it. */
+.dd-hero { position: relative; isolation: isolate; }
+.dd-card.dd-hero-copy { position: relative; max-width: calc(52% - 8px); padding: 30px 34px 30px; border-radius: var(--dd-radius-lg); }
+.dd-hero-img {
+  position: absolute; z-index: -1; pointer-events: none;
+  /* Starts at the end of the title card (only its faded left edge passes under the card, never
+     under its text: the picture's darkest pixel is near black) and runs past the window edge,
+     where .dd-body clips it. Raised so its faded bottom ends at the stats row. */
+  left: calc(52% - 40px); top: -115px;
+  width: calc(48% + 210px); height: auto;
+  /* The picture's own backdrop is lighter than the page, so straight edge fades still showed a
+     pale box. A soft ellipse around the protein fades that backdrop out completely and leaves
+     the protein floating on the page background. */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 100%);
+}
+.dd-hero-title { font-size: 50px; font-weight: 800; letter-spacing: -.03em; max-width: 17ch; }
+.dd-hero .dd-sub { font-size: 15px; font-weight: 600; color: var(--dd-ink-2); }
+.dd-hero-accent { color: #1a5fd8; }
+.dd-hero .dd-sub { max-width: 62ch; }
+.dd-card-title-icon { display: inline-flex; align-items: center; gap: 8px; }
+.dd-card-title-icon svg { color: var(--dd-brand); }
+
 .dd-footer {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 20px 26px 16px; font-size: 9.5px; color: var(--dd-faint);
+  margin: 16px 0 14px; padding: 14px 22px; border-radius: 14px;
+  font-size: 9.5px; color: var(--dd-faint);
 }
 
 /* ---------- buttons ---------- */
 .dd-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 42px; padding: 0 20px; border-radius: 11px;
-  font-size: 12.5px; font-weight: 600; font-family: inherit;
+  height: 46px; padding: 0 22px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; font-family: inherit;
   border: 1px solid transparent; cursor: pointer; text-decoration: none;
   transition: background .16s, border-color .16s, color .16s;
   white-space: nowrap;
 }
-.dd-btn-primary { background: var(--dd-brand); color: #fff; }
+/* White text keeps 4.84:1 at the gradient's lightest point. */
+.dd-btn-primary {
+  background: var(--dd-accent-grad); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 22px rgba(4, 120, 255, .45);
+}
 .dd-btn-primary:hover { background: var(--dd-brand-dark); }
-.dd-btn-ghost { background: #fff; color: var(--dd-ink-2); border-color: var(--dd-line-strong); }
-.dd-btn-ghost:hover { border-color: rgba(14, 106, 91, .38); color: var(--dd-brand); }
+/* Outline button: light blue fill, 2px blue border (4.57:1 or more) and dark text (13.6:1). */
+.dd-btn-ghost { background: #cee7ff; color: var(--dd-ink); border: 2px solid var(--dd-brand); }
+.dd-btn-ghost:hover { background: var(--dd-brand-soft); color: var(--dd-brand-dark); }
 .dd-btn-block { width: 100%; height: 46px; }
 
 .dd-link {
@@ -147,7 +198,8 @@
 }
 .dd-link:hover { text-decoration: underline; }
 .dd-link:disabled { opacity: .5; cursor: not-allowed; text-decoration: none; }
-.dd-error { color: #a34b3a; font-size: 12px; }
+/* Darker than before so it keeps 4.5:1 on the page panel over the darkest background (5.27:1). */
+.dd-error { color: #97402f; font-size: 12px; }
 .dd-search-form { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 .dd-page-actions { display: inline-flex; align-items: center; gap: 10px; }
 .dd-page-actions .dd-btn { height: 32px; padding: 0 12px; font-size: 11px; }
@@ -161,24 +213,144 @@
   padding: 18px 20px;
 }
 .dd-card-flush { padding: 0; overflow: hidden; }
+
+/* ---------- glass surfaces ---------- */
+/* Every surface sits straight on the background, so all of them are at least 82% white: the
+   lowest opacity at which --dd-faint, --dd-mute, --dd-brand and the error red keep 4.5:1, and
+   --dd-line-strong 3:1, over the darkest background point (4.57:1 / 3.34:1). The footer has
+   no blur. */
+.dd-sidebar,
+.dd-topbar,
+.dd-card,
+.dd-stat {
+  /* Brighter at the top-left edge, never below 82% white. */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82) 60%);
+  border-color: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+}
+/* The DNA illustration fills the whole sidebar, under the menu. A 33% white layer over it
+   keeps its darkest point at #557cae or lighter: all sidebar text and icons use #000a1f,
+   which has 4.59:1 there. */
+.dd-sidebar {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.33), rgba(255, 255, 255, 0.33)),
+    url("/img/sidebar-dna.webp") center / cover no-repeat,
+    #fff;
+}
+/* Glass shine (mock-up): a bright glare in the top-left corner, a soft gloss along the top
+   and a faint diagonal streak, drawn on a layer UNDER the content (isolation + z-index -1).
+   It only adds white, so every contrast figure above can only go up. Bright inner rim and a
+   soft blue halo around each surface. */
+.dd-sidebar,
+.dd-topbar,
+.dd-card,
+.dd-stat { isolation: isolate; }
+.dd-topbar,
+.dd-card,
+.dd-stat { position: relative; }
+.dd-sidebar::after,
+.dd-topbar::after,
+.dd-card::after,
+.dd-stat::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 32%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, .6) 45%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(70% 60% at 100% 100%, rgba(150, 205, 255, .22), rgba(150, 205, 255, 0) 70%);
+}
+.dd-sidebar::after { background: radial-gradient(90% 40% at 0% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%); }
+.dd-sidebar,
+.dd-topbar,
+.dd-card,
+.dd-stat {
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 2px 0 0 rgba(255, 255, 255, .9),
+    inset 0 -2px 6px rgba(120, 175, 235, .28),
+    0 0 0 1px rgba(160, 205, 250, .75),
+    0 0 0 2.5px rgba(255, 255, 255, .55),
+    0 10px 28px rgba(12, 77, 145, .22),
+    0 0 26px rgba(80, 165, 255, .22);
+}
+/* Crisper hero picture: a little more contrast and colour, as in the mock-up. */
+.dd-hero-img { filter: contrast(1.07) saturate(1.12); }
+/* Gloss on the blue pill (button / active menu item): only the top quarter is lightened, above the text. */
+.dd-btn-primary, .dd-nav-item.is-on { background: linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 28%), var(--dd-accent-grad); }.dd-footer {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid color-mix(in srgb, var(--dd-card) 70%, transparent);
+  box-shadow: var(--dd-shadow);
+}
+/* Cards that hold a WebGL 3D viewer keep the glass fill but drop the blur layer under the live
+   canvas. The contrast figures above are worst-case without blur, so they still hold. */
+.dd-card:has(.protein-structure-viewer) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Without backdrop-filter a translucent card would sit on the bare background: use solid cards. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dd-sidebar,
+  .dd-topbar,
+  .dd-card,
+  .dd-stat,
+  .dd-footer { background: var(--dd-card); }
+}
+/* Without color-mix the translucent backgrounds above are dropped entirely and text would
+   land on the blue background: use solid surfaces there too. */
+@supports not (background: color-mix(in srgb, red 50%, transparent)) {
+  .dd-sidebar,
+  .dd-topbar,
+  .dd-card,
+  .dd-stat,
+  .dd-footer { background: var(--dd-card); }
+}
 .dd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 14px; }
-.dd-card-title { font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; color: var(--dd-ink); }
+.dd-card-title { font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: var(--dd-ink); }
 .dd-card-note { font-size: 10.5px; color: var(--dd-faint); }
 
 /* ---------- stats strip ---------- */
 .dd-stats {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--dd-card); border: 1px solid var(--dd-line);
-  border-radius: var(--dd-radius); box-shadow: var(--dd-shadow);
-  margin-top: 26px; overflow: hidden;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+  margin-top: 16px;
 }
-.dd-stat { padding: 18px 22px; border-left: 1px solid var(--dd-line); }
-.dd-stat:first-child { border-left: 0; }
-.dd-stat b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: var(--dd-ink); }
-.dd-stat span { display: block; margin-top: 6px; font-size: 10.5px; color: var(--dd-mute); }
+/* Each stat is its own card: icon on the left, value and label, optional arrow on the right. */
+.dd-stat {
+  display: flex; align-items: center; gap: 14px; min-width: 0;
+  padding: 14px 15px 14px 18px;
+  border: 1px solid var(--dd-line); border-radius: var(--dd-radius);
+  box-shadow: var(--dd-shadow);
+}
+.dd-stat-icon {
+  flex: 0 0 64px; width: 64px; height: 64px;
+  display: grid; place-items: center;
+  color: var(--dd-brand);
+}
+.dd-stat-icon svg { width: 40px; height: 40px; }
+/* Rendered icons from the mock-up. Their pale backdrop is blended into the card (multiply)
+   and its edges faded, so no square shows. */
+.dd-stat-art {
+  width: 64px; height: 64px; object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent);
+}
+.dd-stat-text { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+/* A number never breaks in the middle; the grid gives each card enough room instead. */
+.dd-stat-text b { font-size: 29px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--dd-ink); white-space: nowrap; }
+.dd-stat-text > span { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--dd-ink-2); }
+.dd-stat-open {
+  flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .95); background: #cfe6ff; color: var(--dd-brand);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(12, 77, 145, .22);
+}
+.dd-stat-open svg { width: 16px; height: 16px; stroke-width: 2.6; }
+.dd-stat-open:hover { background: var(--dd-brand); color: var(--dd-card); }
 
 /* ---------- grid helpers ---------- */
-.dd-split { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.dd-split { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
 .dd-stack { display: flex; flex-direction: column; gap: 16px; }
 .dd-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .dd-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -188,20 +360,34 @@
 /* ---------- table ---------- */
 .dd-table { width: 100%; border-collapse: collapse; }
 .dd-table th {
-  text-align: left; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--dd-faint); padding: 0 12px 9px; border-bottom: 1px solid var(--dd-line);
+  text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--dd-brand); background: #d4eaff;
+  padding: 12px 12px 11px; border-bottom: 1px solid var(--dd-line);
   white-space: nowrap;
 }
-.dd-table td { padding: 10px 12px; border-bottom: 1px solid rgba(18, 54, 47, .06); font-size: 11.5px; color: var(--dd-ink-2); vertical-align: middle; }
+.dd-table td { padding: 10px 12px; border-bottom: 1px solid var(--dd-line); font-size: 13.5px; font-weight: 600; color: var(--dd-ink-2); vertical-align: middle; }
 .dd-table tr:last-child td { border-bottom: 0; }
+/* index.css styles every tbody row as clickable (pointer + a faint green hover). No row in
+   these tables does anything on click, so the pointer and the tint are switched off here. */
+.dd-table tbody tr { cursor: auto; }
+.dd-table tbody tr:hover td { background: none; }
+.dd-table-note { margin: 0; padding: 0 20px 12px; font-size: 10.5px; color: var(--dd-mute); }
+.dd-missing { color: var(--dd-faint); font-weight: 400; }
+.dd-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .dd-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
-.dd-table .is-strong { font-weight: 600; color: var(--dd-ink); }
+.dd-table .is-strong { font-weight: 700; color: var(--dd-ink); }
 .dd-table .is-id { font-size: 10.5px; color: var(--dd-mute); }
 .dd-cell-name { display: flex; flex-direction: column; gap: 1px; }
-.dd-cell-name em { font-style: normal; font-size: 10px; color: var(--dd-faint); }
+.dd-cell-name em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--dd-faint); }
 .dd-table-foot { display: flex; justify-content: space-between; padding: 12px 20px 14px; font-size: 10px; color: var(--dd-faint); border-top: 1px solid var(--dd-line); }
+/* Wide tables scroll sideways inside the card; the card head and foot stay put. */
+.dd-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* The card clips anything outside it, so draw the keyboard ring inside the edge. */
+.dd-table-scroll:focus-visible { outline: 2px solid var(--dd-brand); outline-offset: -2px; }
 .dd-latest-table-wrap { width: 100%; min-width: 0; overflow: hidden; }
-.dd-latest-table { table-layout: fixed; }
+/* min-width: 0 undoes the global `table { min-width: 720px }` in index.css, which made this
+   table wider than its card and cut off the pChEMBL column. */
+.dd-latest-table { table-layout: fixed; min-width: 0; }
 .dd-latest-table th:nth-child(1) { width: 18%; }
 .dd-latest-table th:nth-child(2) { width: 48%; }
 .dd-latest-table th:nth-child(3) { width: 20%; }
@@ -210,6 +396,14 @@
 .dd-latest-table td { overflow: hidden; text-overflow: ellipsis; }
 .dd-latest-table td:nth-child(2) { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
 .dd-latest-table td:nth-child(3) { white-space: nowrap; }
+/* Overview latest-records card: the table sits inset in the card, so its light-blue header band
+   has rounded ends (mock-up). The table wrapper itself is unchanged. */
+.dd-card-flush:has(.dd-latest-table) { padding: 0 12px 4px; }
+.dd-card-flush:has(.dd-latest-table) > .dd-card-head { padding-left: 8px !important; padding-right: 8px !important; }
+.dd-latest-table th:first-child { border-radius: 10px 0 0 10px; }
+.dd-latest-table th:last-child { border-radius: 0 10px 10px 0; }
+.dd-latest-table th { border-bottom: 0; }
+.dd-card-flush:has(.dd-latest-table) .dd-link { font-size: 14px; font-weight: 800; }
 
 /* ---------- chips & badges ---------- */
 .dd-chip {
@@ -217,6 +411,14 @@
   border-radius: 999px; border: 1px solid var(--dd-line-strong);
   font-size: 9.5px; font-weight: 600; color: var(--dd-ink-2); background: #fff; white-space: nowrap;
 }
+/* Measurement-type badges. Every text/background pair is at least 6.2:1. */
+.dd-badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 12px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+/* One blue style for every measurement type: the text alone names the type. */
+.dd-badge { background: #e0f2ff; color: var(--dd-brand-dark); border-color: #54b8ff; }
 .dd-chip-teal { background: var(--dd-brand-soft); border-color: transparent; color: var(--dd-brand); letter-spacing: .04em; text-transform: uppercase; }
 .dd-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
 .dd-pill {
@@ -225,20 +427,20 @@
   font-size: 11px; font-weight: 600; color: var(--dd-ink-2);
   cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 5px;
 }
-.dd-pill:hover { border-color: rgba(14, 106, 91, .3); }
+.dd-pill:hover { border-color: rgba(31, 90, 214, .3); }
 .dd-pill.is-on { background: var(--dd-brand-soft); border-color: transparent; color: var(--dd-brand); }
 .dd-pill em { font-style: normal; font-weight: 500; opacity: .7; }
 
 /* ---------- bars ---------- */
-.dd-bar { height: 4px; border-radius: 999px; background: rgba(18, 54, 47, .09); overflow: hidden; }
+.dd-bar { height: 4px; border-radius: 999px; background: rgba(31, 90, 214, .12); overflow: hidden; }
 .dd-bar i { display: block; height: 100%; border-radius: 999px; background: var(--dd-brand); }
 .dd-bar-sm { width: 74px; }
 .dd-bar-warn i { background: var(--dd-warn); }
 
 /* ---------- key/value rows ---------- */
-.dd-kv { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(18, 54, 47, .06); font-size: 11.5px; }
+.dd-kv { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--dd-line); font-size: 13px; }
 .dd-kv:last-child { border-bottom: 0; }
-.dd-kv dt { color: var(--dd-mute); }
+.dd-kv dt { color: #164b84; font-weight: 600; }
 .dd-kv dd { margin: 0; font-weight: 600; color: var(--dd-ink); font-variant-numeric: tabular-nums; }
 .dd-kv dd.is-muted { color: var(--dd-mute); font-weight: 500; }
 .dd-kv dd.is-ok { color: var(--dd-brand); }
@@ -253,7 +455,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   cursor: pointer; font-family: inherit; text-align: left; min-width: 0;
 }
-.dd-select:hover { border-color: rgba(14, 106, 91, .3); }
+.dd-select:hover { border-color: rgba(31, 90, 214, .3); }
 .dd-select-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; }
 .dd-select-main b { font-size: 12.5px; font-weight: 700; color: var(--dd-ink); white-space: nowrap; }
 .dd-select-main span { font-size: 10.5px; color: var(--dd-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -264,20 +466,73 @@
 
 /* ---------- search ---------- */
 .dd-search {
-  height: 36px; padding: 0 12px; border-radius: 10px;
+  height: 48px; padding: 0 18px; border-radius: 999px;
   border: 1px solid var(--dd-line-strong); background: #fff;
-  display: inline-flex; align-items: center; gap: 8px; min-width: 240px;
+  display: inline-flex; align-items: center; gap: 8px; min-width: 280px;
   color: var(--dd-faint);
 }
-.dd-search input { border: 0; outline: 0; font-family: inherit; font-size: 11.5px; color: var(--dd-ink); background: transparent; width: 100%; }
+.dd-search input { border: 0; outline: 0; font-family: inherit; font-size: 13px; color: var(--dd-ink); background: transparent; width: 100%; }
 .dd-search input::placeholder { color: var(--dd-faint); }
+
+/* ---------- keyboard focus ---------- */
+/* One visible ring for every interactive element in the workspace. */
+.dd-app :is(button, a, select, textarea):focus-visible {
+  outline: 2px solid var(--dd-brand);
+  outline-offset: 2px;
+}
+/* The search input has no border of its own, so ring the whole search box. */
+.dd-search:has(input:focus-visible) {
+  outline: 2px solid var(--dd-brand);
+  outline-offset: 2px;
+}
+/* The API code panel is dark; the brand ring would not show against it. */
+.dd-app .dd-code :is(button, a):focus-visible { outline-color: var(--dd-brand-soft); }
 
 /* ---------- target card ---------- */
 .dd-target { background: var(--dd-card); border: 1px solid var(--dd-line); border-radius: var(--dd-radius); box-shadow: var(--dd-shadow); padding: 10px; }
-.dd-target-viewer { position: relative; width: 100%; height: 104px; overflow: hidden; border-radius: 10px; background: #0c1a18; }
-.dd-target-viewer .protein-structure-viewer { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #0c1a18; }
-.dd-target-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 8px; color: #e3efeb; background: rgba(12, 26, 24, .8); font-size: 10px; text-align: center; }
-.dd-target-no-structure { display: grid; min-height: 104px; place-items: center; border-radius: 10px; background: #0c1a18; color: #e3efeb; font-size: 11px; }
+.dd-target-viewer { position: relative; width: 100%; height: 150px; overflow: hidden; border-radius: 10px; background: var(--dd-ink); }
+.dd-target-viewer .protein-structure-viewer { width: 100%; height: 100%; border: 0; border-radius: 10px; background: var(--dd-ink); }
+.dd-target-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 8px; color: var(--dd-brand-soft); background: rgba(11, 26, 51, .8); font-size: 10px; text-align: center; }
+/* ---------- structure view switch (Ribbons / Atoms / Binding) ---------- */
+/* Overlaid on the navy viewer. Worst case under the 80% navy backing is #1f345c (a light
+   ribbon behind it): button and caption text #d3dcea have 10:1 there; the active button is
+   #1a4cb8 on #e2ecfd (6.4:1) and its fill stands out from the inactive ones by far more
+   than 3:1. The focus ring is light so it shows on navy. */
+.dd-viewer { position: relative; }
+.dd-viewer-modes {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 999px; background: rgba(11, 26, 51, .8);
+  border: 1px solid rgba(255, 255, 255, .22);
+}
+.dd-viewer-modes button {
+  height: 26px; padding: 0 12px; border: 0; border-radius: 999px;
+  background: transparent; color: #d3dcea;
+  font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.dd-viewer-modes button:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.dd-viewer-modes button.is-on { background: var(--dd-brand-soft); color: var(--dd-brand-dark); }
+.dd-viewer-modes button:focus-visible { outline: 2px solid var(--dd-brand-soft); outline-offset: 1px; }
+.dd-viewer-caption {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; margin: 0;
+  padding: 5px 10px; border-radius: 8px; background: rgba(11, 26, 51, .8);
+  color: #d3dcea; font-size: 11px; line-height: 1.4;
+}
+.dd-target-viewer .dd-viewer-modes button { height: 22px; padding: 0 9px; font-size: 10.5px; }
+.dd-target-viewer .dd-viewer-caption { padding: 3px 8px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Colour key for the Atoms view. Every swatch has 3.8:1 or more against the navy backing. */
+.dd-viewer-legend {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; margin: 0;
+  display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none;
+  padding: 6px 10px; border-radius: 8px; background: rgba(11, 26, 51, .8);
+  color: #d3dcea; font-size: 11px; font-weight: 600;
+}
+.dd-viewer-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.dd-viewer-legend i { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+.dd-target-viewer .dd-viewer-legend { padding: 3px 8px; gap: 2px 8px; font-size: 9.5px; }
+.dd-target-viewer .dd-viewer-legend i { width: 8px; height: 8px; flex-basis: 8px; }
+.dd-target-detail-viewer .dd-viewer-caption { bottom: 10px; }
+.dd-target-no-structure { display: grid; min-height: 104px; place-items: center; border-radius: 10px; background: var(--dd-ink); color: var(--dd-brand-soft); font-size: 11px; }
 .dd-target-body { padding: 12px 6px 4px; }
 .dd-target-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .dd-target-open { min-width: 0; padding: 0; border: 0; background: transparent; color: var(--dd-ink); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -.015em; text-align: left; cursor: pointer; }
@@ -285,13 +540,13 @@
 .dd-target-open:focus-visible { outline: 2px solid var(--dd-brand); outline-offset: 3px; border-radius: 3px; }
 .dd-target-top svg { color: var(--dd-faint); flex: 0 0 14px; }
 .dd-target-dialog { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 22px; border: 1px solid var(--dd-line); border-radius: 18px; color: var(--dd-ink); background: var(--dd-bg); }
-.dd-target-dialog::backdrop { background: rgba(10, 25, 22, .62); }
+.dd-target-dialog::backdrop { background: rgba(11, 26, 51, .62); }
 .dd-target-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .dd-target-dialog-head h2 { margin: 0; font-size: 20px; }
 .dd-target-dialog-head p { margin: 4px 0 0; color: var(--dd-mute); }
 .dd-target-dialog-close { width: 34px; height: 34px; border: 1px solid var(--dd-line); border-radius: 9px; color: var(--dd-ink); background: var(--dd-card); font-size: 23px; line-height: 1; cursor: pointer; }
 .dd-target-detail { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(180px, .6fr); gap: 16px; align-items: start; }
-.dd-target-detail-viewer .protein-structure-viewer { width: 100%; height: min(56vh, 460px); min-height: 280px; border: 1px solid var(--dd-line); border-radius: 12px; background: #0c1a18; }
+.dd-target-detail-viewer .protein-structure-viewer { width: 100%; height: min(56vh, 460px); min-height: 280px; border: 1px solid var(--dd-line); border-radius: 12px; background: var(--dd-ink); }
 .dd-target-detail-viewer .note { margin: 8px 0 0; color: var(--dd-mute); font-size: 12px; }
 .dd-target-facts { display: grid; gap: 10px; margin: 0; }
 .dd-target-facts div { padding: 11px; border: 1px solid var(--dd-line); border-radius: 10px; background: var(--dd-card); }
@@ -307,11 +562,11 @@
 .dd-target-counts { display: flex; gap: 26px; margin: 10px 0 10px; }
 .dd-target-counts b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
 .dd-target-counts span { display: block; font-size: 9px; color: var(--dd-faint); margin-top: 1px; }
-.dd-overview-structure-viewer { position: relative; overflow: hidden; border-radius: 12px; background: #0c1a18; }
-.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 190px; border: 0; border-radius: 12px; background: #0c1a18; }
-.dd-overview-structure-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 10px; color: #e3efeb; background: rgba(12, 26, 24, .82); font-size: 11px; text-align: center; }
+.dd-overview-structure-viewer { position: relative; overflow: hidden; border-radius: 14px; background: var(--dd-ink); }
+.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 225px; border: 0; border-radius: 14px; background: var(--dd-ink); }
+.dd-overview-structure-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 10px; color: var(--dd-brand-soft); background: rgba(11, 26, 51, .82); font-size: 11px; text-align: center; }
 .dd-overview-structure-title { margin: 8px 0 0; color: var(--dd-mute); font-size: 10px; line-height: 1.5; }
-.dd-overview-structure-error { margin: 8px 0 0; color: #a34b3a; font-size: 11px; }
+.dd-overview-structure-error { margin: 8px 0 0; color: #97402f; font-size: 11px; }
 .dd-overview-structure-viewer + .dd-overview-structure-error { margin-top: 8px; }
 .dd-kv a { color: var(--dd-brand); }
 .dd-admet-compound-name { margin: 0; font-size: 18px; }
@@ -322,12 +577,12 @@
 .dd-admet-status > p { margin: 0 0 8px; font-size: 13px; }
 .dd-admet-status .dd-btn { margin-top: 8px; }
 .dd-admet-predictions { margin-top: 12px; }
-.dd-api-description { margin: 14px 18px; color: #9fb2ac; font-size: 11px; }
-.dd-api-empty,.dd-api-error { margin: 14px 18px; color: #9fb2ac; font-size: 11px; }
+.dd-api-description { margin: 14px 18px; color: #a9bdd8; font-size: 11px; }
+.dd-api-empty,.dd-api-error { margin: 14px 18px; color: #a9bdd8; font-size: 11px; }
 .dd-api-error { color: #ffb1a6; }
 .dd-code pre { max-height: 70vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
-.dd-api-base { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid rgba(255,255,255,.07); color: #9fb2ac; font-size: 10px; }
-.dd-api-base code { color: #dfe9e6; }
+.dd-api-base { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid rgba(255,255,255,.07); color: #a9bdd8; font-size: 10px; }
+.dd-api-base code { color: var(--dd-brand-soft); }
 
 /* ---------- endpoint list ---------- */
 .dd-endpoint {
@@ -336,38 +591,38 @@
   padding: 12px 16px; cursor: pointer; text-align: left; width: 100%; font-family: inherit;
   transition: border-color .15s;
 }
-.dd-endpoint:hover { border-color: rgba(14, 106, 91, .3); }
+.dd-endpoint:hover { border-color: rgba(31, 90, 214, .3); }
 .dd-method {
   flex: 0 0 46px; height: 22px; border-radius: 6px;
   display: grid; place-items: center;
   font-size: 8.5px; font-weight: 800; letter-spacing: .07em;
   background: var(--dd-brand-soft); color: var(--dd-brand);
 }
-.dd-method.is-get { background: rgba(18, 54, 47, .07); color: var(--dd-ink-2); }
+.dd-method.is-get { background: rgba(31, 90, 214, .07); color: var(--dd-ink-2); }
 .dd-endpoint-path { font-size: 12.5px; font-weight: 700; color: var(--dd-ink); letter-spacing: -.01em; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .dd-endpoint-desc { font-size: 10.5px; color: var(--dd-mute); margin-top: 2px; }
 .dd-endpoint > svg { margin-left: auto; color: var(--dd-faint); flex: 0 0 14px; }
 
 /* ---------- code panel ---------- */
 .dd-code {
-  background: #0c1a18; border-radius: var(--dd-radius); overflow: hidden;
-  box-shadow: 0 12px 32px rgba(8, 26, 22, .18);
+  background: var(--dd-ink); border-radius: var(--dd-radius); overflow: hidden;
+  box-shadow: 0 12px 32px rgba(11, 26, 51, .18);
 }
 .dd-code-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
-.dd-code-head .dd-endpoint-path { color: #e8f2ef; }
-.dd-code-head .dd-method { background: rgba(255, 255, 255, .1); color: #b9d8d0; }
+.dd-code-head .dd-endpoint-path { color: var(--dd-brand-soft); }
+.dd-code-head .dd-method { background: rgba(255, 255, 255, .1); color: #b9cdf0; }
 .dd-code-status { font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 4px 9px; border-radius: 6px; }
 .dd-code-status.is-success { color: #7fd6bd; background: rgba(127, 214, 189, .12); }
 .dd-code-status.is-error { color: #ffb1a6; background: rgba(255, 177, 166, .12); }
-.dd-code-status.is-pending { color: #d3ded9; background: rgba(211, 222, 217, .10); }
+.dd-code-status.is-pending { color: #d3dcea; background: rgba(211, 220, 234, .10); }
 .dd-code pre {
   margin: 0; padding: 18px; overflow-x: auto;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 10.5px; line-height: 1.85; color: #a8bdb7;
+  font-size: 10.5px; line-height: 1.85; color: #a9bdd8;
 }
-.dd-code pre b { color: #e8f2ef; font-weight: 600; }
-.dd-code pre i { color: #7fd6bd; font-style: normal; }
-.dd-code pre u { color: #8aa79f; text-decoration: none; }
+.dd-code pre b { color: var(--dd-brand-soft); font-weight: 600; }
+.dd-code pre i { color: #8fb8ff; font-style: normal; }
+.dd-code pre u { color: #8ea6c8; text-decoration: none; }
 
 /* ---------- small type helpers ---------- */
 .dd-tiny { font-size: 10px; color: var(--dd-faint); line-height: 1.6; }
@@ -376,6 +631,19 @@
 .dd-rule { height: 1px; background: var(--dd-line); margin: 14px 0; }
 
 /* ---------- responsive ---------- */
+/* Four stats in a row get tight here: smaller icons keep each label on one line. */
+@media (max-width: 1560px) {
+  .dd-stat { gap: 10px; padding-left: 14px; }
+  .dd-stat-icon { flex-basis: 50px; width: 50px; height: 50px; }
+  .dd-stat-art { width: 50px; height: 50px; }
+  .dd-stat-text b { font-size: 25px; }
+}
+/* Below this width the illustration would reach the end of the hero title. */
+@media (max-width: 1360px) {
+  .dd-hero-img { display: none; }
+  .dd-card.dd-hero-copy { max-width: none; }
+  .dd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 1180px) {
   .dd-split { grid-template-columns: 1fr; }
   .dd-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -383,38 +651,19 @@
 }
 @media (max-width: 900px) {
   .dd-app { flex-direction: column; }
-  .dd-sidebar { width: auto; flex: 0 0 auto; margin: 12px 12px 0; }
-  .dd-nav { flex-direction: row; overflow-x: auto; }
+  .dd-sidebar { position: relative; top: auto; align-self: stretch; width: auto; height: auto; flex: 0 0 auto; margin: 12px 12px 0; }
+  .dd-sidebar::before { display: none; }
+  .dd-nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
   .dd-nav-item { width: auto; white-space: nowrap; }
   .dd-body { padding: 12px 12px 0; }
-  .dd-page { padding: 20px 14px 0; }
+  .dd-card.dd-page-head { padding: 20px 16px; }
+  .dd-card.dd-hero-copy { padding: 22px 18px; }
+  .dd-hero-title { font-size: 34px; }
   .dd-h1 { font-size: 28px; }
   .dd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dd-stat:nth-child(3) { border-left: 0; }
   .dd-grid-3, .dd-grid-2, .dd-controls { grid-template-columns: 1fr; }
   .dd-footer { flex-direction: column; gap: 6px; align-items: flex-start; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .dd-background-wash-one { animation: dd-wash-one 19s ease-in-out infinite; }
-  .dd-background-wash-two { animation: dd-wash-two 24s ease-in-out infinite; }
-  .dd-background-wash-three { animation: dd-wash-three 29s ease-in-out infinite; }
-  .dd-background-grid { animation: dd-grid-drift 48s ease-in-out infinite; }
-
-  @keyframes dd-wash-one {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .62; }
-    50% { transform: translate3d(3vw, 2vh, 0) scale(1.06); opacity: .82; }
-  }
-  @keyframes dd-wash-two {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .72; }
-    50% { transform: translate3d(-3vw, 3vh, 0) scale(1.08); opacity: .52; }
-  }
-  @keyframes dd-wash-three {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .58; }
-    50% { transform: translate3d(2vw, -2vh, 0) scale(1.05); opacity: .78; }
-  }
-  @keyframes dd-grid-drift {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(12px, 8px, 0); }
-  }
+@media (max-width: 620px) {
+  .dd-stats { grid-template-columns: 1fr; }
 }

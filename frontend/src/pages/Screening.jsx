@@ -90,10 +90,12 @@ function Screening() {
   const selectedTargetOption = (target) => `${target.name || target.chembl_id} (${target.chembl_id})`;
   return (
     <>
-      <h1 className="dd-h1">Screen compounds against a protein target</h1>
-      <p className="dd-sub">Run the configured DAVIS RandomForest model against one protein sequence and the first {COMPOUND_LIMIT} ChEMBL compounds returned by the activity-ranked compound index.</p>
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Screen compounds against a protein target</h1>
+        <p className="dd-sub">Run the configured DAVIS RandomForest model against one protein sequence and the first {COMPOUND_LIMIT} ChEMBL compounds returned by the activity-ranked compound index.</p>
+      </header>
 
-      <section className="dd-card dd-mt24">
+      <section className="dd-card dd-mt16">
         <div className="dd-controls">
           <div className="dd-field">
             <span className="dd-label">Target</span>
@@ -117,7 +119,9 @@ function Screening() {
         </div>
       </section>
 
-      <div className="dd-split">
+      {/* Results full width, model details side by side underneath: a two-column split left a
+          large empty area beside the short results card and pushed the model cards off screen. */}
+      <div className="dd-stack dd-mt16">
         <section className="dd-card dd-card-flush">
           <div className="dd-card-head" style={{ padding: "18px 20px 12px" }}>
             <span className="dd-card-title" style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -128,6 +132,7 @@ function Screening() {
             <button type="button" className="dd-link" onClick={exportHits} disabled={!hits.length}>Export results CSV</button>
             </span>
           </div>
+          <div className="dd-table-scroll" tabIndex={0} role="region" aria-label="Ranked hits table">
           <table className="dd-table">
             <thead>
               <tr>
@@ -140,7 +145,7 @@ function Screening() {
                 <tr key={h.n}>
                   <td className="is-id">{h.n}</td>
                   <td>
-                    <span className="dd-cell-name"><span className="is-strong">{h.name}</span><em>{h.id}</em></span>
+                    <span className="dd-cell-name"><span className="is-strong">{h.name}</span>{h.id && h.id !== h.name && <em>{h.id}</em>}</span>
                   </td>
                   <td>
                     <span style={{ display: "grid", gap: 3 }}>
@@ -155,13 +160,14 @@ function Screening() {
               )) : <tr><td colSpan="5">Run the model to view predictions for these compounds.</td></tr>}
             </tbody>
           </table>
+          </div>
           <div className="dd-table-foot">
             <span>Input compound records: {formatCount(compounds.length)} of {formatCount(stats?.compounds)}</span>
             <span>Predictions are exploratory model estimates, not measured pKd or clinical evidence.</span>
           </div>
         </section>
 
-        <div className="dd-stack">
+        <div className="dd-grid-2">
           <section className="dd-card">
             <div className="dd-card-head">
               <span className="dd-card-title">Prediction model</span>
