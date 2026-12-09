@@ -45,8 +45,10 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* Calmer, greyer blue like the mock-up; the filter keeps lightness, so contrast is unchanged. */
+  filter: saturate(.72);
   background:
-    linear-gradient(rgba(227, 238, 252, 0.25), rgba(227, 238, 252, 0.25)),
+    linear-gradient(rgba(234, 242, 252, 0.42), rgba(234, 242, 252, 0.42)),
     var(--dd-bg) url("/img/lab-background.webp") center / cover no-repeat;
 }
 
@@ -113,7 +115,7 @@
 .dd-body { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; padding: 18px 18px 0; display: flex; flex-direction: column; overflow-x: clip; }
 
 .dd-topbar {
-  height: 56px; flex: 0 0 56px; align-self: flex-start; max-width: 100%; min-width: min(300px, 100%);
+  height: 56px; flex: 0 0 56px; align-self: flex-start; max-width: 100%; min-width: min(540px, 100%);
   background: var(--dd-card);
   border: 1px solid var(--dd-line);
   border-radius: var(--dd-radius-lg);
@@ -123,9 +125,9 @@
 }
 .dd-topbar .dd-crumbs { margin-right: auto; }
 .dd-crumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.dd-crumbs span:first-child { color: var(--dd-mute); }
+.dd-crumbs span:first-child { color: var(--dd-brand); font-weight: 600; }
 .dd-crumbs i { color: var(--dd-faint); font-style: normal; }
-.dd-crumbs b { font-weight: 600; color: var(--dd-ink); }
+.dd-crumbs b { font-weight: 800; color: var(--dd-ink); }
 /* The page itself has no surface: every block of text sits in its own glass card, so the
    background shows between cards and a short page leaves no empty white panel. */
 .dd-page { margin-top: 16px; flex: 1 1 auto; }
@@ -143,7 +145,7 @@
 /* The text sits in its own glass card on the left; the illustration stands outside it on the
    right and reaches up beside the (short) top bar, so no text is ever drawn over it. */
 .dd-hero { position: relative; isolation: isolate; }
-.dd-card.dd-hero-copy { position: relative; max-width: calc(52% - 8px); padding: 35px; border-radius: var(--dd-radius-lg); }
+.dd-card.dd-hero-copy { position: relative; max-width: calc(52% - 8px); padding: 30px 34px 30px; border-radius: var(--dd-radius-lg); }
 .dd-hero-img {
   position: absolute; z-index: -1; pointer-events: none;
   /* Starts at the end of the title card (only its faded left edge passes under the card, never
@@ -157,9 +159,9 @@
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 100%);
 }
-.dd-hero-title { font-size: 48px; max-width: 17ch; }
+.dd-hero-title { font-size: 50px; font-weight: 800; letter-spacing: -.03em; max-width: 17ch; }
 .dd-hero .dd-sub { font-size: 15px; font-weight: 600; color: var(--dd-ink-2); }
-.dd-hero-accent { color: var(--dd-brand); }
+.dd-hero-accent { color: #1a5fd8; }
 .dd-hero .dd-sub { max-width: 62ch; }
 .dd-card-title-icon { display: inline-flex; align-items: center; gap: 8px; }
 .dd-card-title-icon svg { color: var(--dd-brand); }
@@ -173,7 +175,7 @@
 /* ---------- buttons ---------- */
 .dd-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 48px; padding: 0 22px; border-radius: 999px;
+  height: 46px; padding: 0 22px; border-radius: 999px;
   font-size: 14px; font-weight: 700; font-family: inherit;
   border: 1px solid transparent; cursor: pointer; text-decoration: none;
   transition: background .16s, border-color .16s, color .16s;
@@ -182,7 +184,7 @@
 /* White text keeps 4.84:1 at the gradient's lightest point. */
 .dd-btn-primary {
   background: var(--dd-accent-grad); color: #fff;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--dd-brand) 40%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 22px rgba(4, 120, 255, .45);
 }
 .dd-btn-primary:hover { background: var(--dd-brand-dark); }
 /* Outline button: light blue fill, 2px blue border (4.57:1 or more) and dark text (13.6:1). */
@@ -276,7 +278,7 @@
 /* Each stat is its own card: icon on the left, value and label, optional arrow on the right. */
 .dd-stat {
   display: flex; align-items: center; gap: 14px; min-width: 0;
-  padding: 20px 15px 20px 18px;
+  padding: 14px 15px 14px 18px;
   border: 1px solid var(--dd-line); border-radius: var(--dd-radius);
   box-shadow: var(--dd-shadow);
 }
@@ -296,18 +298,19 @@
 }
 .dd-stat-text { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
 /* A number never breaks in the middle; the grid gives each card enough room instead. */
-.dd-stat-text b { font-size: 28px; font-weight: 750; letter-spacing: -.03em; line-height: 1.15; color: var(--dd-ink); white-space: nowrap; }
-.dd-stat-text > span { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--dd-ink-2); }
+.dd-stat-text b { font-size: 29px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--dd-ink); white-space: nowrap; }
+.dd-stat-text > span { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--dd-ink-2); }
 .dd-stat-open {
   flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
   display: grid; place-items: center; padding: 0; cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, .95); background: #d4eaff; color: var(--dd-brand-dark);
+  border: 1px solid rgba(255, 255, 255, .95); background: #cfe6ff; color: var(--dd-brand);
   box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(12, 77, 145, .22);
 }
+.dd-stat-open svg { width: 16px; height: 16px; stroke-width: 2.6; }
 .dd-stat-open:hover { background: var(--dd-brand); color: var(--dd-card); }
 
 /* ---------- grid helpers ---------- */
-.dd-split { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.dd-split { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
 .dd-stack { display: flex; flex-direction: column; gap: 16px; }
 .dd-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .dd-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -317,12 +320,12 @@
 /* ---------- table ---------- */
 .dd-table { width: 100%; border-collapse: collapse; }
 .dd-table th {
-  text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--dd-brand-dark); background: #d4eaff;
+  text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--dd-brand); background: #d4eaff;
   padding: 12px 12px 11px; border-bottom: 1px solid var(--dd-line);
   white-space: nowrap;
 }
-.dd-table td { padding: 13px 14px; border-bottom: 1px solid var(--dd-line); font-size: 13px; font-weight: 600; color: var(--dd-ink-2); vertical-align: middle; }
+.dd-table td { padding: 10px 12px; border-bottom: 1px solid var(--dd-line); font-size: 13.5px; font-weight: 600; color: var(--dd-ink-2); vertical-align: middle; }
 .dd-table tr:last-child td { border-bottom: 0; }
 /* index.css styles every tbody row as clickable (pointer + a faint green hover). No row in
    these tables does anything on click, so the pointer and the tint are switched off here. */
@@ -332,10 +335,10 @@
 .dd-missing { color: var(--dd-faint); font-weight: 400; }
 .dd-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .dd-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
-.dd-table .is-strong { font-weight: 600; color: var(--dd-ink); }
+.dd-table .is-strong { font-weight: 700; color: var(--dd-ink); }
 .dd-table .is-id { font-size: 10.5px; color: var(--dd-mute); }
 .dd-cell-name { display: flex; flex-direction: column; gap: 1px; }
-.dd-cell-name em { font-style: normal; font-size: 10px; color: var(--dd-faint); }
+.dd-cell-name em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--dd-faint); }
 .dd-table-foot { display: flex; justify-content: space-between; padding: 12px 20px 14px; font-size: 10px; color: var(--dd-faint); border-top: 1px solid var(--dd-line); }
 /* Wide tables scroll sideways inside the card; the card head and foot stay put. */
 .dd-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -353,6 +356,14 @@
 .dd-latest-table td { overflow: hidden; text-overflow: ellipsis; }
 .dd-latest-table td:nth-child(2) { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
 .dd-latest-table td:nth-child(3) { white-space: nowrap; }
+/* Overview latest-records card: the table sits inset in the card, so its light-blue header band
+   has rounded ends (mock-up). The table wrapper itself is unchanged. */
+.dd-card-flush:has(.dd-latest-table) { padding: 0 12px 4px; }
+.dd-card-flush:has(.dd-latest-table) > .dd-card-head { padding-left: 8px !important; padding-right: 8px !important; }
+.dd-latest-table th:first-child { border-radius: 10px 0 0 10px; }
+.dd-latest-table th:last-child { border-radius: 0 10px 10px 0; }
+.dd-latest-table th { border-bottom: 0; }
+.dd-card-flush:has(.dd-latest-table) .dd-link { font-size: 14px; font-weight: 800; }
 
 /* ---------- chips & badges ---------- */
 .dd-chip {
@@ -389,7 +400,7 @@
 /* ---------- key/value rows ---------- */
 .dd-kv { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--dd-line); font-size: 13px; }
 .dd-kv:last-child { border-bottom: 0; }
-.dd-kv dt { color: #164b84; }
+.dd-kv dt { color: #164b84; font-weight: 600; }
 .dd-kv dd { margin: 0; font-weight: 600; color: var(--dd-ink); font-variant-numeric: tabular-nums; }
 .dd-kv dd.is-muted { color: var(--dd-mute); font-weight: 500; }
 .dd-kv dd.is-ok { color: var(--dd-brand); }
@@ -512,7 +523,7 @@
 .dd-target-counts b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
 .dd-target-counts span { display: block; font-size: 9px; color: var(--dd-faint); margin-top: 1px; }
 .dd-overview-structure-viewer { position: relative; overflow: hidden; border-radius: 14px; background: var(--dd-ink); }
-.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 215px; border: 0; border-radius: 14px; background: var(--dd-ink); }
+.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 225px; border: 0; border-radius: 14px; background: var(--dd-ink); }
 .dd-overview-structure-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 10px; color: var(--dd-brand-soft); background: rgba(11, 26, 51, .82); font-size: 11px; text-align: center; }
 .dd-overview-structure-title { margin: 8px 0 0; color: var(--dd-mute); font-size: 10px; line-height: 1.5; }
 .dd-overview-structure-error { margin: 8px 0 0; color: #97402f; font-size: 11px; }
