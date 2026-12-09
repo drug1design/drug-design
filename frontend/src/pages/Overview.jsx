@@ -1,7 +1,7 @@
 /* Dataset summary, measured activity and live PDB structure metadata. */
 
 import React, { useEffect, useState } from "react";
-import { Stats, Bar, KV } from "../components/ui.jsx";
+import { Stats, Bar, KV, AssayBadge } from "../components/ui.jsx";
 import Viewer from "../components/Viewer.jsx";
 import { IconChart, IconHex, IconPulse, IconTarget } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
@@ -111,7 +111,7 @@ function Overview({ onNavigate }) {
                       </span>
                     </td>
                     <td className="is-strong">{row.protein_name || row.protein_chembl_id || "—"}</td>
-                    <td><span className="dd-chip">{row.standard_type || row.assay_type || "—"}</span></td>
+                    <td>{row.standard_type ? <AssayBadge type={row.standard_type} /> : <span className="dd-chip">{row.assay_type || "—"}</span>}</td>
                     <td className="is-num is-strong">{score(row.pchembl_value)}</td>
                   </tr>
                 ))}

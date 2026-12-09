@@ -36,4 +36,14 @@ const KV = ({ rows }) => (
   </dl>
 );
 
-export { Stats, Bar, KV };
+/* Measurement-type badge. Shows the API text exactly as returned; the colour only
+   repeats what the text already says. Types without their own colour use the default. */
+const ASSAY_BADGE_TONES = {
+  ic50: "ic50", ki: "ki", kd: "kd", ec50: "ec50", ed50: "ed50",
+  gi50: "gi50", potency: "potency", inhibition: "inhibition",
+};
+const AssayBadge = ({ type }) => (
+  <span className={`dd-badge dd-badge-${ASSAY_BADGE_TONES[String(type).toLowerCase()] || "other"}`}>{type}</span>
+);
+
+export { Stats, Bar, KV, AssayBadge };
