@@ -52,7 +52,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
     if (!ref.current || !pdbId) return undefined;
     let dead = false;
     ref.current.innerHTML = "";
-    const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: compact ? "0x0d1a17" : "0x0A151B" });
+    const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33" });
     const resizeViewer = () => {
       if (dead) return;
       v.resize();
@@ -71,7 +71,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
       .then((t) => {
         if (dead) return;
         v.addModel(t, "pdb");
-        v.setStyle({}, { cartoon: { color: compact ? "#71817b" : "spectrum", opacity: 0.9 } });
+        v.setStyle({}, { cartoon: { color: compact ? "#6f9bff" : "spectrum", opacity: 0.9 } });
         v.setStyle({ hetflag: true, not: { resn: "HOH" } }, { stick: { colorscheme: "orangeCarbon", radius: 0.22 } });
         if (smiles) {
           const ligand = v.addModel(smiles, "smi");

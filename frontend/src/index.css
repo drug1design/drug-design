@@ -1786,7 +1786,6 @@ tbody tr.selected td { background: rgba(31,107,255,.12); box-shadow: inset 3px 0
     font-size: 9.5px;
     text-align: center;
   }
-  body { padding-bottom: 74px; }
   .hero { margin-top: 0; padding: 34px 0 36px; }
   .hero-inner, .wrap { width: min(100% - 24px, 1180px); }
   .hero-grid { gap: 22px; }
@@ -1844,10 +1843,10 @@ tbody tr.selected td { background: rgba(31,107,255,.12); box-shadow: inset 3px 0
   --accent: #0b6b5b;
   --shadow: 0 12px 32px rgba(37,65,58,.08);
 }
-html { background:#f4f8f7; }
+html { background:#eef4fc; }
 body {
  color:var(--ink);
- background:radial-gradient(ellipse at 8% 0%,rgba(169,221,205,.13),transparent 38rem),radial-gradient(ellipse at 95% 90%,rgba(167,190,200,.14),transparent 40rem),radial-gradient(ellipse at 51% 42%,rgba(226,209,180,.08),transparent 24rem),linear-gradient(135deg,#f4f8f7,#e6eeec);
+ background:radial-gradient(ellipse at 8% 0%,rgba(150,185,240,.14),transparent 38rem),radial-gradient(ellipse at 95% 90%,rgba(160,180,220,.14),transparent 40rem),linear-gradient(135deg,#eef4fc,#e0e9f7);
 }
 body::before { display:none; }
 .app,.nav,.hero,.page,.content-shell,.research-footer { position:relative; z-index:1; }
