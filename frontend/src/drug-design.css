@@ -417,8 +417,19 @@
   border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 }
-/* One blue style for every measurement type: the text alone names the type. */
-.dd-badge { background: #e0f2ff; color: var(--dd-brand-dark); border-color: #54b8ff; }
+/* One colour per measurement type, so a type is recognisable at a glance in a long table.
+   Colour is never the only signal: every badge also spells out its type. Measured pairs —
+   text on its own background >= 6.0:1, border against both the white card and the page
+   background >= 3.0:1. */
+.dd-badge { background: #eceff4; color: #3a4454; border-color: #808b9e; }
+.dd-badge-ic50 { background: #e0f2ff; color: #14459e; border-color: #2b8ae0; }
+.dd-badge-ec50 { background: #d9f1f7; color: #0d5668; border-color: #2e98b4; }
+.dd-badge-ed50 { background: #fdeedd; color: #8a4a06; border-color: #c47a21; }
+.dd-badge-ki { background: #d9f3ea; color: #0f5c46; border-color: #2f9b7a; }
+.dd-badge-kd { background: #e8e6fd; color: #3b2a9e; border-color: #8274e8; }
+.dd-badge-gi50 { background: #fde8ef; color: #8f1f49; border-color: #d66694; }
+.dd-badge-potency { background: #e6ebf5; color: #33425c; border-color: #7a8caa; }
+.dd-badge-inhibition { background: #edeaf6; color: #473a73; border-color: #9084c0; }
 .dd-chip-teal { background: var(--dd-brand-soft); border-color: transparent; color: var(--dd-brand); letter-spacing: .04em; text-transform: uppercase; }
 .dd-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
 .dd-pill {
