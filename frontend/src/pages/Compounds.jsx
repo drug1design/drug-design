@@ -1,8 +1,8 @@
 /* Compound properties and activity counts from ChEMBL. */
 
 import React, { useEffect, useState } from "react";
-import { Missing, orMissing, Stats } from "../components/ui.jsx";
-import { IconHex, IconPulse, IconSearch } from "../components/Icons.jsx";
+import { Missing, orMissing, Stats, StatArt } from "../components/ui.jsx";
+import { IconSearch } from "../components/Icons.jsx";
 import { fetchCompounds, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
 
@@ -58,8 +58,8 @@ function Compounds() {
       </header>
 
       <Stats items={[
-        { value: formatCount(stats?.compounds), label: "Unique compounds", icon: <IconHex /> },
-        { value: formatCount(stats?.activities), label: "Measured activity records", icon: <IconPulse /> },
+        { value: formatCount(stats?.compounds), label: "Unique compounds", icon: <StatArt name="capsule" /> },
+        { value: formatCount(stats?.activities), label: "Measured activity records", icon: <StatArt name="bars" /> },
       ]} />
 
       <form className="dd-card dd-toolbar dd-search-form dd-mt16" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>

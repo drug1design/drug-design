@@ -21,6 +21,13 @@ const Stats = ({ items }) => (
   </div>
 );
 
+/* Rendered 3D stat icon, cut from the approved dashboard mock-up. Decorative: the stat's
+   label already names it, and the wrapper is aria-hidden. */
+const STAT_ART = ["protein", "capsule", "bars", "molecule"];
+const StatArt = ({ name }) => (
+  STAT_ART.includes(name) ? <img className="dd-stat-art" src={`/img/stat-${name}.png`} alt="" width="76" height="76" /> : null
+);
+
 const Bar = ({ pct, warn }) => (
   <div className={"dd-bar" + (warn ? " dd-bar-warn" : "")}><i style={{ width: `${pct}%` }} /></div>
 );
@@ -59,4 +66,4 @@ const Missing = () => (
    nothing at all) becomes <Missing />; real values, including negatives like "-0.3", pass through. */
 const orMissing = (text) => (text === "-" || text === null || text === undefined || text === "" ? <Missing /> : text);
 
-export { Stats, Bar, KV, AssayBadge, Missing, orMissing };
+export { Stats, StatArt, Bar, KV, AssayBadge, Missing, orMissing };

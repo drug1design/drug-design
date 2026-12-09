@@ -52,7 +52,8 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
     if (!ref.current || !pdbId) return undefined;
     let dead = false;
     ref.current.innerHTML = "";
-    const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33" });
+    // Transparent canvas: the navy gradient behind it comes from CSS (.protein-structure-viewer).
+    const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33", backgroundAlpha: 0 });
     const resizeViewer = () => {
       if (dead) return;
       v.resize();
@@ -71,13 +72,15 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
       .then((t) => {
         if (dead) return;
         v.addModel(t, "pdb");
-        v.setStyle({}, { cartoon: { color: compact ? "#6f9bff" : "spectrum", opacity: 0.9 } });
-        v.setStyle({ hetflag: true, not: { resn: "HOH" } }, { stick: { colorscheme: "orangeCarbon", radius: 0.22 } });
+        // Space-filling blue protein with the bound ligands in orange ball-and-stick.
+        v.setStyle({}, { sphere: { color: "#3f7ef0" } });
+        v.setStyle({ resn: "HOH" }, {});
+        v.setStyle({ hetflag: true, not: { resn: "HOH" } }, { stick: { colorscheme: "orangeCarbon", radius: 0.3 }, sphere: { colorscheme: "orangeCarbon", scale: 0.3 } });
         if (smiles) {
           const ligand = v.addModel(smiles, "smi");
           ligand.setStyle({}, { stick: { colorscheme: "cyanCarbon", radius: 0.16 } });
         }
-        if (focusResidue) v.setStyle({ resn: focusResidue }, { stick: { colorscheme: "whiteCarbon", radius: 0.25 } });
+        if (focusResidue) v.setStyle({ resn: focusResidue }, { sphere: { colorscheme: "orangeCarbon" } });
         v.zoomTo(focusResidue ? { resn: focusResidue } : {}, compact ? 1.25 : 0.78);
         v.render();
         window.requestAnimationFrame(() => {

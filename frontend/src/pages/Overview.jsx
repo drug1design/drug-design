@@ -1,9 +1,9 @@
 /* Dataset summary, measured activity and live PDB structure metadata. */
 
 import React, { useEffect, useState } from "react";
-import { Stats, Bar, KV, AssayBadge, Missing, orMissing } from "../components/ui.jsx";
+import { Stats, StatArt, Bar, KV, AssayBadge, Missing, orMissing } from "../components/ui.jsx";
 import Viewer from "../components/Viewer.jsx";
-import { IconChart, IconFlask, IconHex, IconPlay, IconPulse, IconTarget } from "../components/Icons.jsx";
+import { IconFlask, IconHex, IconPlay, IconPulse } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
@@ -86,10 +86,10 @@ function Overview({ onNavigate }) {
       </section>
 
       <Stats items={[
-        { value: count(stats?.proteins), label: "Target proteins", icon: <IconTarget />, onOpen: () => onNavigate("targets"), openLabel: "Open target proteins" },
-        { value: count(stats?.compounds), label: "Unique compounds", icon: <IconHex />, onOpen: () => onNavigate("compounds"), openLabel: "Open compounds" },
-        { value: count(stats?.activities), label: "Bioactivity records", icon: <IconPulse />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records" },
-        { value: count(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <IconChart />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records, sorted by pChEMBL" },
+        { value: count(stats?.proteins), label: "Target proteins", icon: <StatArt name="protein" />, onOpen: () => onNavigate("targets"), openLabel: "Open target proteins" },
+        { value: count(stats?.compounds), label: "Unique compounds", icon: <StatArt name="capsule" />, onOpen: () => onNavigate("compounds"), openLabel: "Open compounds" },
+        { value: count(stats?.activities), label: "Bioactivity records", icon: <StatArt name="bars" />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records" },
+        { value: count(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <StatArt name="molecule" />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records, sorted by pChEMBL" },
       ]} />
 
       <div className="dd-split">

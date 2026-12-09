@@ -1,8 +1,8 @@
 /* ChEMBL 37 measured activity records. */
 
 import React, { useEffect, useState } from "react";
-import { AssayBadge, Missing, orMissing, Stats } from "../components/ui.jsx";
-import { IconChart, IconGrid, IconPulse, IconSearch } from "../components/Icons.jsx";
+import { AssayBadge, Missing, orMissing, Stats, StatArt } from "../components/ui.jsx";
+import { IconGrid, IconSearch } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
 
@@ -61,8 +61,8 @@ function Bioactivity() {
       </header>
 
       <Stats items={[
-        { value: fmtCount(stats?.activities), label: "Measured records", icon: <IconPulse /> },
-        { value: fmtCount(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <IconChart /> },
+        { value: fmtCount(stats?.activities), label: "Measured records", icon: <StatArt name="bars" /> },
+        { value: fmtCount(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <StatArt name="molecule" /> },
         { value: fmtCount(stats?.standard_types?.length), label: "Standard activity types", icon: <IconGrid /> },
       ]} />
 
