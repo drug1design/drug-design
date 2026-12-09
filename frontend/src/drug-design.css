@@ -146,11 +146,11 @@
   position: absolute; z-index: -1; pointer-events: none;
   right: 0; top: -72px;
   width: min(48%, 640px); height: auto;
-  /* Fade all four edges so the picture melts into the background with no visible frame. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
-  mask-composite: intersect;
+  /* The picture's own backdrop is lighter than the page, so straight edge fades still showed a
+     pale box. A soft ellipse around the protein fades that backdrop out completely and leaves
+     the protein floating on the page background. */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 100%);
 }
 .dd-hero-title { font-size: 48px; max-width: 17ch; }
 .dd-hero .dd-sub { font-size: 15px; font-weight: 600; color: var(--dd-ink-2); }
