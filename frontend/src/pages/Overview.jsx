@@ -135,7 +135,7 @@ function Overview({ onNavigate }) {
             {!loading && error && <p className="dd-tiny">{error}</p>}
             {!loading && !error && topTargets.map((target) => (
               <div key={target.chembl_id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr) 62px", alignItems: "center", gap: 14, padding: "8px 0" }}>
-                <span style={{ fontSize: 11.5, fontWeight: 600 }}>{target.name || target.chembl_id || "—"}</span>
+                <span style={{ fontSize: 11.5, fontWeight: 600 }}>{target.name || target.chembl_id || <Missing />}</span>
                 <Bar pct={Math.round((Number(target.activity_count) || 0) / maxActivityCount * 100)} />
                 <span className="is-num" style={{ fontSize: 11.5, textAlign: "right", color: "var(--dd-mute)" }}>{count(target.activity_count)}</span>
               </div>
@@ -156,17 +156,17 @@ function Overview({ onNavigate }) {
           {structureError && <p className="dd-overview-structure-error">{structureError}</p>}
           <div style={{ marginTop: 14 }}>
             <KV rows={[
-              { k: "Target", v: structureTarget?.name || structureTarget?.chembl_id || "—" },
+              { k: "Target", v: structureTarget?.name || structureTarget?.chembl_id || <Missing /> },
               {
                 k: "Resolution",
-                v: structureLoading ? "Loading..." : structureMetadata?.resolution != null ? `${structureMetadata.resolution} Å` : structureMetadata ? "Not reported" : "—",
+                v: structureLoading ? "Loading..." : structureMetadata?.resolution != null ? `${structureMetadata.resolution} Å` : structureMetadata ? "Not reported" : <Missing />,
               },
-              { k: "PDB", v: structureTarget?.pdb_id || "—" },
+              { k: "PDB", v: structureTarget?.pdb_id || <Missing /> },
               {
                 k: "Source",
                 v: structureTarget?.pdb_id
                   ? <a href={`https://www.rcsb.org/structure/${encodeURIComponent(structureTarget.pdb_id)}`} target="_blank" rel="noreferrer">RCSB PDB ↗</a>
-                  : "—",
+                  : <Missing />,
               },
             ]} />
           </div>
