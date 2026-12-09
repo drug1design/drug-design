@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Stats, KV } from "../components/ui.jsx";
+import { IconChart, IconCode, IconGrid } from "../components/Icons.jsx";
 import { fetchBaselineStatus } from "../api.js";
 
 const formatMetric = (value, digits = 3) => (
@@ -36,10 +37,10 @@ function Evaluation() {
       <p className="dd-sub">Metrics are loaded from the backend's benchmark manifest. Each dataset's split and affinity scale are shown with its results.</p>
 
       <Stats items={[
-        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.concordance_index), label: "DAVIS test concordance index" },
-        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.rmse), label: "DAVIS test RMSE" },
-        { value: loading ? "Loading..." : formatCount(davis?.usable_rows?.train), label: "DAVIS training rows" },
-        { value: loading ? "Loading..." : status?.model || "Unavailable", label: "Baseline model" },
+        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.concordance_index), label: "DAVIS test concordance index", icon: <IconChart /> },
+        { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.rmse), label: "DAVIS test RMSE", icon: <IconChart /> },
+        { value: loading ? "Loading..." : formatCount(davis?.usable_rows?.train), label: "DAVIS training rows", icon: <IconGrid /> },
+        { value: loading ? "Loading..." : status?.model || "Unavailable", label: "Baseline model", icon: <IconCode /> },
       ]} />
 
       {error && <section className="dd-card dd-mt16" role="alert">{error}</section>}

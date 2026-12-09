@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Stats } from "../components/ui.jsx";
-import { IconSearch } from "../components/Icons.jsx";
+import { IconFlask, IconHex, IconPulse, IconSearch } from "../components/Icons.jsx";
 import { fetchCompounds, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
 
@@ -56,10 +56,10 @@ function Compounds() {
       {statsError && <p className="dd-error" role="alert">{statsError}</p>}
 
       <Stats items={[
-        { value: formatCount(stats?.compounds), label: "Unique compounds" },
-        { value: formatCount(stats?.activities), label: "Measured activity records" },
-        { value: formatCount(compounds.filter((item) => item.molecular_weight != null).length), label: "With molecular weight on this page" },
-        { value: formatCount(compounds.filter((item) => item.alogp != null).length), label: "With cLogP on this page" },
+        { value: formatCount(stats?.compounds), label: "Unique compounds", icon: <IconHex /> },
+        { value: formatCount(stats?.activities), label: "Measured activity records", icon: <IconPulse /> },
+        { value: formatCount(compounds.filter((item) => item.molecular_weight != null).length), label: "With molecular weight on this page", icon: <IconFlask /> },
+        { value: formatCount(compounds.filter((item) => item.alogp != null).length), label: "With cLogP on this page", icon: <IconFlask /> },
       ]} />
 
       <form className="dd-search-form dd-mt16" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>

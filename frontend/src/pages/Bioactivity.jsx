@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Stats } from "../components/ui.jsx";
-import { IconSearch } from "../components/Icons.jsx";
+import { IconChart, IconGrid, IconPulse, IconSearch } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
 
@@ -59,9 +59,9 @@ function Bioactivity() {
       {statsError && <p className="dd-error" role="alert">{statsError}</p>}
 
       <Stats items={[
-        { value: fmtCount(stats?.activities), label: "Measured records" },
-        { value: fmtCount(stats?.activities_with_pchembl), label: "With pChEMBL" },
-        { value: fmtCount(stats?.standard_types?.length), label: "Standard activity types" },
+        { value: fmtCount(stats?.activities), label: "Measured records", icon: <IconPulse /> },
+        { value: fmtCount(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <IconChart /> },
+        { value: fmtCount(stats?.standard_types?.length), label: "Standard activity types", icon: <IconGrid /> },
       ]} />
 
       <div className="dd-row-between" style={{ marginTop: 20, flexWrap: "wrap", gap: 12 }}>

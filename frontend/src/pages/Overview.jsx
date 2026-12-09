@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Stats, Bar, KV } from "../components/ui.jsx";
 import Viewer from "../components/Viewer.jsx";
+import { IconChart, IconHex, IconPulse, IconTarget } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
@@ -80,10 +81,10 @@ function Overview({ onNavigate }) {
       </div>
 
       <Stats items={[
-        { value: count(stats?.proteins), label: "Target proteins" },
-        { value: count(stats?.compounds), label: "Unique compounds" },
-        { value: count(stats?.activities), label: "Bioactivity records" },
-        { value: count(stats?.activities_with_pchembl), label: "With pChEMBL" },
+        { value: count(stats?.proteins), label: "Target proteins", icon: <IconTarget />, onOpen: () => onNavigate("targets"), openLabel: "Open target proteins" },
+        { value: count(stats?.compounds), label: "Unique compounds", icon: <IconHex />, onOpen: () => onNavigate("compounds"), openLabel: "Open compounds" },
+        { value: count(stats?.activities), label: "Bioactivity records", icon: <IconPulse />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records" },
+        { value: count(stats?.activities_with_pchembl), label: "With pChEMBL", icon: <IconChart />, onOpen: () => onNavigate("bioactivity"), openLabel: "Open bioactivity records, sorted by pChEMBL" },
       ]} />
 
       <div className="dd-split">
