@@ -67,7 +67,7 @@ function Targets() {
         {!loading && !error && targets.map((t) => (
           <article className="dd-target" key={t.chembl_id}>
             {t.pdb_id
-              ? <Viewer pdbId={t.pdb_id} title={`${t.name || t.chembl_id} protein structure`} compact className="dd-target-viewer" />
+              ? <Viewer pdbId={t.pdb_id} title={`${t.name || t.chembl_id} protein structure`} compact modes className="dd-target-viewer" />
               : <div className="dd-target-no-structure">No PDB structure available</div>}
             <div className="dd-target-body">
               <div className="dd-target-top">
@@ -119,7 +119,7 @@ function Targets() {
             </div>
             <div className="dd-target-detail">
               {selectedTarget.pdb_id
-                ? <Viewer pdbId={selectedTarget.pdb_id} title={`${selectedTarget.name || selectedTarget.chembl_id} protein structure`} />
+                ? <Viewer pdbId={selectedTarget.pdb_id} title={`${selectedTarget.name || selectedTarget.chembl_id} protein structure`} modes className="dd-target-detail-viewer" />
                 : <div className="dd-target-no-structure">No PDB structure available</div>}
               <dl className="dd-target-facts">
                 <div><dt>ChEMBL</dt><dd>{selectedTarget.chembl_id || "-"}</dd></div>
