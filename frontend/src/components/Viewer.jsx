@@ -45,9 +45,20 @@ const VIEW_MODES = [
 const RIBBON_COLOR = "#6f9bff";
 const LIGAND_STICKS = { stick: { colorscheme: "orangeCarbon", radius: 0.22 } };
 const LIGAND_BALLS = { stick: { colorscheme: "orangeCarbon", radius: 0.25 }, sphere: { colorscheme: "orangeCarbon", scale: 0.3 } };
-/* Element colours for the space-filling view: light-blue carbon, red oxygen, blue nitrogen. */
-const ATOM_COLORS = { prop: "elem", map: { C: "#8fb3ff", O: "#ff6b6b", N: "#4f7dff", S: "#ffd166", P: "#ffa94d", H: "#ffffff" } };
+const PARTNER_STYLE = { cartoon: { color: "#ffa94d" }, stick: { colorscheme: "orangeCarbon", radius: 0.1 } };
 const NOT_WATER = { hetflag: true, not: { resn: "HOH" } };
+
+/* Atoms view: every residue coloured by its chemical class, so charged patches, polar surface
+   and hydrophobic regions read at a glance. Shown with a legend (RESIDUE_CLASSES). */
+const RESIDUE_CLASSES = [
+  { label: "Hydrophobic", color: "#c3cee0", resn: ["ALA", "VAL", "LEU", "ILE", "MET", "PHE", "TRP", "PRO", "GLY", "CYS"] },
+  { label: "Polar", color: "#5fd3a0", resn: ["SER", "THR", "ASN", "GLN", "TYR"] },
+  { label: "Positive (+)", color: "#5b8cff", resn: ["LYS", "ARG", "HIS"] },
+  { label: "Negative (−)", color: "#ff6b6b", resn: ["ASP", "GLU"] },
+  { label: "Bound molecule", color: "#ffa94d", resn: [] },
+];
+const CLASS_COLOR = {};
+RESIDUE_CLASSES.forEach((c) => c.resn.forEach((r) => { CLASS_COLOR[r] = c.color; }));
 
 /* Common non-drug HETATM groups: glycosylation sugars and crystallisation additives/buffers. */
 const NOT_A_LIGAND = new Set([
@@ -56,9 +67,30 @@ const NOT_A_LIGAND = new Set([
   "EPE", "MES", "CIT", "FMT", "IMD", "BME", "DTT", "MLI", "TAR", "ACY", "IPA", "PE4",
 ]);
 
-/* The bound small molecule of a PDB entry: the largest HETATM residue with at least six atoms
-   that is not water, a sugar or a crystallisation additive. Null when there is none. */
-function findLigand(model) {
+const titleCase = (s) => s.toLowerCase().replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+
+/* Molecule name for each chain, from the COMPND records of the PDB file. */
+function chainNames(pdbText) {
+  const names = {};
+  let current = "";
+  pdbText.split("\n").forEach((line) => {
+    if (!line.startsWith("COMPND")) return;
+    const text = line.slice(10).trim();
+    const molecule = text.match(/^MOLECULE:\s*(.+?);?\s*$/);
+    if (molecule) current = titleCase(molecule[1]);
+    const chains = text.match(/^CHAIN:\s*(.+?);?\s*$/);
+    if (chains && current) chains[1].split(",").forEach((c) => { names[c.trim()] = current; });
+  });
+  return names;
+}
+
+const near = (a, b, r2) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 < r2;
+
+/* What the Binding view animates, from the structure's own content:
+   1. the largest bound small molecule (not water, a sugar or an additive), or else
+   2. a smaller protein partner chain that touches a larger chain (e.g. EGF on its receptor).
+   Null when the entry holds neither, such as an apo structure. */
+function findBinder(model, pdbText) {
   const groups = new Map();
   model.selectedAtoms(NOT_WATER).forEach((atom) => {
     if (NOT_A_LIGAND.has(atom.resn)) return;
@@ -68,9 +100,33 @@ function findLigand(model) {
   });
   let best = null;
   groups.forEach((atoms) => { if (atoms.length >= 6 && (!best || atoms.length > best.length)) best = atoms; });
-  if (!best) return null;
-  const { chain, resi, resn } = best[0];
-  return { chain, resi, resn, atoms: best };
+  if (best) {
+    const { chain, resi, resn } = best[0];
+    const lines = pdbText.split("\n").filter((line) => line.startsWith("HETATM")
+      && line.slice(17, 20).trim() === resn
+      && line.slice(21, 22).trim() === String(chain || "").trim()
+      && Number(line.slice(22, 26)) === Number(resi));
+    if (lines.length) return { kind: "small", atoms: best, lines, hide: { hetflag: true }, name: resn, short: resn };
+  }
+
+  const byChain = new Map();
+  model.selectedAtoms({ hetflag: false }).forEach((atom) => {
+    if (!byChain.has(atom.chain)) byChain.set(atom.chain, []);
+    byChain.get(atom.chain).push(atom);
+  });
+  const largest = Math.max(0, ...[...byChain.values()].map((a) => a.length));
+  const partners = [...byChain.entries()]
+    .filter(([, atoms]) => atoms.length >= 50 && atoms.length < largest * 0.4)
+    .sort((x, y) => x[1].length - y[1].length);
+  for (const [chain, atoms] of partners) {
+    const hosts = [...byChain.entries()].filter(([c, a]) => c !== chain && a.length >= largest * 0.4).flatMap(([, a]) => a);
+    if (atoms.some((p) => hosts.some((h) => near(p, h, 20)))) {
+      const lines = pdbText.split("\n").filter((line) => line.startsWith("ATOM") && line.slice(21, 22) === chain);
+      const molecule = chainNames(pdbText)[chain] || "Partner protein";
+      return { kind: "chain", atoms, lines, hide: { chain }, name: `${molecule} (chain ${chain})`, short: molecule };
+    }
+  }
+  return null;
 }
 
 const centroid = (atoms) => {
@@ -78,19 +134,11 @@ const centroid = (atoms) => {
   return { x: c.x / atoms.length, y: c.y / atoms.length, z: c.z / atoms.length };
 };
 
-/* HETATM lines of one residue, read straight from the downloaded PDB text. */
-function ligandPdbLines(pdbText, { chain, resi, resn }) {
-  return pdbText.split("\n").filter((line) => line.startsWith("HETATM")
-    && line.slice(17, 20).trim() === resn
-    && line.slice(21, 22).trim() === String(chain || "").trim()
-    && Number(line.slice(22, 26)) === Number(resi));
-}
-
 /* Applies one view mode to an already loaded structure. Returns a cleanup function. */
 function applyMode(scene, mode, { compact, focusResidue }, setCaption) {
   const { v, model, pdbText } = scene;
   const frames = { raf: 0, timer: 0 };
-  let ligandModel = null;
+  let binderModel = null;
   setCaption("");
   model.setStyle({}, {});
 
@@ -102,61 +150,63 @@ function applyMode(scene, mode, { compact, focusResidue }, setCaption) {
   };
 
   if (mode === "atoms") {
-    model.setStyle({}, { sphere: { colorscheme: ATOM_COLORS } });
+    model.setStyle({}, { sphere: { colorfunc: (atom) => CLASS_COLOR[atom.resn] || RESIDUE_CLASSES[0].color } });
     model.setStyle({ resn: "HOH" }, {});
-    model.setStyle(NOT_WATER, { sphere: { colorscheme: "orangeCarbon" } });
+    model.setStyle(NOT_WATER, { sphere: { color: RESIDUE_CLASSES[4].color } });
     v.zoomTo({});
   } else if (mode === "binding") {
-    const ligand = findLigand(model);
-    const lines = ligand ? ligandPdbLines(pdbText, ligand) : [];
-    if (!ligand || !lines.length) {
+    const binder = findBinder(model, pdbText);
+    if (!binder) {
       ribbon();
-      setCaption("This PDB entry has no bound small molecule to show.");
+      setCaption(compact
+        ? "No bound molecule in this PDB entry"
+        : "This PDB entry is an unbound (apo) structure: it holds no bound molecule or partner protein to show.");
     } else {
-      // Faded ribbons, the pocket residues (within 5 Å of the ligand) as sticks, and the ligand
+      // Faded ribbons, the contact residues (within 5 Å of the binder) as sticks, and the binder
       // itself as a separate model so only it is redrawn while it moves.
       model.setStyle({}, { cartoon: { color: RIBBON_COLOR, opacity: 0.5 } });
       model.setStyle({ hetflag: true }, {});
-      const protein = model.selectedAtoms({ hetflag: false });
-      const pocket = new Set();
-      protein.forEach((atom) => {
-        if (ligand.atoms.some((l) => (l.x - atom.x) ** 2 + (l.y - atom.y) ** 2 + (l.z - atom.z) ** 2 < 25)) pocket.add(`${atom.chain}|${atom.resi}`);
-      });
-      pocket.forEach((key) => {
+      model.setStyle(binder.hide, {});
+      const host = model.selectedAtoms({ hetflag: false }).filter((a) => binder.kind !== "chain" || a.chain !== binder.hide.chain);
+      const contacts = new Set();
+      host.forEach((atom) => { if (binder.atoms.some((b) => near(b, atom, 25))) contacts.add(`${atom.chain}|${atom.resi}`); });
+      contacts.forEach((key) => {
         const [chain, resi] = key.split("|");
         model.setStyle({ chain, resi: Number(resi), hetflag: false }, { cartoon: { color: RIBBON_COLOR, opacity: 0.5 }, stick: { colorscheme: "cyanCarbon", radius: 0.14 } });
       });
 
-      ligandModel = v.addModel(lines.join("\n"), "pdb");
-      ligandModel.setStyle({}, LIGAND_BALLS);
-      const ligandAtoms = ligandModel.selectedAtoms({});
-      const finalPose = ligandAtoms.map((a) => ({ x: a.x, y: a.y, z: a.z }));
+      const binderStyle = binder.kind === "chain" ? PARTNER_STYLE : LIGAND_BALLS;
+      binderModel = v.addModel(binder.lines.join("\n"), "pdb");
+      binderModel.setStyle({}, binderStyle);
+      const binderAtoms = binderModel.selectedAtoms({});
+      const finalPose = binderAtoms.map((a) => ({ x: a.x, y: a.y, z: a.z }));
 
-      // The molecule starts 18 Å outside its site, on the side facing away from the protein's
-      // centre, and glides into its measured pose. The path is kept in the screen plane (the
-      // camera is not rotated yet), so the motion is visible instead of running toward the viewer.
-      const site = centroid(ligandAtoms);
-      const core = centroid(protein.length ? protein : ligandAtoms);
+      // The binder starts outside its site, on the side facing away from the host's centre, and
+      // glides into its measured pose. The path is kept in the screen plane (the camera is not
+      // rotated yet), so the motion is visible instead of running toward the viewer.
+      const site = centroid(binderAtoms);
+      const core = centroid(host.length ? host : binderAtoms);
       let d = { x: site.x - core.x, y: site.y - core.y, z: 0 };
       const len = Math.hypot(d.x, d.y);
       d = len < 0.5 ? { x: 1, y: 0, z: 0 } : { x: d.x / len, y: d.y / len, z: 0 };
-      const away = compact ? 12 : 16;
+      const away = binder.kind === "chain" ? (compact ? 20 : 26) : (compact ? 12 : 16);
 
       const place = (k) => {
-        ligandAtoms.forEach((a, i) => {
+        binderAtoms.forEach((a, i) => {
           a.x = finalPose[i].x + d.x * away * k;
           a.y = finalPose[i].y + d.y * away * k;
           a.z = finalPose[i].z + d.z * away * k;
         });
-        ligandModel.setStyle({}, LIGAND_BALLS);
+        binderModel.setStyle({}, binderStyle);
         v.render();
       };
 
-      v.zoomTo({ model: ligandModel });
-      v.zoom(compact ? 0.4 : 0.25); // pull back so the pocket and the approach path both show
+      v.zoomTo({ model: binderModel });
+      // Pull back so the site and the approach path both show.
+      v.zoom(binder.kind === "chain" ? (compact ? 0.6 : 0.5) : (compact ? 0.4 : 0.25));
       setCaption(compact
-        ? `Illustrative path · ${ligand.resn} pose from PDB`
-        : `Illustrative approach path; the final pose of ${ligand.resn} is the measured PDB pose.`);
+        ? `Illustrative path · ${binder.short} pose from PDB`
+        : `Illustrative approach path; the final pose of ${binder.name} is the measured PDB pose.`);
 
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       if (reduceMotion) {
@@ -168,7 +218,7 @@ function applyMode(scene, mode, { compact, focusResidue }, setCaption) {
           const start = performance.now();
           const step = (now) => {
             const t = Math.min(1, (now - start) / glide);
-            place((1 - t) ** 3); // ease-out: fast at first, settling gently into the pocket
+            place((1 - t) ** 3); // ease-out: fast at first, settling gently into the site
             if (t < 1) frames.raf = window.requestAnimationFrame(step);
             else frames.timer = window.setTimeout(run, hold);
           };
@@ -186,8 +236,8 @@ function applyMode(scene, mode, { compact, focusResidue }, setCaption) {
   return () => {
     window.cancelAnimationFrame(frames.raf);
     window.clearTimeout(frames.timer);
-    if (ligandModel) {
-      v.removeModel(ligandModel);
+    if (binderModel) {
+      v.removeModel(binderModel);
       v.render();
     }
   };
@@ -276,6 +326,13 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
         </div>
       )}
       {modes && caption && <p className="dd-viewer-caption">{caption}</p>}
+      {modes && mode === "atoms" && !msg && (
+        <ul className="dd-viewer-legend" aria-label="Atom colours">
+          {RESIDUE_CLASSES.map((c) => (
+            <li key={c.label}><i style={{ background: c.color }} aria-hidden="true" />{c.label}</li>
+          ))}
+        </ul>
+      )}
       {msg && <p className="note">{msg}</p>}
     </div>
   );

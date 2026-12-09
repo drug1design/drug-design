@@ -468,7 +468,18 @@
   color: #d3dcea; font-size: 11px; line-height: 1.4;
 }
 .dd-target-viewer .dd-viewer-modes button { height: 22px; padding: 0 9px; font-size: 10.5px; }
-.dd-target-viewer .dd-viewer-caption { padding: 3px 8px; font-size: 10px; }
+.dd-target-viewer .dd-viewer-caption { padding: 3px 8px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Colour key for the Atoms view. Every swatch has 3.8:1 or more against the navy backing. */
+.dd-viewer-legend {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; margin: 0;
+  display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none;
+  padding: 6px 10px; border-radius: 8px; background: rgba(11, 26, 51, .8);
+  color: #d3dcea; font-size: 11px; font-weight: 600;
+}
+.dd-viewer-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.dd-viewer-legend i { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+.dd-target-viewer .dd-viewer-legend { padding: 3px 8px; gap: 2px 8px; font-size: 9.5px; }
+.dd-target-viewer .dd-viewer-legend i { width: 8px; height: 8px; flex-basis: 8px; }
 .dd-target-detail-viewer .dd-viewer-caption { bottom: 10px; }
 .dd-target-no-structure { display: grid; min-height: 104px; place-items: center; border-radius: 10px; background: var(--dd-ink); color: var(--dd-brand-soft); font-size: 11px; }
 .dd-target-body { padding: 12px 6px 4px; }
