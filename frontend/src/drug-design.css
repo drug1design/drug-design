@@ -75,8 +75,8 @@
   display: grid; place-items: center;
   font-size: 18px; font-weight: 800; letter-spacing: .02em;
 }
-.dd-logo-name { font-size: 16px; font-weight: 700; color: #06142b; letter-spacing: -.01em; line-height: 1.2; }
-.dd-logo-sub { font-size: 12px; font-weight: 600; color: #06142b; margin-top: 4px; letter-spacing: .01em; }
+.dd-logo-name { font-size: 16px; font-weight: 700; color: #000a1f; letter-spacing: -.01em; line-height: 1.2; }
+.dd-logo-sub { font-size: 12px; font-weight: 600; color: #000a1f; margin-top: 4px; letter-spacing: .01em; }
 
 /* min-height: 0 lets the menu shrink and scroll inside the pinned sidebar. The 4px padding
    (offset by the negative margin) leaves room for the 2px focus ring + 2px offset, which
@@ -90,14 +90,14 @@
   flex: 0 0 auto;
   display: flex; align-items: center; gap: 10px;
   height: 50px; padding: 0 16px; border-radius: 15px;
-  font-size: 15px; font-weight: 700; color: #06142b;
+  font-size: 15px; font-weight: 700; color: #000a1f;
   background: transparent; border: 0; width: 100%; text-align: left;
   cursor: pointer; font-family: inherit;
   transition: background .15s, color .15s;
 }
 .dd-nav-item:hover { background: var(--dd-brand-soft); color: var(--dd-ink); }
-/* Inactive icons in near-black navy, as dark as the menu text (4.9:1 over the DNA). */
-.dd-nav-item svg { flex: 0 0 22px; width: 22px; height: 22px; color: #06142b; stroke-width: 2; }
+/* Inactive icons in near-black navy, as dark as the menu text (4.59:1 over the DNA). */
+.dd-nav-item svg { flex: 0 0 22px; width: 22px; height: 22px; color: #000a1f; stroke-width: 2; }
 .dd-nav-item.is-on svg { color: currentColor; }
 /* Active item: blue gradient with white text (4.84:1 at the lighter end) and a cyan glow. */
 .dd-nav-item.is-on {
@@ -105,7 +105,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px rgba(255, 255, 255, .6), 0 8px 22px rgba(4, 160, 255, .45);
 }
 
-.dd-sidebar-foot { flex: 0 0 auto; margin-top: auto; padding: 14px 8px 2px; font-size: 10px; font-weight: 600; line-height: 1.6; color: #06142b; }
+.dd-sidebar-foot { flex: 0 0 auto; margin-top: auto; padding: 14px 8px 2px; font-size: 10px; font-weight: 600; line-height: 1.6; color: #000a1f; }
 
 /* ---------- main column ---------- */
 /* overflow-x: clip (not hidden) cuts the oversized hero picture at the window edge without
@@ -149,8 +149,8 @@
   /* Starts at the end of the title card (only its faded left edge passes under the card, never
      under its text: the picture's darkest pixel is near black) and runs past the window edge,
      where .dd-body clips it. Raised so its faded bottom ends at the stats row. */
-  left: calc(52% - 40px); top: -140px;
-  width: calc(48% + 300px); height: auto;
+  left: calc(52% - 40px); top: -115px;
+  width: calc(48% + 210px); height: auto;
   /* The picture's own backdrop is lighter than the page, so straight edge fades still showed a
      pale box. A soft ellipse around the protein fades that backdrop out completely and leaves
      the protein floating on the page background. */
@@ -227,12 +227,12 @@
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
 }
-/* The DNA illustration fills the whole sidebar, under the menu. A 38% white layer over it
-   keeps its darkest point at #6487b5 or lighter: all sidebar text and icons use #06142b,
-   which has 4.9:1 there. */
+/* The DNA illustration fills the whole sidebar, under the menu. A 33% white layer over it
+   keeps its darkest point at #557cae or lighter: all sidebar text and icons use #000a1f,
+   which has 4.59:1 there. */
 .dd-sidebar {
   background:
-    linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)),
+    linear-gradient(rgba(255, 255, 255, 0.33), rgba(255, 255, 255, 0.33)),
     url("/img/sidebar-dna.webp") center / cover no-repeat,
     #fff;
 }
