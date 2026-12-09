@@ -1,24 +1,26 @@
 /* ==========================================================================
    Drug Design — workspace UI
-   Single teal accent on a warm neutral mint ground. Namespaced .dd-*
+   Single blue accent on a very light blue ground. Namespaced .dd-*
+   Every text token keeps at least 4.5:1 against the page, the light spots
+   of the fixed background and the cards; --dd-line-strong keeps 3:1.
    ========================================================================== */
 
 .dd-app {
-  --dd-bg: #eef4f2;
-  --dd-ink: #10201d;
-  --dd-ink-2: #2b3d39;
-  --dd-mute: #6b807a;
-  --dd-faint: #8a9c96;
-  --dd-brand: #0e6a5b;
-  --dd-brand-dark: #0a5648;
-  --dd-brand-soft: #e3efeb;
-  --dd-line: rgba(18, 54, 47, 0.10);
-  --dd-line-strong: rgba(18, 54, 47, 0.16);
+  --dd-bg: #eef4fc;
+  --dd-ink: #0b1a33;
+  --dd-ink-2: #243552;
+  --dd-mute: #4a5d7c;
+  --dd-faint: #4b6390;
+  --dd-brand: #1f5ad6;
+  --dd-brand-dark: #1a4cb8;
+  --dd-brand-soft: #e2ecfd;
+  --dd-line: rgba(31, 90, 214, 0.10);
+  --dd-line-strong: #66799a;
   --dd-card: #ffffff;
   --dd-radius: 16px;
-  --dd-radius-lg: 18px;
-  --dd-shadow: 0 1px 2px rgba(16, 40, 35, 0.04), 0 8px 24px rgba(16, 40, 35, 0.03);
-  --dd-warn: #b7791f;
+  --dd-radius-lg: 20px;
+  --dd-shadow: 0 1px 2px rgba(15, 40, 90, 0.05), 0 10px 28px rgba(15, 40, 90, 0.06);
+  --dd-warn: #b45309;
 
   display: flex;
   min-height: 100vh;
@@ -32,33 +34,17 @@
 }
 .dd-app *, .dd-app *::before, .dd-app *::after { box-sizing: border-box; }
 
+/* Fixed, motionless background: soft blue light spots for depth. */
 .dd-background {
-  position: absolute;
-  z-index: 0;
+  position: fixed;
   inset: 0;
-  overflow: hidden;
+  z-index: -1;
   pointer-events: none;
-}
-.dd-background-wash {
-  position: absolute;
-  width: min(68vw, 900px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(11, 107, 91, .095) 0%, rgba(11, 107, 91, .04) 38%, transparent 70%);
-  opacity: .72;
-}
-.dd-background-wash-one { top: -34vw; left: -21vw; }
-.dd-background-wash-two { top: 16vh; right: -37vw; }
-.dd-background-wash-three { bottom: -42vw; left: 28vw; }
-.dd-background-grid {
-  position: absolute;
-  inset: -24px;
-  opacity: .04;
-  background-image:
-    radial-gradient(circle, rgba(11, 107, 91, .8) .8px, transparent 1px),
-    linear-gradient(30deg, transparent 49.5%, rgba(11, 107, 91, .55) 50%, transparent 50.5%),
-    linear-gradient(150deg, transparent 49.5%, rgba(11, 107, 91, .55) 50%, transparent 50.5%);
-  background-size: 72px 84px;
+  background:
+    radial-gradient(60vw 50vh at 10% 6%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(55vw 55vh at 94% 28%, rgba(31, 90, 214, 0.12), transparent 70%),
+    radial-gradient(50vw 45vh at 40% 100%, rgba(99, 102, 241, 0.07), transparent 70%),
+    linear-gradient(180deg, var(--dd-card) 0%, var(--dd-bg) 60%);
 }
 
 /* ---------- sidebar ---------- */
@@ -411,28 +397,4 @@
   .dd-stat:nth-child(3) { border-left: 0; }
   .dd-grid-3, .dd-grid-2, .dd-controls { grid-template-columns: 1fr; }
   .dd-footer { flex-direction: column; gap: 6px; align-items: flex-start; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .dd-background-wash-one { animation: dd-wash-one 19s ease-in-out infinite; }
-  .dd-background-wash-two { animation: dd-wash-two 24s ease-in-out infinite; }
-  .dd-background-wash-three { animation: dd-wash-three 29s ease-in-out infinite; }
-  .dd-background-grid { animation: dd-grid-drift 48s ease-in-out infinite; }
-
-  @keyframes dd-wash-one {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .62; }
-    50% { transform: translate3d(3vw, 2vh, 0) scale(1.06); opacity: .82; }
-  }
-  @keyframes dd-wash-two {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .72; }
-    50% { transform: translate3d(-3vw, 3vh, 0) scale(1.08); opacity: .52; }
-  }
-  @keyframes dd-wash-three {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .58; }
-    50% { transform: translate3d(2vw, -2vh, 0) scale(1.05); opacity: .78; }
-  }
-  @keyframes dd-grid-drift {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(12px, 8px, 0); }
-  }
 }

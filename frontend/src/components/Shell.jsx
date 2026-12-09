@@ -19,12 +19,7 @@ function Shell({ page, onNavigate, children }) {
   const current = NAV.find((n) => n.id === page) || NAV[0];
   return (
     <div className="dd-app">
-      <div className="dd-background" aria-hidden="true">
-        <span className="dd-background-wash dd-background-wash-one" />
-        <span className="dd-background-wash dd-background-wash-two" />
-        <span className="dd-background-wash dd-background-wash-three" />
-        <span className="dd-background-grid" />
-      </div>
+      <div className="dd-background" aria-hidden="true" />
       <aside className="dd-sidebar">
         <div className="dd-logo">
           <div className="dd-logo-mark">DD</div>
