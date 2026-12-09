@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Stats, Bar, KV, AssayBadge } from "../components/ui.jsx";
 import Viewer from "../components/Viewer.jsx";
-import { IconChart, IconHex, IconPulse, IconTarget } from "../components/Icons.jsx";
+import { IconChart, IconFunnel, IconHex, IconPulse, IconTarget } from "../components/Icons.jsx";
 import { fetchBioactivity, fetchStats, fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
@@ -73,12 +73,14 @@ function Overview({ onNavigate }) {
   const maxActivityCount = Math.max(1, ...topTargets.map((target) => Number(target.activity_count) || 0));
   return (
     <>
-      <h1 className="dd-h1">Drug–target evidence and affinity analysis</h1>
-      <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
-      <div className="dd-head-actions">
-        <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}>Start screening</button>
-        <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}>Browse bioactivity</button>
-      </div>
+      <section className="dd-hero">
+        <h1 className="dd-h1 dd-hero-title">Drug–target evidence and <span className="dd-hero-accent">affinity analysis</span></h1>
+        <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
+        <div className="dd-head-actions">
+          <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}><IconFunnel /> Start Screening</button>
+          <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}>Browse Bioactivity</button>
+        </div>
+      </section>
 
       <Stats items={[
         { value: count(stats?.proteins), label: "Target proteins", icon: <IconTarget />, onOpen: () => onNavigate("targets"), openLabel: "Open target proteins" },
@@ -139,7 +141,7 @@ function Overview({ onNavigate }) {
         </div>
 
         <section className="dd-card">
-          <div className="dd-card-head"><span className="dd-card-title">Structure</span></div>
+          <div className="dd-card-head"><span className="dd-card-title dd-card-title-icon"><IconTarget /> Structure</span></div>
           {structureTarget?.pdb_id
             ? <Viewer
                 pdbId={structureTarget.pdb_id}

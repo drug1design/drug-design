@@ -73,15 +73,15 @@
 .dd-nav-item {
   display: flex; align-items: center; gap: 10px;
   height: 38px; padding: 0 10px; border-radius: 10px;
-  font-size: 12.5px; color: var(--dd-ink-2);
+  font-size: 12.5px; color: var(--dd-mute);
   background: transparent; border: 0; width: 100%; text-align: left;
   cursor: pointer; font-family: inherit;
   transition: background .15s, color .15s;
 }
-.dd-nav-item:hover { background: rgba(14, 106, 91, .05); }
-.dd-nav-item svg { flex: 0 0 16px; color: var(--dd-mute); }
-.dd-nav-item.is-on { background: var(--dd-brand-soft); color: var(--dd-ink); font-weight: 600; }
-.dd-nav-item.is-on svg { color: var(--dd-brand); }
+.dd-nav-item:hover { background: var(--dd-brand-soft); color: var(--dd-ink); }
+.dd-nav-item svg { flex: 0 0 16px; color: currentColor; }
+/* Active item: solid blue with white text (6.0:1). */
+.dd-nav-item.is-on { background: var(--dd-brand); color: var(--dd-card); font-weight: 600; }
 
 .dd-sidebar-foot { margin-top: auto; padding: 14px 8px 2px; font-size: 9.5px; line-height: 1.6; color: var(--dd-faint); }
 
@@ -107,6 +107,25 @@
 .dd-sub { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: var(--dd-mute); max-width: 74ch; }
 .dd-head-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
 
+/* ---------- overview hero ---------- */
+/* A CSS-only glowing orb on the right stands in for the illustration; it sits
+   beside the text, never behind it, and is hidden where the hero gets narrow. */
+.dd-hero { position: relative; padding: 18px 0 8px; }
+.dd-hero::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: 4%; top: 50%; width: 260px; aspect-ratio: 1; transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, var(--dd-card) 0 8%, transparent 32%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--dd-brand) 34%, transparent) 0 38%, color-mix(in srgb, var(--dd-brand) 10%, transparent) 62%, transparent 71%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dd-card) 70%, transparent);
+}
+.dd-hero-title { font-size: 48px; max-width: 18ch; }
+.dd-hero-accent { color: var(--dd-brand); }
+.dd-hero .dd-sub { max-width: 62ch; }
+.dd-card-title-icon { display: inline-flex; align-items: center; gap: 8px; }
+.dd-card-title-icon svg { color: var(--dd-brand); }
+
 .dd-footer {
   display: flex; justify-content: space-between; align-items: center;
   padding: 20px 26px 16px; font-size: 9.5px; color: var(--dd-faint);
@@ -115,7 +134,7 @@
 /* ---------- buttons ---------- */
 .dd-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 42px; padding: 0 20px; border-radius: 11px;
+  height: 42px; padding: 0 20px; border-radius: 999px;
   font-size: 12.5px; font-weight: 600; font-family: inherit;
   border: 1px solid transparent; cursor: pointer; text-decoration: none;
   transition: background .16s, border-color .16s, color .16s;
@@ -123,8 +142,9 @@
 }
 .dd-btn-primary { background: var(--dd-brand); color: #fff; }
 .dd-btn-primary:hover { background: var(--dd-brand-dark); }
-.dd-btn-ghost { background: #fff; color: var(--dd-ink-2); border-color: var(--dd-line-strong); }
-.dd-btn-ghost:hover { border-color: rgba(14, 106, 91, .38); color: var(--dd-brand); }
+/* Outline button: transparent, thin blue border (3:1 or more) and blue text. */
+.dd-btn-ghost { background: transparent; color: var(--dd-brand); border-color: var(--dd-brand); }
+.dd-btn-ghost:hover { background: var(--dd-brand-soft); color: var(--dd-brand-dark); }
 .dd-btn-block { width: 100%; height: 46px; }
 
 .dd-link {
@@ -367,8 +387,8 @@
 .dd-target-counts { display: flex; gap: 26px; margin: 10px 0 10px; }
 .dd-target-counts b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
 .dd-target-counts span { display: block; font-size: 9px; color: var(--dd-faint); margin-top: 1px; }
-.dd-overview-structure-viewer { position: relative; overflow: hidden; border-radius: 12px; background: #0c1a18; }
-.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 190px; border: 0; border-radius: 12px; background: #0c1a18; }
+.dd-overview-structure-viewer { position: relative; overflow: hidden; border-radius: 14px; background: var(--dd-ink); }
+.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 190px; border: 0; border-radius: 14px; background: var(--dd-ink); }
 .dd-overview-structure-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 10px; color: #e3efeb; background: rgba(12, 26, 24, .82); font-size: 11px; text-align: center; }
 .dd-overview-structure-title { margin: 8px 0 0; color: var(--dd-mute); font-size: 10px; line-height: 1.5; }
 .dd-overview-structure-error { margin: 8px 0 0; color: #a34b3a; font-size: 11px; }
@@ -437,6 +457,7 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
+  .dd-hero::after { display: none; }
   .dd-split { grid-template-columns: 1fr; }
   .dd-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dd-controls { grid-template-columns: 1fr 1fr; }
