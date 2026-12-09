@@ -73,7 +73,7 @@ function Overview({ onNavigate }) {
   const maxActivityCount = Math.max(1, ...topTargets.map((target) => Number(target.activity_count) || 0));
   return (
     <>
-      <section className="dd-hero">
+      <section className="dd-card dd-hero">
         <img className="dd-hero-img" src="/img/hero-protein.webp" alt="" width="625" height="358" loading="eager" decoding="async" />
         <h1 className="dd-h1 dd-hero-title">Drug–Target Evidence and Affinity <span className="dd-hero-accent">Analysis</span></h1>
         <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>

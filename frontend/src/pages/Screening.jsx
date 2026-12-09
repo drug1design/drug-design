@@ -90,10 +90,12 @@ function Screening() {
   const selectedTargetOption = (target) => `${target.name || target.chembl_id} (${target.chembl_id})`;
   return (
     <>
-      <h1 className="dd-h1">Screen compounds against a protein target</h1>
-      <p className="dd-sub">Run the configured DAVIS RandomForest model against one protein sequence and the first {COMPOUND_LIMIT} ChEMBL compounds returned by the activity-ranked compound index.</p>
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Screen compounds against a protein target</h1>
+        <p className="dd-sub">Run the configured DAVIS RandomForest model against one protein sequence and the first {COMPOUND_LIMIT} ChEMBL compounds returned by the activity-ranked compound index.</p>
+      </header>
 
-      <section className="dd-card dd-mt24">
+      <section className="dd-card dd-mt16">
         <div className="dd-controls">
           <div className="dd-field">
             <span className="dd-label">Target</span>
@@ -117,7 +119,9 @@ function Screening() {
         </div>
       </section>
 
-      <div className="dd-split">
+      {/* Results full width, model details side by side underneath: a two-column split left a
+          large empty area beside the short results card and pushed the model cards off screen. */}
+      <div className="dd-stack dd-mt16">
         <section className="dd-card dd-card-flush">
           <div className="dd-card-head" style={{ padding: "18px 20px 12px" }}>
             <span className="dd-card-title" style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -163,7 +167,7 @@ function Screening() {
           </div>
         </section>
 
-        <div className="dd-stack">
+        <div className="dd-grid-2">
           <section className="dd-card">
             <div className="dd-card-head">
               <span className="dd-card-title">Prediction model</span>

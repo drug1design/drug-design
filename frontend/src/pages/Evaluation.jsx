@@ -33,8 +33,10 @@ function Evaluation() {
 
   return (
     <>
-      <h1 className="dd-h1">Baseline model evaluation</h1>
-      <p className="dd-sub">Metrics are loaded from the backend's benchmark manifest. Each dataset's split and affinity scale are shown with its results.</p>
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Baseline model evaluation</h1>
+        <p className="dd-sub">Metrics are loaded from the backend's benchmark manifest. Each dataset's split and affinity scale are shown with its results.</p>
+      </header>
 
       <Stats items={[
         { value: loading ? "Loading..." : formatMetric(davis?.test_metrics?.concordance_index), label: "DAVIS test concordance index", icon: <IconChart /> },

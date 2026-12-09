@@ -54,9 +54,11 @@ function Bioactivity() {
   ]);
   return (
     <>
-      <h1 className="dd-h1">Bioactivity records</h1>
-      <p className="dd-sub">{fmtCount(stats?.activities)} measured activities across {fmtCount(stats?.proteins)} targets and {fmtCount(stats?.compounds)} compounds, curated from ChEMBL 37.</p>
-      {statsError && <p className="dd-error" role="alert">{statsError}</p>}
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Bioactivity records</h1>
+        <p className="dd-sub">{fmtCount(stats?.activities)} measured activities across {fmtCount(stats?.proteins)} targets and {fmtCount(stats?.compounds)} compounds, curated from ChEMBL 37.</p>
+        {statsError && <p className="dd-error" role="alert">{statsError}</p>}
+      </header>
 
       <Stats items={[
         { value: fmtCount(stats?.activities), label: "Measured records", icon: <IconPulse /> },
@@ -64,7 +66,7 @@ function Bioactivity() {
         { value: fmtCount(stats?.standard_types?.length), label: "Standard activity types", icon: <IconGrid /> },
       ]} />
 
-      <div className="dd-row-between" style={{ marginTop: 20, flexWrap: "wrap", gap: 12 }}>
+      <div className="dd-card dd-toolbar dd-row-between" style={{ marginTop: 16, flexWrap: "wrap", gap: 12 }}>
         <label className="dd-field">
           <span className="dd-label">Standard activity type</span>
           <select className="dd-select" value={standardType} onChange={(event) => { setOffset(0); setStandardType(event.target.value); }}>

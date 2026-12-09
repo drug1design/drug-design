@@ -85,10 +85,12 @@ function Admet() {
 
   return (
     <>
-      <h1 className="dd-h1">Compound properties and ADMET availability</h1>
-      <p className="dd-sub">Compound descriptors come from the ChEMBL record and enabled chemistry tools. Model predictions are shown only when the server reports an active model.</p>
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Compound properties and ADMET availability</h1>
+        <p className="dd-sub">Compound descriptors come from the ChEMBL record and enabled chemistry tools. Model predictions are shown only when the server reports an active model.</p>
+      </header>
 
-      <form className="dd-search-form dd-mt16" onSubmit={selectCompound}>
+      <form className="dd-card dd-toolbar dd-search-form dd-mt16" onSubmit={selectCompound}>
         <label className="dd-search">
           <IconSearch />
           <input value={compoundQuery} onChange={(event) => setCompoundQuery(event.target.value)} placeholder="Search compound name or ChEMBL ID" />

@@ -44,10 +44,12 @@ function ApiReference() {
 
   return (
     <>
-      <h1 className="dd-h1">Live API explorer</h1>
-      <p className="dd-sub">Select a read endpoint and run it against the API configured for this application. Responses below are fetched live, not example payloads.</p>
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Live API explorer</h1>
+        <p className="dd-sub">Select a read endpoint and run it against the API configured for this application. Responses below are fetched live, not example payloads.</p>
+      </header>
 
-      <div className="dd-split dd-mt24" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.02fr)" }}>
+      <div className="dd-split dd-mt16" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.02fr)" }}>
         <div className="dd-stack">
           {ENDPOINTS.map((item, index) => (
             <button

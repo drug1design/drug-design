@@ -51,16 +51,18 @@ function Compounds() {
   ]);
   return (
     <>
-      <h1 className="dd-h1">Compound set</h1>
-      <p className="dd-sub">{formatCount(stats?.compounds)} compounds from the local ChEMBL 37 dataset. Properties below are the fields returned by the compound index.</p>
-      {statsError && <p className="dd-error" role="alert">{statsError}</p>}
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Compound set</h1>
+        <p className="dd-sub">{formatCount(stats?.compounds)} compounds from the local ChEMBL 37 dataset. Properties below are the fields returned by the compound index.</p>
+        {statsError && <p className="dd-error" role="alert">{statsError}</p>}
+      </header>
 
       <Stats items={[
         { value: formatCount(stats?.compounds), label: "Unique compounds", icon: <IconHex /> },
         { value: formatCount(stats?.activities), label: "Measured activity records", icon: <IconPulse /> },
       ]} />
 
-      <form className="dd-search-form dd-mt16" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
+      <form className="dd-card dd-toolbar dd-search-form dd-mt16" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
         <label className="dd-search">
           <IconSearch />
           <input value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search compound name, ChEMBL ID or SMILES" />

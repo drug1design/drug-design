@@ -45,10 +45,12 @@ function Targets() {
   const pageCount = Math.ceil((targetCount || 0) / PAGE_SIZE);
   return (
     <>
-      <h1 className="dd-h1">Targets in the index</h1>
-      <p className="dd-sub">{count(targetCount)} protein targets with measured bioactivity in ChEMBL 37. A 3D structure is shown when a linked PDB entry is available.</p>
+      <header className="dd-card dd-page-head">
+        <h1 className="dd-h1">Targets in the index</h1>
+        <p className="dd-sub">{count(targetCount)} protein targets with measured bioactivity in ChEMBL 37. A 3D structure is shown when a linked PDB entry is available.</p>
+      </header>
 
-      <div className="dd-row-between" style={{ marginTop: 20, flexWrap: "wrap", gap: 12 }}>
+      <div className="dd-card dd-toolbar dd-row-between" style={{ marginTop: 16, flexWrap: "wrap", gap: 12 }}>
         <span className="dd-pill is-on">{count(targetCount)} targets</span>
         <form className="dd-search-form" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
           <label className="dd-search">
@@ -91,7 +93,7 @@ function Targets() {
         {!loading && !error && !targets.length && <div className="dd-card">No protein targets match this search.</div>}
       </div>
       {!loading && !error && (
-        <div className="dd-table-foot">
+        <div className="dd-card dd-table-foot dd-mt16">
           <span>{targets.length ? `Showing ${count(offset + 1)}–${count(Math.min(offset + targets.length, targetCount || 0))} of ${count(targetCount)}` : `No targets found (${count(targetCount)} total matches)`}</span>
           <span className="dd-page-actions">
             <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} disabled={offset === 0}>Previous</button>
