@@ -73,13 +73,15 @@ function Overview({ onNavigate }) {
   const maxActivityCount = Math.max(1, ...topTargets.map((target) => Number(target.activity_count) || 0));
   return (
     <>
-      <section className="dd-card dd-hero">
+      <section className="dd-hero">
         <img className="dd-hero-img" src="/img/hero-protein.webp" alt="" width="625" height="358" loading="eager" decoding="async" />
-        <h1 className="dd-h1 dd-hero-title">Drug–Target Evidence and Affinity <span className="dd-hero-accent">Analysis</span></h1>
-        <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
-        <div className="dd-head-actions">
-          <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}><IconPlay /> Start Screening</button>
-          <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}><IconPulse /> Browse Bioactivity</button>
+        <div className="dd-card dd-hero-copy">
+          <h1 className="dd-h1 dd-hero-title">Drug–Target Evidence and Affinity <span className="dd-hero-accent">Analysis</span></h1>
+          <p className="dd-sub">Browse measured ChEMBL activity records, inspect protein structures from RCSB PDB, and run the available affinity model with its training limitations shown.</p>
+          <div className="dd-head-actions">
+            <button type="button" className="dd-btn dd-btn-primary" onClick={() => onNavigate("screening")}><IconPlay /> Start Screening</button>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => onNavigate("bioactivity")}><IconPulse /> Browse Bioactivity</button>
+          </div>
         </div>
       </section>
 
@@ -132,7 +134,7 @@ function Overview({ onNavigate }) {
             {loading && <p className="dd-tiny">Loading...</p>}
             {!loading && error && <p className="dd-tiny">{error}</p>}
             {!loading && !error && topTargets.map((target) => (
-              <div key={target.chembl_id} style={{ display: "grid", gridTemplateColumns: "70px 1fr 62px", alignItems: "center", gap: 14, padding: "8px 0" }}>
+              <div key={target.chembl_id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr) 62px", alignItems: "center", gap: 14, padding: "8px 0" }}>
                 <span style={{ fontSize: 11.5, fontWeight: 600 }}>{target.name || target.chembl_id || "—"}</span>
                 <Bar pct={Math.round((Number(target.activity_count) || 0) / maxActivityCount * 100)} />
                 <span className="is-num" style={{ fontSize: 11.5, textAlign: "right", color: "var(--dd-mute)" }}>{count(target.activity_count)}</span>

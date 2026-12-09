@@ -36,8 +36,8 @@ const KV = ({ rows }) => (
   </dl>
 );
 
-/* Measurement-type badge. Shows the API text exactly as returned; the colour only
-   repeats what the text already says. Types without their own colour use the default. */
+/* Measurement-type badge. Shows the API text exactly as returned. All types currently share
+   one blue style; the per-type class stays so a type can get its own colour again in CSS. */
 const ASSAY_BADGE_TONES = {
   ic50: "ic50", ki: "ki", kd: "kd", ec50: "ec50", ed50: "ed50",
   gi50: "gi50", potency: "potency", inhibition: "inhibition",
