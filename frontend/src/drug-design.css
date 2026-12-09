@@ -75,8 +75,8 @@
   display: grid; place-items: center;
   font-size: 18px; font-weight: 800; letter-spacing: .02em;
 }
-.dd-logo-name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
-.dd-logo-sub { font-size: 12px; font-weight: 600; color: #0f2f5e; margin-top: 4px; letter-spacing: .01em; }
+.dd-logo-name { font-size: 16px; font-weight: 700; color: #06142b; letter-spacing: -.01em; line-height: 1.2; }
+.dd-logo-sub { font-size: 12px; font-weight: 600; color: #06142b; margin-top: 4px; letter-spacing: .01em; }
 
 /* min-height: 0 lets the menu shrink and scroll inside the pinned sidebar. The 4px padding
    (offset by the negative margin) leaves room for the 2px focus ring + 2px offset, which
@@ -90,14 +90,14 @@
   flex: 0 0 auto;
   display: flex; align-items: center; gap: 10px;
   height: 50px; padding: 0 16px; border-radius: 15px;
-  font-size: 15px; font-weight: 700; color: #082b5c;
+  font-size: 15px; font-weight: 700; color: #06142b;
   background: transparent; border: 0; width: 100%; text-align: left;
   cursor: pointer; font-family: inherit;
   transition: background .15s, color .15s;
 }
 .dd-nav-item:hover { background: var(--dd-brand-soft); color: var(--dd-ink); }
-/* Inactive icons in dark navy, as in the mock-up (11:1 on the sidebar). */
-.dd-nav-item svg { flex: 0 0 22px; width: 22px; height: 22px; color: #082b5c; stroke-width: 2; }
+/* Inactive icons in near-black navy, as dark as the menu text (4.9:1 over the DNA). */
+.dd-nav-item svg { flex: 0 0 22px; width: 22px; height: 22px; color: #06142b; stroke-width: 2; }
 .dd-nav-item.is-on svg { color: currentColor; }
 /* Active item: blue gradient with white text (4.84:1 at the lighter end) and a cyan glow. */
 .dd-nav-item.is-on {
@@ -105,7 +105,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px rgba(255, 255, 255, .6), 0 8px 22px rgba(4, 160, 255, .45);
 }
 
-.dd-sidebar-foot { flex: 0 0 auto; margin-top: auto; padding: 14px 8px 2px; font-size: 10px; font-weight: 600; line-height: 1.6; color: #0f2f5e; }
+.dd-sidebar-foot { flex: 0 0 auto; margin-top: auto; padding: 14px 8px 2px; font-size: 10px; font-weight: 600; line-height: 1.6; color: #06142b; }
 
 /* ---------- main column ---------- */
 .dd-body { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; padding: 18px 18px 0; display: flex; flex-direction: column; }
@@ -222,12 +222,12 @@
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
 }
-/* The DNA illustration fills the whole sidebar, under the menu. A 55% white layer over it
-   keeps its darkest point at #8ca7c9 or lighter: menu text (#082b5c) has 5.6:1 there and the
-   small sidebar text (#0f2f5e) 5.3:1. Nav icons are the same navy (well above 3:1). */
+/* The DNA illustration fills the whole sidebar, under the menu. A 38% white layer over it
+   keeps its darkest point at #6487b5 or lighter: all sidebar text and icons use #06142b,
+   which has 4.9:1 there. */
 .dd-sidebar {
   background:
-    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)),
     url("/img/sidebar-dna.webp") center / cover no-repeat,
     #fff;
 }
@@ -435,7 +435,7 @@
 /* ---------- target card ---------- */
 .dd-target { background: var(--dd-card); border: 1px solid var(--dd-line); border-radius: var(--dd-radius); box-shadow: var(--dd-shadow); padding: 10px; }
 .dd-target-viewer { position: relative; width: 100%; height: 104px; overflow: hidden; border-radius: 10px; background: var(--dd-ink); }
-.dd-target-viewer .protein-structure-viewer { width: 100%; height: 100%; border: 0; border-radius: 10px; background: radial-gradient(circle at 50% 45%, #1c4fa8 0%, #0f2d64 55%, #0b1a33 100%); }
+.dd-target-viewer .protein-structure-viewer { width: 100%; height: 100%; border: 0; border-radius: 10px; background: var(--dd-ink); }
 .dd-target-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 8px; color: var(--dd-brand-soft); background: rgba(11, 26, 51, .8); font-size: 10px; text-align: center; }
 .dd-target-no-structure { display: grid; min-height: 104px; place-items: center; border-radius: 10px; background: var(--dd-ink); color: var(--dd-brand-soft); font-size: 11px; }
 .dd-target-body { padding: 12px 6px 4px; }
@@ -451,7 +451,7 @@
 .dd-target-dialog-head p { margin: 4px 0 0; color: var(--dd-mute); }
 .dd-target-dialog-close { width: 34px; height: 34px; border: 1px solid var(--dd-line); border-radius: 9px; color: var(--dd-ink); background: var(--dd-card); font-size: 23px; line-height: 1; cursor: pointer; }
 .dd-target-detail { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(180px, .6fr); gap: 16px; align-items: start; }
-.dd-target-detail-viewer .protein-structure-viewer { width: 100%; height: min(56vh, 460px); min-height: 280px; border: 1px solid var(--dd-line); border-radius: 12px; background: radial-gradient(circle at 50% 45%, #1c4fa8 0%, #0f2d64 55%, #0b1a33 100%); }
+.dd-target-detail-viewer .protein-structure-viewer { width: 100%; height: min(56vh, 460px); min-height: 280px; border: 1px solid var(--dd-line); border-radius: 12px; background: var(--dd-ink); }
 .dd-target-detail-viewer .note { margin: 8px 0 0; color: var(--dd-mute); font-size: 12px; }
 .dd-target-facts { display: grid; gap: 10px; margin: 0; }
 .dd-target-facts div { padding: 11px; border: 1px solid var(--dd-line); border-radius: 10px; background: var(--dd-card); }
@@ -468,9 +468,7 @@
 .dd-target-counts b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
 .dd-target-counts span { display: block; font-size: 9px; color: var(--dd-faint); margin-top: 1px; }
 .dd-overview-structure-viewer { position: relative; overflow: hidden; border-radius: 14px; background: var(--dd-ink); }
-.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 215px; border: 0; border-radius: 14px; background: radial-gradient(circle at 50% 45%, #1c4fa8 0%, #0f2d64 55%, #0b1a33 100%); }
-/* A soft blue glow around the rendered protein, like the hero illustration. */
-.protein-structure-viewer canvas { filter: drop-shadow(0 0 10px rgba(96, 164, 255, .6)) saturate(1.15); }
+.dd-overview-structure-viewer .protein-structure-viewer { width: 100%; height: 215px; border: 0; border-radius: 14px; background: var(--dd-ink); }
 .dd-overview-structure-viewer .note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 10px; color: var(--dd-brand-soft); background: rgba(11, 26, 51, .82); font-size: 11px; text-align: center; }
 .dd-overview-structure-title { margin: 8px 0 0; color: var(--dd-mute); font-size: 10px; line-height: 1.5; }
 .dd-overview-structure-error { margin: 8px 0 0; color: #97402f; font-size: 11px; }

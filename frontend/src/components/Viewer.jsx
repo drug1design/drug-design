@@ -52,8 +52,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
     if (!ref.current || !pdbId) return undefined;
     let dead = false;
     ref.current.innerHTML = "";
-    // Transparent canvas: the navy gradient behind it comes from CSS (.protein-structure-viewer).
-    const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33", backgroundAlpha: 0 });
+    const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33" });
     const resizeViewer = () => {
       if (dead) return;
       v.resize();
@@ -72,21 +71,14 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
       .then((t) => {
         if (dead) return;
         v.addModel(t, "pdb");
-        // Space-filling blue protein with the bound ligands in orange ball-and-stick.
-        // Patches of three close blues (per 8 residues) give the bumpy look of the hero illustration.
-        const blues = ["#2f6cf0", "#4a88ff", "#6ea6ff"];
-        v.setStyle({}, { sphere: { colorfunc: (atom) => blues[Math.floor(Math.abs(atom.resi || 0) / 8) % 3] } });
-        v.setStyle({ resn: "HOH" }, {});
-        v.setStyle({ hetflag: true, not: { resn: "HOH" } }, { stick: { colorscheme: "orangeCarbon", radius: 0.3 }, sphere: { colorscheme: "orangeCarbon", scale: 0.3 } });
+        v.setStyle({}, { cartoon: { color: compact ? "#6f9bff" : "spectrum", opacity: 0.9 } });
+        v.setStyle({ hetflag: true, not: { resn: "HOH" } }, { stick: { colorscheme: "orangeCarbon", radius: 0.22 } });
         if (smiles) {
           const ligand = v.addModel(smiles, "smi");
           ligand.setStyle({}, { stick: { colorscheme: "cyanCarbon", radius: 0.16 } });
         }
-        if (focusResidue) v.setStyle({ resn: focusResidue }, { sphere: { colorscheme: "orangeCarbon" } });
-        v.zoomTo(focusResidue ? { resn: focusResidue } : {});
-        // zoomTo's second argument is an animation time, not a scale: zoom in separately so the
-        // protein fills the frame like the hero illustration.
-        v.zoom(compact ? 1.7 : 1.25);
+        if (focusResidue) v.setStyle({ resn: focusResidue }, { stick: { colorscheme: "whiteCarbon", radius: 0.25 } });
+        v.zoomTo(focusResidue ? { resn: focusResidue } : {}, compact ? 1.25 : 0.78);
         v.render();
         window.requestAnimationFrame(() => {
           v.resize();
