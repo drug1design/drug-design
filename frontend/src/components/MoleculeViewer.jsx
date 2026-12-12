@@ -1,12 +1,12 @@
 /* Rotatable 3D shape of one compound: an RDKit conformer (ETKDG + MMFF) from the backend,
-   drawn with the same 3Dmol library as the protein viewer. Standard CPK colours. */
+   drawn with the same 3Dmol library as the protein viewer. Jmol colours (F green, S yellow). */
 import { useEffect, useRef, useState } from "react";
 import { loadViewerScript } from "./Viewer.jsx";
 
 const STYLES = [
-  { id: "stick", label: "Sticks", style: { stick: { radius: 0.16, colorscheme: "default" } } },
-  { id: "ball", label: "Ball & stick", style: { stick: { radius: 0.12, colorscheme: "default" }, sphere: { scale: 0.28, colorscheme: "default" } } },
-  { id: "sphere", label: "Space-filling", style: { sphere: { colorscheme: "default" } } },
+  { id: "stick", label: "Sticks", style: { stick: { radius: 0.16, colorscheme: "Jmol" } } },
+  { id: "ball", label: "Ball & stick", style: { stick: { radius: 0.12, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } } },
+  { id: "sphere", label: "Space-filling", style: { sphere: { colorscheme: "Jmol" } } },
 ];
 
 export default function MoleculeViewer({ url, title = "3D structure", className = "" }) {

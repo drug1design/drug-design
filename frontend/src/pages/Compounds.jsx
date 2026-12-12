@@ -226,7 +226,7 @@ function Compounds() {
             <div className="dd-target-dialog-head">
               <div>
                 <h2 id="dd-compound-dialog-title">{selectedCompound.name || selectedCompound.chembl_id}</h2>
-                <p>{selectedCompound.iupac_name || "2D chemical structure"}</p>
+                <p>{selectedCompound.iupac_name || "Chemical structure"}</p>
               </div>
               <button type="button" className="dd-target-dialog-close" onClick={closeDetails} aria-label="Close compound details">×</button>
             </div>
