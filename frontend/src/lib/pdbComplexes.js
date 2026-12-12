@@ -76,3 +76,37 @@ export function findCompoundComplexes(smiles, fetchImpl = fetch) {
   }
   return cache.get(smiles);
 }
+
+/* Protein name and resolution for each entry, in one RCSB Data API (GraphQL) request.
+   Resolves to { "1A9U": { protein: "Mitogen-activated protein kinase 14", resolution: 2.5 }, ... }. */
+const RCSB_GRAPHQL = "https://data.rcsb.org/graphql";
+const ENTRY_FIELDS = "rcsb_id struct { title } rcsb_entry_info { resolution_combined } polymer_entities { rcsb_polymer_entity { pdbx_description } entity_poly { rcsb_sample_sequence_length } }";
+
+export function summarizeEntries(payload) {
+  const out = {};
+  (payload?.data?.entries || []).forEach((entry) => {
+    if (!entry?.rcsb_id) return;
+    // The longest chain is the target protein; short ones are peptides or partners.
+    const polymers = [...(entry.polymer_entities || [])].sort((a, b) =>
+      (b?.entity_poly?.rcsb_sample_sequence_length || 0) - (a?.entity_poly?.rcsb_sample_sequence_length || 0));
+    const protein = polymers[0]?.rcsb_polymer_entity?.pdbx_description || entry.struct?.title || null;
+    const resolution = entry.rcsb_entry_info?.resolution_combined?.[0];
+    out[entry.rcsb_id.toUpperCase()] = {
+      protein: protein ? protein.charAt(0) + protein.slice(1).toLowerCase() : null,
+      resolution: Number.isFinite(resolution) ? resolution : null,
+    };
+  });
+  return out;
+}
+
+export async function fetchEntrySummaries(ids, fetchImpl = fetch) {
+  if (!ids.length) return {};
+  const query = `{ entries(entry_ids: ${JSON.stringify(ids)}) { ${ENTRY_FIELDS} } }`;
+  const res = await fetchImpl(RCSB_GRAPHQL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+  });
+  if (!res.ok) throw new Error(`RCSB data request failed (${res.status})`);
+  return summarizeEntries(await res.json());
+}

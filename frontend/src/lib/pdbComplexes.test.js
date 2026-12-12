@@ -39,3 +39,20 @@ describe("findCompoundComplexes", () => {
     await expect(findCompoundComplexes("")).resolves.toEqual({ ligandId: null, entries: [] });
   });
 });
+
+describe("summarizeEntries", () => {
+  it("names the longest chain and keeps the best resolution", async () => {
+    const { summarizeEntries } = await import("./pdbComplexes.js");
+    const out = summarizeEntries({ data: { entries: [{
+      rcsb_id: "1a9u",
+      struct: { title: "P38 with SB203580" },
+      rcsb_entry_info: { resolution_combined: [2.5] },
+      polymer_entities: [
+        { rcsb_polymer_entity: { pdbx_description: "PEPTIDE" }, entity_poly: { rcsb_sample_sequence_length: 12 } },
+        { rcsb_polymer_entity: { pdbx_description: "MITOGEN-ACTIVATED PROTEIN KINASE 14" }, entity_poly: { rcsb_sample_sequence_length: 360 } },
+      ],
+    }, { rcsb_id: "9XYZ", struct: { title: "NMR thing" }, rcsb_entry_info: { resolution_combined: null }, polymer_entities: [] }] } });
+    expect(out["1A9U"]).toEqual({ protein: "Mitogen-activated protein kinase 14", resolution: 2.5 });
+    expect(out["9XYZ"]).toEqual({ protein: "Nmr thing", resolution: null });
+  });
+});
