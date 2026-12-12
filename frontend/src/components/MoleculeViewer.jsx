@@ -5,9 +5,7 @@ import { loadViewerScript } from "./Viewer.jsx";
 import { elementName, elementSymbol, elementsPresent } from "../lib/elements.js";
 
 const STYLES = [
-  { id: "stick", label: "Sticks", style: { stick: { radius: 0.16, colorscheme: "Jmol" } } },
   { id: "ball", label: "Ball & stick", style: { stick: { radius: 0.12, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } } },
-  { id: "sphere", label: "Space-filling", style: { sphere: { colorscheme: "Jmol" } } },
 ];
 
 /* One label per atom that is not carbon or hydrogen, with the element's full name (N -> Nitrogen,
