@@ -53,6 +53,11 @@ export function entriesQuery(ligandId, rows = 6) {
    the neutral S(=O) form. */
 export const neutralSulfoxide = (smiles) => smiles.replace(/\[S\+\]\(\[O-\]\)/g, "S(=O)").replace(/\[S\+\]\[O-\]/g, "S(=O)");
 
+/* Salts and solvents (e.g. erlotinib hydrochloride "...OC.Cl") are separate dot-separated
+   fragments; PDB holds only the parent molecule, so search with the largest fragment. */
+const heavyAtoms = (fragment) => (fragment.replace(/\[[^\]]*\]/g, "A").match(/Cl|Br|[BCNOPSFI]|[bcnops]|A/g) || []).length;
+export const parentFragment = (smiles) => smiles.split(".").reduce((best, f) => (heavyAtoms(f) > heavyAtoms(best) ? f : best));
+
 /* Resolves to { ligandId, entries: ["1A9U", ...] }, or { ligandId: null, entries: [] }. */
 export function findCompoundComplexes(smiles, fetchImpl = fetch) {
   if (!smiles) return Promise.resolve({ ligandId: null, entries: [] });
@@ -60,9 +65,10 @@ export function findCompoundComplexes(smiles, fetchImpl = fetch) {
     const job = (async () => {
       // BIRD entries (PRD_...) are peptide-like molecules, not single chemical components.
       const ligandIds = async (value) => (await search(ligandQuery(value), fetchImpl)).filter((id) => !id.startsWith("PRD_"));
-      let ligands = await ligandIds(smiles);
-      const neutral = neutralSulfoxide(smiles);
-      if (!ligands.length && neutral !== smiles) ligands = await ligandIds(neutral);
+      const parent = parentFragment(smiles);
+      let ligands = await ligandIds(parent);
+      const neutral = neutralSulfoxide(parent);
+      if (!ligands.length && neutral !== parent) ligands = await ligandIds(neutral);
       // Several components can match one graph (e.g. stereo variants): keep the best-covered one.
       let best = { ligandId: ligands[0] || null, entries: [] };
       for (const ligandId of ligands) {

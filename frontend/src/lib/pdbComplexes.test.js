@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { entriesQuery, findCompoundComplexes, ligandQuery, neutralSulfoxide } from "./pdbComplexes.js";
+import { entriesQuery, findCompoundComplexes, ligandQuery, neutralSulfoxide, parentFragment } from "./pdbComplexes.js";
 
 const reply = (ids) => ({ ok: true, status: 200, json: async () => ({ result_set: ids.map((identifier) => ({ identifier })) }) });
 
@@ -23,6 +23,15 @@ describe("findCompoundComplexes", () => {
     const result = await findCompoundComplexes("C[S+]([O-])c1ccc(-c2nc[nH]c2)cc1", fetchImpl);
     expect(JSON.parse(fetchImpl.mock.calls[1][1].body)).toEqual(ligandQuery("CS(=O)c1ccc(-c2nc[nH]c2)cc1"));
     expect(result).toEqual({ ligandId: "SB2", entries: ["3ZS5", "1PME", "1A9U"] });
+  });
+
+  it("searches with the parent molecule, not the salt", async () => {
+    expect(parentFragment("COCCOc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC.Cl")).toBe("COCCOc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC");
+    expect(parentFragment("[Na+].CC(=O)[O-]")).toBe("CC(=O)[O-]");
+    expect(parentFragment("CCO")).toBe("CCO");
+    const fetchImpl = vi.fn().mockResolvedValueOnce(reply(["AQ4"])).mockResolvedValueOnce(reply(["1M17"]));
+    await expect(findCompoundComplexes("COCCOc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC.Cl", fetchImpl)).resolves.toEqual({ ligandId: "AQ4", entries: ["1M17"] });
+    expect(JSON.parse(fetchImpl.mock.calls[0][1].body).query.parameters.value).toBe("COCCOc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC");
   });
 
   it("neutralises only sulfoxide charges", () => {
