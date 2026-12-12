@@ -36,10 +36,9 @@ function useViewerScript() {
   return status;
 }
 
-/* The three ways a structure can be shown when the page asks for a choice (`modes`). */
+/* The ways a structure can be shown when the page asks for a choice (`modes`). */
 const VIEW_MODES = [
   { id: "ribbon", label: "Ribbons" },
-  { id: "atoms", label: "Atoms" },
   { id: "binding", label: "Binding" },
 ];
 
@@ -48,18 +47,6 @@ const LIGAND_STICKS = { stick: { colorscheme: "orangeCarbon", radius: 0.22 } };
 const LIGAND_BALLS = { stick: { colorscheme: "orangeCarbon", radius: 0.25 }, sphere: { colorscheme: "orangeCarbon", scale: 0.3 } };
 const PARTNER_STYLE = { cartoon: { color: "#ffa94d" }, stick: { colorscheme: "orangeCarbon", radius: 0.1 } };
 const NOT_WATER = { hetflag: true, not: { resn: "HOH" } };
-
-/* Atoms view: every residue coloured by its chemical class, so charged patches, polar surface
-   and hydrophobic regions read at a glance. Shown with a legend (RESIDUE_CLASSES). */
-const RESIDUE_CLASSES = [
-  { label: "Hydrophobic", color: "#c3cee0", resn: ["ALA", "VAL", "LEU", "ILE", "MET", "PHE", "TRP", "PRO", "GLY", "CYS"] },
-  { label: "Polar", color: "#5fd3a0", resn: ["SER", "THR", "ASN", "GLN", "TYR"] },
-  { label: "Positive (+)", color: "#5b8cff", resn: ["LYS", "ARG", "HIS"] },
-  { label: "Negative (−)", color: "#ff6b6b", resn: ["ASP", "GLU"] },
-  { label: "Bound molecule", color: "#ffa94d", resn: [] },
-];
-const CLASS_COLOR = {};
-RESIDUE_CLASSES.forEach((c) => c.resn.forEach((r) => { CLASS_COLOR[r] = c.color; }));
 
 /* Common non-drug HETATM groups: glycosylation sugars and crystallisation additives/buffers. */
 const NOT_A_LIGAND = new Set([
@@ -445,12 +432,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
     ? "No bound molecule found for this protein"
     : "No structure of this protein with a bound molecule was found in RCSB PDB.";
 
-  if (mode === "atoms") {
-    model.setStyle({}, { sphere: { colorfunc: (atom) => CLASS_COLOR[atom.resn] || RESIDUE_CLASSES[0].color } });
-    model.setStyle({ resn: "HOH" }, {});
-    model.setStyle(NOT_WATER, { sphere: { color: RESIDUE_CLASSES[4].color } });
-    v.zoomTo({});
-  } else if (mode === "binding") {
+  if (mode === "binding") {
     const binder = findBinder(model, pdbText, focusResidue);
     if (binder) {
       animateBinding(model, pdbText, binder, null);
@@ -587,13 +569,6 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
         </div>
       )}
       {modes && caption && <p className="dd-viewer-caption">{caption}</p>}
-      {modes && mode === "atoms" && !msg && (
-        <ul className="dd-viewer-legend" aria-label="Atom colours">
-          {RESIDUE_CLASSES.map((c) => (
-            <li key={c.label}><i style={{ background: c.color }} aria-hidden="true" />{c.label}</li>
-          ))}
-        </ul>
-      )}
       {msg && <p className="note">{msg}</p>}
       </div>
       {!compact && mode === "binding" && interactions && <InteractionList items={interactions} />}
