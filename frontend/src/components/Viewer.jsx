@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 let viewerScriptPromise;
 
-function loadViewerScript() {
+export function loadViewerScript() {
   if (window.$3Dmol) return Promise.resolve();
   if (!viewerScriptPromise) {
     viewerScriptPromise = new Promise((resolve, reject) => {
@@ -90,7 +90,7 @@ const near = (a, b, r2) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 
    1. the largest bound small molecule (not water, a sugar or an additive), or else
    2. a smaller protein partner chain that touches a larger chain (e.g. EGF on its receptor).
    Null when the entry holds neither, such as an apo structure. */
-function findBinder(model, pdbText) {
+function findBinder(model, pdbText, preferResn = "") {
   const groups = new Map();
   model.selectedAtoms(NOT_WATER).forEach((atom) => {
     if (NOT_A_LIGAND.has(atom.resn)) return;
@@ -99,7 +99,10 @@ function findBinder(model, pdbText) {
     groups.get(key).push(atom);
   });
   let best = null;
-  groups.forEach((atoms) => { if (atoms.length >= 6 && (!best || atoms.length > best.length)) best = atoms; });
+  // A requested molecule (e.g. the compound being viewed) wins over the largest one.
+  const wanted = preferResn ? [...groups.values()].filter((atoms) => atoms[0].resn === preferResn) : [];
+  if (wanted.length) best = wanted.reduce((a, b) => (b.length > a.length ? b : a));
+  else groups.forEach((atoms) => { if (atoms.length >= 6 && (!best || atoms.length > best.length)) best = atoms; });
   if (best) {
     const { chain, resi, resn } = best[0];
     const lines = pdbText.split("\n").filter((line) => line.startsWith("HETATM")
@@ -190,7 +193,7 @@ function findHoloStructure(uniprotId, currentPdbId) {
 }
 
 /* Applies one view mode to an already loaded structure. Returns a cleanup function. */
-function applyMode(scene, mode, { compact, focusResidue, uniprotId }, setCaption) {
+function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }, setCaption) {
   const { v, model, pdbText, pdbId } = scene;
   const frames = { raf: 0, timer: 0 };
   const added = [];
@@ -213,10 +216,14 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId }, setCaption
     const hostAtoms = host.selectedAtoms({ hetflag: false }).filter((a) => binder.kind !== "chain" || a.chain !== binder.hide.chain);
     const contacts = new Set();
     hostAtoms.forEach((atom) => { if (binder.atoms.some((b) => near(b, atom, 25))) contacts.add(`${atom.chain}|${atom.resi}`); });
+    const contactLabels = new Map();
     contacts.forEach((key) => {
       const [chain, resi] = key.split("|");
       host.setStyle({ chain, resi: Number(resi), hetflag: false }, { cartoon: { color: RIBBON_COLOR, opacity: 0.5 }, stick: { colorscheme: "cyanCarbon", radius: 0.14 } });
+      const atom = hostAtoms.find((a) => a.chain === chain && String(a.resi) === resi);
+      if (atom) contactLabels.set(`${atom.resn}${atom.resi}`, Number(atom.resi));
     });
+    if (onContacts) onContacts([...contactLabels.entries()].sort((a, b) => a[1] - b[1]).map(([label]) => label));
 
     const binderStyle = binder.kind === "chain" ? PARTNER_STYLE : LIGAND_BALLS;
     const binderModel = v.addModel(binder.lines.join("\n"), "pdb");
@@ -289,7 +296,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId }, setCaption
     model.setStyle(NOT_WATER, { sphere: { color: RESIDUE_CLASSES[4].color } });
     v.zoomTo({});
   } else if (mode === "binding") {
-    const binder = findBinder(model, pdbText);
+    const binder = findBinder(model, pdbText, focusResidue);
     if (binder) {
       animateBinding(model, pdbText, binder, null);
     } else if (uniprotId) {
@@ -300,7 +307,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId }, setCaption
         if (!found) { setCaption(nothingBound); return; }
         const alt = v.addModel(found.text, "pdb");
         added.push(alt);
-        const altBinder = findBinder(alt, found.text);
+        const altBinder = findBinder(alt, found.text, focusResidue);
         if (!altBinder) { v.removeModel(alt); added.pop(); setCaption(nothingBound); v.render(); return; }
         model.setStyle({}, {});
         animateBinding(alt, found.text, altBinder, found.pdbId);
@@ -328,12 +335,12 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId }, setCaption
   };
 }
 
-export default function Viewer({ pdbId, smiles, title = "3D structure", className = "", focusResidue, compact = false, modes = false, uniprotId = "" }) {
+export default function Viewer({ pdbId, smiles, title = "3D structure", className = "", focusResidue, compact = false, modes = false, uniprotId = "", initialMode = "ribbon", onContacts }) {
   const ref = useRef(null);
   const sceneRef = useRef(null);
   const viewerStatus = useViewerScript();
   const [msg, setMsg] = useState("Loading 3D viewer...");
-  const [mode, setMode] = useState("ribbon");
+  const [mode, setMode] = useState(initialMode);
   const [loadedCount, setLoadedCount] = useState(0);
   const [caption, setCaption] = useState("");
 
@@ -404,8 +411,8 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return undefined;
-    return applyMode(scene, mode, { compact, focusResidue, uniprotId }, setCaption);
-  }, [loadedCount, mode, compact, focusResidue, uniprotId]);
+    return applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }, setCaption);
+  }, [loadedCount, mode, compact, focusResidue, uniprotId, onContacts]);
 
   if (!pdbId) return <p className="note">No PDB ID associated with this protein.</p>;
 
