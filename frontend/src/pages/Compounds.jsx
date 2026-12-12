@@ -30,20 +30,18 @@ function ProteinComplexes({ compound }) {
   const [pdbId, setPdbId] = useState(null);
   const [contacts, setContacts] = useState([]);
   const [summaries, setSummaries] = useState({});
-  const [showOthers, setShowOthers] = useState(false);
   useEffect(() => {
     let active = true;
     setState({ status: "loading", ligandId: null, entries: [] });
     setPdbId(null);
     setSummaries({});
-    setShowOthers(false);
     findCompoundComplexes(compound.smiles)
       .then((found) => {
         if (!active) return;
         setState({ status: "done", ...found });
         setPdbId(found.entries[0] || null);
         // Labels are a nice-to-have: the codes still work if this request fails.
-        fetchEntrySummaries(found.entries).then((s) => { if (active) setSummaries(s); }).catch(() => {});
+        fetchEntrySummaries(found.entries.slice(0, 1)).then((s) => { if (active) setSummaries(s); }).catch(() => {});
       })
       .catch(() => { if (active) setState({ status: "error", ligandId: null, entries: [] }); });
     return () => { active = false; };
@@ -61,28 +59,10 @@ function ProteinComplexes({ compound }) {
       {state.status === "done" && state.entries.length > 0 && (
         <>
           <p className="dd-complex-note">
-            {pdbId === state.entries[0] ? "Showing the highest-resolution crystal structure" : "Showing another crystal structure"} of PDB ligand <strong>{state.ligandId}</strong>.
+            Showing the highest-resolution crystal structure of PDB ligand <strong>{state.ligandId}</strong>.
             The Binding view shows the measured pose and the residues within 5 Å of the compound.
           </p>
           {pdbId && <p className="dd-complex-current"><EntryLabel id={pdbId} summary={summaries[pdbId]} /></p>}
-          {state.entries.length > 1 && (
-            <>
-              <button type="button" className="dd-link dd-complex-more" aria-expanded={showOthers} onClick={() => setShowOthers(!showOthers)}>
-                {showOthers ? "Hide other crystals" : `Other crystals (${state.entries.length - 1}${state.entries.length === 6 ? "+" : ""})`}
-              </button>
-              {showOthers && (
-                <ul className="dd-complex-list" aria-label="Other PDB crystal structures">
-                  {state.entries.map((id) => (
-                    <li key={id}>
-                      <button type="button" className={id === pdbId ? "is-on" : ""} aria-pressed={id === pdbId} onClick={() => setPdbId(id)}>
-                        <EntryLabel id={id} summary={summaries[id]} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
           {pdbId && (
             <Viewer
               key={pdbId}
