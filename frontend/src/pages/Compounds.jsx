@@ -5,7 +5,7 @@ import { Missing, orMissing, Stats, StatArt } from "../components/ui.jsx";
 import { IconSearch } from "../components/Icons.jsx";
 import { compoundConformerUrl, compoundStructureUrl, fetchCompounds, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
-import { findCompoundComplexes } from "../lib/pdbComplexes.js";
+import { fetchEntrySummaries, findCompoundComplexes } from "../lib/pdbComplexes.js";
 import Viewer from "../components/Viewer.jsx";
 import MoleculeViewer from "../components/MoleculeViewer.jsx";
 
@@ -13,21 +13,37 @@ const formatCount = (value) => value !== null && value !== undefined && value !=
 const formatNumber = (value, digits = 1) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "-";
 const PAGE_SIZE = 10;
 
+function EntryLabel({ id, summary }) {
+  return (
+    <>
+      <strong>{id}</strong>
+      {summary?.protein && <span> · {summary.protein}</span>}
+      {summary?.resolution != null && <span className="dd-complex-res"> · {summary.resolution.toFixed(2)} Å</span>}
+    </>
+  );
+}
+
 /* Real crystal structures (RCSB PDB) in which this compound is bound to a protein. Only measured
    complexes are shown; when PDB has none, the section says so instead of inventing a pose. */
 function ProteinComplexes({ compound }) {
   const [state, setState] = useState({ status: "loading", ligandId: null, entries: [] });
   const [pdbId, setPdbId] = useState(null);
   const [contacts, setContacts] = useState([]);
+  const [summaries, setSummaries] = useState({});
+  const [showOthers, setShowOthers] = useState(false);
   useEffect(() => {
     let active = true;
     setState({ status: "loading", ligandId: null, entries: [] });
     setPdbId(null);
+    setSummaries({});
+    setShowOthers(false);
     findCompoundComplexes(compound.smiles)
       .then((found) => {
         if (!active) return;
         setState({ status: "done", ...found });
         setPdbId(found.entries[0] || null);
+        // Labels are a nice-to-have: the codes still work if this request fails.
+        fetchEntrySummaries(found.entries).then((s) => { if (active) setSummaries(s); }).catch(() => {});
       })
       .catch(() => { if (active) setState({ status: "error", ligandId: null, entries: [] }); });
     return () => { active = false; };
@@ -45,14 +61,28 @@ function ProteinComplexes({ compound }) {
       {state.status === "done" && state.entries.length > 0 && (
         <>
           <p className="dd-complex-note">
-            PDB ligand <strong>{state.ligandId}</strong> appears in {state.entries.length === 6 ? "6+" : state.entries.length} structure{state.entries.length === 1 ? "" : "s"} (best resolution first).
+            Showing the highest-resolution crystal structure of PDB ligand <strong>{state.ligandId}</strong>.
             The Binding view shows the measured pose and the residues within 5 Å of the compound.
           </p>
-          <div className="dd-complex-pick" role="group" aria-label="PDB structure">
-            {state.entries.map((id) => (
-              <button key={id} type="button" className={id === pdbId ? "is-on" : ""} aria-pressed={id === pdbId} onClick={() => setPdbId(id)}>{id}</button>
-            ))}
-          </div>
+          {pdbId && <p className="dd-complex-current"><EntryLabel id={pdbId} summary={summaries[pdbId]} /></p>}
+          {state.entries.length > 1 && (
+            <>
+              <button type="button" className="dd-link dd-complex-more" aria-expanded={showOthers} onClick={() => setShowOthers(!showOthers)}>
+                {showOthers ? "Hide other crystals" : `Other crystals (${state.entries.length - 1}${state.entries.length === 6 ? "+" : ""})`}
+              </button>
+              {showOthers && (
+                <ul className="dd-complex-list" aria-label="Other PDB crystal structures">
+                  {state.entries.map((id) => (
+                    <li key={id}>
+                      <button type="button" className={id === pdbId ? "is-on" : ""} aria-pressed={id === pdbId} onClick={() => setPdbId(id)}>
+                        <EntryLabel id={id} summary={summaries[id]} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
           {pdbId && (
             <Viewer
               key={pdbId}

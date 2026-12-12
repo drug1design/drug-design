@@ -688,3 +688,9 @@
 .dd-shape-toggle { display: inline-flex; gap: 4px; margin-bottom: 8px; padding: 3px; border: 1px solid var(--dd-line); border-radius: 9px; background: var(--dd-card); }
 .dd-shape-toggle button { padding: 4px 12px; border: 0; border-radius: 7px; background: none; color: var(--dd-ink); font-weight: 700; font-size: 12px; cursor: pointer; }
 .dd-shape-toggle button.is-on { background: var(--dd-brand); color: #fff; }
+.dd-complex-current { margin: 0 0 8px; font-size: 13px; color: var(--dd-ink); }
+.dd-complex-res { color: var(--dd-mute); }
+.dd-complex-more { display: inline-block; margin: 0 0 8px; }
+.dd-complex-list { display: grid; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.dd-complex-list button { width: 100%; padding: 7px 10px; text-align: left; border: 1px solid var(--dd-line); border-radius: 8px; background: var(--dd-card); color: var(--dd-ink); font-size: 12.5px; cursor: pointer; }
+.dd-complex-list button.is-on { border-color: var(--dd-brand); color: var(--dd-brand); }
