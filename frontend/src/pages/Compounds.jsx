@@ -61,7 +61,7 @@ function ProteinComplexes({ compound }) {
       {state.status === "done" && state.entries.length > 0 && (
         <>
           <p className="dd-complex-note">
-            Showing the highest-resolution crystal structure of PDB ligand <strong>{state.ligandId}</strong>.
+            {pdbId === state.entries[0] ? "Showing the highest-resolution crystal structure" : "Showing another crystal structure"} of PDB ligand <strong>{state.ligandId}</strong>.
             The Binding view shows the measured pose and the residues within 5 Å of the compound.
           </p>
           {pdbId && <p className="dd-complex-current"><EntryLabel id={pdbId} summary={summaries[pdbId]} /></p>}
