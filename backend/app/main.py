@@ -645,6 +645,46 @@ def compound_structure(chembl_id: str, w: int = Query(160, ge=60, le=600), h: in
     return Response(content=svg, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
 
 
+@lru_cache(maxsize=512)
+def _conformer_molblock(smiles: str) -> str | None:
+    """One 3D conformer (ETKDG + MMFF) with explicit hydrogens, as an MDL mol block."""
+    from rdkit import Chem
+    from rdkit.Chem import AllChem
+
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None or mol.GetNumHeavyAtoms() > 150:
+        return None
+    mol = Chem.AddHs(mol)
+    params = AllChem.ETKDGv3()
+    params.randomSeed = 0xF00D  # same shape on every request
+    if AllChem.EmbedMolecule(mol, params) != 0:
+        params.useRandomCoords = True
+        if AllChem.EmbedMolecule(mol, params) != 0:
+            return None
+    try:
+        if AllChem.MMFFHasAllMoleculeParams(mol):
+            AllChem.MMFFOptimizeMolecule(mol, maxIters=500)
+        else:
+            AllChem.UFFOptimizeMolecule(mol, maxIters=500)
+    except (ValueError, RuntimeError):
+        pass  # keep the embedded geometry
+    return Chem.MolToMolBlock(mol)
+
+
+@app.get("/api/compounds/{chembl_id}/conformer.sdf")
+def compound_conformer(chembl_id: str):
+    with db() as connection:
+        row = connection.execute(
+            "SELECT smiles FROM compounds WHERE chembl_id = ?", (chembl_id.upper(),)
+        ).fetchone()
+    if not row or not row["smiles"]:
+        raise HTTPException(404, "Compound structure not found")
+    block = _conformer_molblock(row["smiles"])
+    if block is None:
+        raise HTTPException(404, "Could not generate a 3D shape for this compound")
+    return Response(content=block + "$$$$\n", media_type="chemical/x-mdl-sdfile", headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/api/compounds/{chembl_id}")
 def compound_detail(chembl_id: str):
     with db() as connection:

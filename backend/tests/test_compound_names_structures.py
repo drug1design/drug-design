@@ -64,6 +64,21 @@ class StructureEndpointTests(unittest.TestCase):
                 main.compound_structure(chembl_id, w=160, h=120)
             self.assertEqual(raised.exception.status_code, 404)
 
+    def test_conformer_returns_3d_sdf_with_hydrogens(self):
+        response = main.compound_conformer("CHEMBL25")
+        self.assertEqual(response.media_type, "chemical/x-mdl-sdfile")
+        body = response.body.decode()
+        self.assertTrue(body.rstrip().endswith("$$$$"))
+        atom_lines = [line for line in body.splitlines()[4:] if len(line.split()) >= 4 and line.split()[3].isalpha()]
+        self.assertIn("H", {line.split()[3] for line in atom_lines})
+        self.assertTrue(any(abs(float(line.split()[2])) > 0.01 for line in atom_lines))  # real z coordinates
+
+    def test_conformer_unknown_or_invalid_is_404(self):
+        for chembl_id in ("CHEMBL_UNKNOWN", "CHEMBL_BAD", "CHEMBL_NOSMILES"):
+            with self.subTest(chembl_id=chembl_id), self.assertRaises(HTTPException) as raised:
+                main.compound_conformer(chembl_id)
+            self.assertEqual(raised.exception.status_code, 404)
+
     def test_search_matches_iupac_name(self):
         self.connection.execute("UPDATE compounds SET iupac_name = '2-acetyloxybenzoic acid' WHERE id = 2")
         page = main.compounds(q="acetyloxybenzoic", limit=25, offset=0)

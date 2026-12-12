@@ -62,6 +62,7 @@ export const fetchTopLigands = async (chemblId, limit = 20) => request(`/protein
 export const fetchTargetReport = async (targetId, lang = "en") => request(`/report/target/${encodeURIComponent(targetId)}${query({ lang })}`);
 export const fetchCompounds = async (params = {}) => request(`/compounds${query(params)}`);
 export const compoundStructureUrl = (chemblId, width = 160, height = 120) => url(`/compounds/${encodeURIComponent(chemblId)}/structure.svg?w=${width}&h=${height}`);
+export const compoundConformerUrl = (chemblId) => url(`/compounds/${encodeURIComponent(chemblId)}/conformer.sdf`);
 export const fetchCompound = async (chemblId) => request(`/compounds/${encodeURIComponent(chemblId)}`);
 export const fetchBioactivity = async (params = {}) => request(`/activities${query(params)}`);
 export const predict = async (payload) => request("/predict", json(payload));

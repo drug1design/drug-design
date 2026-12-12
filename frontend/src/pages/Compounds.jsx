@@ -3,10 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Missing, orMissing, Stats, StatArt } from "../components/ui.jsx";
 import { IconSearch } from "../components/Icons.jsx";
-import { compoundStructureUrl, fetchCompounds, fetchStats } from "../api.js";
+import { compoundConformerUrl, compoundStructureUrl, fetchCompounds, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
 import { findCompoundComplexes } from "../lib/pdbComplexes.js";
 import Viewer from "../components/Viewer.jsx";
+import MoleculeViewer from "../components/MoleculeViewer.jsx";
 
 const formatCount = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
 const formatNumber = (value, digits = 1) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "-";
@@ -73,6 +74,22 @@ function ProteinComplexes({ compound }) {
         </>
       )}
     </section>
+  );
+}
+
+function CompoundShape({ compound }) {
+  const [view, setView] = useState("2d");
+  const label = compound.name || compound.chembl_id;
+  return (
+    <div className="dd-shape">
+      <div className="dd-shape-toggle" role="group" aria-label="Structure view">
+        <button type="button" aria-pressed={view === "2d"} className={view === "2d" ? "is-on" : ""} onClick={() => setView("2d")}>2D</button>
+        <button type="button" aria-pressed={view === "3d"} className={view === "3d" ? "is-on" : ""} onClick={() => setView("3d")}>3D</button>
+      </div>
+      {view === "2d"
+        ? <img className="dd-structure-large" src={compoundStructureUrl(compound.chembl_id, 600, 450)} alt={`2D structure of ${label}`} />
+        : <MoleculeViewer url={compoundConformerUrl(compound.chembl_id)} title={`3D shape of ${label}`} className="dd-target-detail-viewer" />}
+    </div>
   );
 }
 
@@ -214,7 +231,7 @@ function Compounds() {
               <button type="button" className="dd-target-dialog-close" onClick={closeDetails} aria-label="Close compound details">×</button>
             </div>
             <div className="dd-target-detail">
-              <img className="dd-structure-large" src={compoundStructureUrl(selectedCompound.chembl_id, 600, 450)} alt={`2D structure of ${selectedCompound.name || selectedCompound.chembl_id}`} />
+              <CompoundShape key={selectedCompound.chembl_id} compound={selectedCompound} />
               <dl className="dd-target-facts">
                 <div><dt>ChEMBL</dt><dd>{selectedCompound.chembl_id || "-"}</dd></div>
                 <div><dt>Molecular weight</dt><dd>{formatNumber(selectedCompound.molecular_weight)}</dd></div>

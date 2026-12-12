@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 let viewerScriptPromise;
 
-function loadViewerScript() {
+export function loadViewerScript() {
   if (window.$3Dmol) return Promise.resolve();
   if (!viewerScriptPromise) {
     viewerScriptPromise = new Promise((resolve, reject) => {

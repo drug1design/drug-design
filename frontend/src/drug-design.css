@@ -684,3 +684,7 @@
 .dd-complex-pick button { padding: 5px 10px; border: 1px solid var(--dd-line); border-radius: 8px; background: var(--dd-card); color: var(--dd-ink); font-weight: 700; font-size: 12px; cursor: pointer; }
 .dd-complex-pick button.is-on { border-color: var(--dd-brand); color: var(--dd-brand); }
 .dd-complex-contacts { margin: 10px 0 0; font-size: 12.5px; color: var(--dd-ink-2); }
+.dd-shape { min-width: 0; }
+.dd-shape-toggle { display: inline-flex; gap: 4px; margin-bottom: 8px; padding: 3px; border: 1px solid var(--dd-line); border-radius: 9px; background: var(--dd-card); }
+.dd-shape-toggle button { padding: 4px 12px; border: 0; border-radius: 7px; background: none; color: var(--dd-ink); font-weight: 700; font-size: 12px; cursor: pointer; }
+.dd-shape-toggle button.is-on { background: var(--dd-brand); color: #fff; }
