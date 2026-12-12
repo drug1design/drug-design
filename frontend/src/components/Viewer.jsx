@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PDB_IONS, elementName, elementSymbol } from "../lib/elements.js";
 
 let viewerScriptPromise;
 
@@ -137,6 +138,85 @@ const centroid = (atoms) => {
   return { x: c.x / atoms.length, y: c.y / atoms.length, z: c.z / atoms.length };
 };
 
+/* Interactions between the bound molecule (in its measured pose) and the protein, from distances
+   alone (no hydrogens in most crystal structures), using common cut-offs:
+   hydrogen bond N/O…N/O ≤ 3.5 Å, ionic pair with Lys/Arg/His or Asp/Glu ≤ 4.0 Å,
+   halogen bond F/Cl/Br/I…N/O ≤ 3.5 Å, metal coordination ≤ 2.8 Å, hydrophobic C…C ≤ 4.0 Å. */
+export const INTERACTION_TYPES = {
+  hbond: { label: "Hydrogen bond", color: "#ffd43b" },
+  ionic: { label: "Ionic (salt bridge)", color: "#ff6bcb" },
+  halogen: { label: "Halogen bond", color: "#69db7c" },
+  metal: { label: "Metal coordination", color: "#b197fc" },
+  hydrophobic: { label: "Hydrophobic contact", color: "#adb5bd" },
+};
+const POSITIVE = { LYS: ["NZ"], ARG: ["NE", "NH1", "NH2"], HIS: ["ND1", "NE2"] };
+const NEGATIVE = { ASP: ["OD1", "OD2"], GLU: ["OE1", "OE2"] };
+const HYDROPHOBIC_RES = new Set(["ALA", "VAL", "LEU", "ILE", "MET", "PHE", "TRP", "PRO", "TYR", "CYS"]);
+const BACKBONE = new Set(["N", "CA", "C", "O"]);
+const POLAR = new Set(["N", "O"]);
+const HALOGEN = new Set(["F", "Cl", "Br", "I"]);
+/* Protein atoms that can only accept a hydrogen bond, or only donate one. Two acceptors (e.g. a
+   backbone C=O and an ether oxygen) cannot form a hydrogen bond, so such pairs are skipped. */
+const ACCEPTOR_ONLY = { ASP: ["OD1", "OD2"], GLU: ["OE1", "OE2"], ASN: ["OD1"], GLN: ["OE1"] };
+const DONOR_ONLY = { LYS: ["NZ"], ARG: ["NE", "NH1", "NH2"], TRP: ["NE1"], ASN: ["ND2"], GLN: ["NE2"] };
+const hostRole = (h) => {
+  if (h.atom === "O" || h.atom === "OXT" || (ACCEPTOR_ONLY[h.resn] || []).includes(h.atom)) return "acceptor";
+  if ((h.atom === "N" && h.resn !== "PRO") || (DONOR_ONLY[h.resn] || []).includes(h.atom)) return "donor";
+  return h.atom === "N" ? "none" : "both"; // proline N has no hydrogen
+};
+/* Without hydrogens in the file, a ligand O or N bonded to two (O) or three (N) heavy atoms has no
+   hydrogen left to donate: it can only accept. */
+const ligandRole = (b) => {
+  const heavy = (b.bonds || []).length;
+  const e = elementSymbol(b.elem);
+  return (e === "O" && heavy >= 2) || (e === "N" && heavy >= 3) ? "acceptor" : "both";
+};
+const canHBond = (b, h) => {
+  const hr = hostRole(h);
+  if (hr === "none") return false;
+  const lr = ligandRole(b);
+  return !(lr === "acceptor" && hr === "acceptor");
+};
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+const residueLabel = (atom) => `${titleCase(atom.resn || "")}${atom.resi}`;
+export const isIon = (atom) => Boolean(atom.hetflag && PDB_IONS[String(atom.resn || "").trim().toUpperCase()]);
+const ionName = (atom) => PDB_IONS[String(atom.resn || "").trim().toUpperCase()] || elementName(atom.elem);
+
+function findInteractions(binderAtoms, pose, nearbyAtoms, ions) {
+  const found = [];
+  const seen = new Set();
+  const add = (type, i, h, d) => {
+    const key = `${type}|${i}|${h.chain}|${h.resi}|${h.atom}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    found.push({ type, ligandIndex: i, ligand: binderAtoms[i], host: h, start: pose[i], end: { x: h.x, y: h.y, z: h.z }, distance: d });
+  };
+  const hydrophobicByResidue = new Map();
+  binderAtoms.forEach((b, i) => {
+    const be = elementSymbol(b.elem);
+    const p = pose[i];
+    nearbyAtoms.forEach((h) => {
+      const he = elementSymbol(h.elem);
+      const d = dist(p, h);
+      if (d > 4.0) return;
+      const charged = (POSITIVE[h.resn] || []).includes(h.atom) ? "+" : (NEGATIVE[h.resn] || []).includes(h.atom) ? "-" : "";
+      if (POLAR.has(be) && charged && ((charged === "+" && be === "O") || (charged === "-" && be === "N"))) add("ionic", i, h, d);
+      else if (POLAR.has(be) && POLAR.has(he) && d <= 3.5 && canHBond(b, h)) add("hbond", i, h, d);
+      else if (HALOGEN.has(be) && POLAR.has(he) && d <= 3.5) add("halogen", i, h, d);
+      else if (be === "C" && he === "C" && HYDROPHOBIC_RES.has(h.resn) && !BACKBONE.has(h.atom)) {
+        const key = `${h.chain}|${h.resi}`;
+        const best = hydrophobicByResidue.get(key);
+        if (!best || d < best.d) hydrophobicByResidue.set(key, { i, h, d });
+      }
+    });
+    if (!["C", "H"].includes(be)) {
+      ions.forEach((ion) => { const d = dist(p, ion); if (d <= 2.8) add("metal", i, ion, d); });
+    }
+  });
+  hydrophobicByResidue.forEach(({ i, h, d }) => add("hydrophobic", i, h, d));
+  return found.sort((a, b) => a.distance - b.distance);
+}
+
 /* True when a PDB text holds a drug-like bound molecule (same rule as findBinder, text only). */
 function hasSmallMolecule(pdbText) {
   const counts = new Map();
@@ -193,18 +273,47 @@ function findHoloStructure(uniprotId, currentPdbId) {
 }
 
 /* Applies one view mode to an already loaded structure. Returns a cleanup function. */
-function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }, setCaption) {
+function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }, setCaption, setInteractions) {
   const { v, model, pdbText, pdbId } = scene;
   const frames = { raf: 0, timer: 0 };
   const added = [];
+  const labels = [];
+  const shapes = [];
   let cancelled = false;
   setCaption("");
+  setInteractions(null);
   model.setStyle({}, {});
+
+  const label = (text, position, opts = {}) => {
+    labels.push(v.addLabel(text, {
+      position: { x: position.x, y: position.y, z: position.z },
+      fontSize: compact ? 9 : 11,
+      fontColor: "white",
+      backgroundColor: "#0b1a33",
+      backgroundOpacity: 0.78,
+      borderThickness: 0,
+      inFront: true,
+      alignment: "center",
+      ...opts,
+    }));
+  };
+  const clearOverlay = (list, remove) => { list.splice(0).forEach((item) => remove(item)); };
+
+  // Single-atom ions (Na⁺, Mg²⁺, Zn²⁺, Cl⁻ …) as spheres named in full. `within` limits them to
+  // the ones near a bound molecule.
+  const showIons = (host, within = null) => {
+    let ions = host.selectedAtoms({ hetflag: true }).filter(isIon);
+    if (within) ions = ions.filter((ion) => within.some((p) => near(p, ion, 64)));
+    ions.forEach((ion) => host.setStyle({ serial: ion.serial }, { sphere: { colorscheme: "Jmol", scale: 0.55 } }));
+    if (!compact) ions.slice(0, 12).forEach((ion) => label(ionName(ion), ion, { backgroundColor: "#3b1f6b" }));
+    return ions;
+  };
 
   const ribbon = () => {
     model.setStyle({}, { cartoon: { color: compact ? RIBBON_COLOR : "spectrum", opacity: 0.9 } });
     model.setStyle(NOT_WATER, LIGAND_STICKS);
     if (focusResidue) model.setStyle({ resn: focusResidue }, { stick: { colorscheme: "whiteCarbon", radius: 0.25 } });
+    showIons(model);
     v.zoomTo(focusResidue ? { resn: focusResidue } : {}, compact ? 1.25 : 0.78);
   };
 
@@ -223,7 +332,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
       const atom = hostAtoms.find((a) => a.chain === chain && String(a.resi) === resi);
       if (atom) contactLabels.set(`${atom.resn}${atom.resi}`, Number(atom.resi));
     });
-    if (onContacts) onContacts([...contactLabels.entries()].sort((a, b) => a[1] - b[1]).map(([label]) => label));
+    if (onContacts) onContacts([...contactLabels.entries()].sort((a, b) => a[1] - b[1]).map(([text]) => text));
 
     const binderStyle = binder.kind === "chain" ? PARTNER_STYLE : LIGAND_BALLS;
     const binderModel = v.addModel(binder.lines.join("\n"), "pdb");
@@ -231,6 +340,47 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
     binderModel.setStyle({}, binderStyle);
     const binderAtoms = binderModel.selectedAtoms({});
     const finalPose = binderAtoms.map((a) => ({ x: a.x, y: a.y, z: a.z }));
+
+    // What the bound molecule touches, measured in its final pose.
+    const nearbyAtoms = hostAtoms.filter((h) => contacts.has(`${h.chain}|${h.resi}`));
+    const ions = showIons(host, finalPose);
+    const interactions = findInteractions(binderAtoms, finalPose, nearbyAtoms, ions);
+    setInteractions(interactions.map((it) => ({
+      type: it.type,
+      ligand: binder.kind === "chain" ? `${residueLabel(it.ligand)} (${elementName(it.ligand.elem)})` : `${elementName(it.ligand.elem)} (${it.ligand.atom})`,
+      partner: isIon(it.host) ? ionName(it.host) : `${residueLabel(it.host)} ${BACKBONE.has(it.host.atom) ? "backbone" : "side chain"} ${elementName(it.host.elem)} (${it.host.atom})`,
+      distance: it.distance,
+    })));
+
+    // Residues that interact are named on the structure; residues that only sit nearby are not, to keep it readable.
+    const namedResidues = new Map();
+    interactions.forEach((it) => { if (!isIon(it.host)) namedResidues.set(`${it.host.chain}|${it.host.resi}`, it.host); });
+    if (!compact) [...namedResidues.values()].slice(0, 16).forEach((h) => label(residueLabel(h), h, { fontColor: "#9ee7ff", backgroundOpacity: 0.6 }));
+
+    // Dashed lines and ligand atom names appear once the molecule is in its site.
+    const docked = [];
+    const dockedShapes = [];
+    const showDocked = () => {
+      interactions.slice(0, compact ? 12 : 40).forEach((it) => {
+        const { color } = INTERACTION_TYPES[it.type];
+        dockedShapes.push(v.addCylinder({ start: it.start, end: it.end, radius: it.type === "hydrophobic" ? 0.06 : 0.11, color, dashed: true, dashLength: 0.25, gapLength: 0.18, fromCap: 1, toCap: 1 }));
+      });
+      if (!compact) {
+        const named = new Set();
+        interactions.forEach((it) => {
+          if (it.type === "hydrophobic" || named.has(it.ligandIndex) || named.size >= 14) return;
+          named.add(it.ligandIndex);
+          const text = binder.kind === "chain" ? residueLabel(it.ligand) : elementName(it.ligand.elem);
+          docked.push(v.addLabel(text, { position: it.start, fontSize: 11, fontColor: "#ffd8a8", backgroundColor: "#3a2200", backgroundOpacity: 0.8, borderThickness: 0, inFront: true, alignment: "center" }));
+        });
+      }
+      v.render();
+    };
+    const hideDocked = () => {
+      clearOverlay(docked, (l) => v.removeLabel(l));
+      clearOverlay(dockedShapes, (sh) => v.removeShape(sh));
+    };
+    shapes.push({ remove: hideDocked });
 
     // The binder starts outside its site, on the side facing away from the host's centre, and
     // glides into its measured pose. The path is kept in the screen plane (the camera is not
@@ -240,7 +390,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
     let d = { x: site.x - core.x, y: site.y - core.y, z: 0 };
     const len = Math.hypot(d.x, d.y);
     d = len < 0.5 ? { x: 1, y: 0, z: 0 } : { x: d.x / len, y: d.y / len, z: 0 };
-    const away = binder.kind === "chain" ? (compact ? 20 : 26) : (compact ? 12 : 16);
+    const away = binder.kind === "chain" ? (compact ? 20 : 26) : (compact ? 12 : 13);
 
     const place = (k) => {
       binderAtoms.forEach((a, i) => {
@@ -254,7 +404,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
 
     v.zoomTo({ model: binderModel });
     // Pull back so the site and the approach path both show.
-    v.zoom(binder.kind === "chain" ? (compact ? 0.6 : 0.5) : (compact ? 0.4 : 0.25));
+    v.zoom(binder.kind === "chain" ? (compact ? 0.6 : 0.5) : (compact ? 0.4 : 0.5));
     if (sourceId) {
       setCaption(compact
         ? `From PDB ${sourceId} · ${binder.short} · illustrative path`
@@ -268,17 +418,22 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       place(0);
+      showDocked();
       return;
     }
     const glide = 2600;
-    const hold = 1600;
+    const hold = 5200; // long enough to read the interactions before the next approach
     const run = () => {
+      hideDocked();
       const start = performance.now();
       const step = (now) => {
         const t = Math.min(1, (now - start) / glide);
         place((1 - t) ** 3); // ease-out: fast at first, settling gently into the site
         if (t < 1) frames.raf = window.requestAnimationFrame(step);
-        else frames.timer = window.setTimeout(run, hold);
+        else {
+          showDocked();
+          frames.timer = window.setTimeout(run, hold);
+        }
       };
       frames.raf = window.requestAnimationFrame(step);
     };
@@ -310,6 +465,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
         const altBinder = findBinder(alt, found.text, focusResidue);
         if (!altBinder) { v.removeModel(alt); added.pop(); setCaption(nothingBound); v.render(); return; }
         model.setStyle({}, {});
+        clearOverlay(labels, (l) => v.removeLabel(l)); // ion names of the empty structure
         animateBinding(alt, found.text, altBinder, found.pdbId);
         v.render();
       }).catch(() => {
@@ -328,10 +484,10 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
     cancelled = true;
     window.cancelAnimationFrame(frames.raf);
     window.clearTimeout(frames.timer);
-    if (added.length) {
-      added.forEach((m) => v.removeModel(m));
-      v.render();
-    }
+    shapes.forEach((sh) => sh.remove());
+    labels.forEach((l) => v.removeLabel(l));
+    added.forEach((m) => v.removeModel(m));
+    v.render();
   };
 }
 
@@ -343,6 +499,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
   const [mode, setMode] = useState(initialMode);
   const [loadedCount, setLoadedCount] = useState(0);
   const [caption, setCaption] = useState("");
+  const [interactions, setInteractions] = useState(null);
 
   useEffect(() => {
     if (viewerStatus === "loading") {
@@ -411,13 +568,14 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return undefined;
-    return applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }, setCaption);
+    return applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }, setCaption, setInteractions);
   }, [loadedCount, mode, compact, focusResidue, uniprotId, onContacts]);
 
   if (!pdbId) return <p className="note">No PDB ID associated with this protein.</p>;
 
   return (
     <div className={`dd-viewer ${className}`.trim()}>
+      <div className="dd-viewer-stage">
       <div className="protein-structure-viewer" ref={ref} role="img" aria-label={title} />
       {modes && (
         <div className="dd-viewer-modes" role="group" aria-label="Structure view">
@@ -437,6 +595,39 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
         </ul>
       )}
       {msg && <p className="note">{msg}</p>}
+      </div>
+      {!compact && mode === "binding" && interactions && <InteractionList items={interactions} />}
+    </div>
+  );
+}
+
+/* Key to the dashed lines, then every interaction with the atoms on both sides named in full. */
+function InteractionList({ items }) {
+  const types = Object.entries(INTERACTION_TYPES).filter(([id]) => items.some((it) => it.type === id));
+  if (!items.length) return <p className="dd-viewer-interactions-empty">No hydrogen bonds, ionic, halogen, metal or hydrophobic contacts were found within the distance cut-offs.</p>;
+  return (
+    <div className="dd-viewer-interactions">
+      <ul className="dd-viewer-interactions-key" aria-label="Interaction types">
+        {types.map(([id, t]) => (
+          <li key={id}><i style={{ borderColor: t.color }} aria-hidden="true" />{t.label} ({items.filter((it) => it.type === id).length})</li>
+        ))}
+      </ul>
+      <details>
+        <summary>Interactions with the protein ({items.length})</summary>
+        <table>
+          <thead><tr><th>Type</th><th>Bound molecule atom</th><th>Protein partner</th><th className="is-num">Distance</th></tr></thead>
+          <tbody>
+            {items.map((it, i) => (
+              <tr key={i}>
+                <td><i style={{ borderColor: INTERACTION_TYPES[it.type].color }} aria-hidden="true" />{INTERACTION_TYPES[it.type].label}</td>
+                <td>{it.ligand}</td>
+                <td>{it.partner}</td>
+                <td className="is-num">{it.distance.toFixed(1)} Å</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </div>
   );
 }

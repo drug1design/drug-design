@@ -8,6 +8,7 @@ import { downloadCsv } from "../lib/utils.js";
 import { fetchEntrySummaries, findCompoundComplexes } from "../lib/pdbComplexes.js";
 import Viewer from "../components/Viewer.jsx";
 import MoleculeViewer from "../components/MoleculeViewer.jsx";
+import Molecule3DThumb from "../components/Molecule3DThumb.jsx";
 
 const formatCount = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
 const formatNumber = (value, digits = 1) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "-";
@@ -123,10 +124,12 @@ function CompoundShape({ compound }) {
 function StructureCell({ item, onOpen }) {
   const [failed, setFailed] = useState(false);
   if (!item.smiles || failed) return <Missing />;
-  const label = `2D structure of ${item.name || item.chembl_id}`;
+  const name = item.name || item.chembl_id;
+  // The 3D shape is shown in the table; the 2D drawing is only the fallback when no 3D shape can be made.
+  const flat = <img className="dd-structure" src={compoundStructureUrl(item.chembl_id)} alt={`2D structure of ${name}`} width="120" height="90" loading="lazy" onError={() => setFailed(true)} />;
   return (
-    <button type="button" className="dd-structure-btn" onClick={() => onOpen(item)} title="Enlarge structure" aria-label={`Enlarge ${label}`}>
-      <img className="dd-structure" src={compoundStructureUrl(item.chembl_id)} alt={label} width="120" height="90" loading="lazy" onError={() => setFailed(true)} />
+    <button type="button" className="dd-structure-btn" onClick={() => onOpen(item)} title="Open 3D structure" aria-label={`Open 3D structure of ${name}`}>
+      <Molecule3DThumb url={compoundConformerUrl(item.chembl_id)} alt={`3D structure of ${name}`} fallback={flat} />
     </button>
   );
 }
