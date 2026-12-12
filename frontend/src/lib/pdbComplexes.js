@@ -32,9 +32,13 @@ export function ligandQuery(smiles) {
 export function entriesQuery(ligandId, rows = 6) {
   return {
     query: {
-      type: "terminal",
-      service: "text",
-      parameters: { attribute: "rcsb_nonpolymer_entity_container_identifiers.nonpolymer_comp_id", operator: "exact_match", value: ligandId },
+      type: "group",
+      logical_operator: "and",
+      nodes: [
+        { type: "terminal", service: "text", parameters: { attribute: "rcsb_nonpolymer_entity_container_identifiers.nonpolymer_comp_id", operator: "exact_match", value: ligandId } },
+        // The viewer downloads legacy .pdb files; some large entries exist only as mmCIF.
+        { type: "terminal", service: "text", parameters: { attribute: "pdbx_database_status.pdb_format_compatible", operator: "exact_match", value: "Y" } },
+      ],
     },
     return_type: "entry",
     request_options: {
@@ -45,18 +49,27 @@ export function entriesQuery(ligandId, rows = 6) {
   };
 }
 
+/* ChEMBL writes sulfoxides charge-separated (C[S+]([O-])...); RCSB's graph search only matches
+   the neutral S(=O) form. */
+export const neutralSulfoxide = (smiles) => smiles.replace(/\[S\+\]\(\[O-\]\)/g, "S(=O)").replace(/\[S\+\]\[O-\]/g, "S(=O)");
+
 /* Resolves to { ligandId, entries: ["1A9U", ...] }, or { ligandId: null, entries: [] }. */
 export function findCompoundComplexes(smiles, fetchImpl = fetch) {
   if (!smiles) return Promise.resolve({ ligandId: null, entries: [] });
   if (!cache.has(smiles)) {
     const job = (async () => {
       // BIRD entries (PRD_...) are peptide-like molecules, not single chemical components.
-      const ligands = (await search(ligandQuery(smiles), fetchImpl)).filter((id) => !id.startsWith("PRD_"));
+      const ligandIds = async (value) => (await search(ligandQuery(value), fetchImpl)).filter((id) => !id.startsWith("PRD_"));
+      let ligands = await ligandIds(smiles);
+      const neutral = neutralSulfoxide(smiles);
+      if (!ligands.length && neutral !== smiles) ligands = await ligandIds(neutral);
+      // Several components can match one graph (e.g. stereo variants): keep the best-covered one.
+      let best = { ligandId: ligands[0] || null, entries: [] };
       for (const ligandId of ligands) {
         const entries = (await search(entriesQuery(ligandId), fetchImpl)).map((id) => id.toUpperCase());
-        if (entries.length) return { ligandId, entries };
+        if (entries.length > best.entries.length) best = { ligandId, entries };
       }
-      return { ligandId: ligands[0] || null, entries: [] };
+      return best;
     })();
     job.catch(() => cache.delete(smiles)); // let a later open try again
     cache.set(smiles, job);
