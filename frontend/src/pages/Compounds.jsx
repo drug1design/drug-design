@@ -98,9 +98,6 @@ function ProteinComplexes({ compound }) {
           {contacts.length > 0 && (
             <p className="dd-complex-contacts"><strong>Contact residues ({contacts.length}):</strong> {contacts.join(", ")}</p>
           )}
-          {pdbId && (
-            <a className="dd-btn dd-btn-ghost dd-target-rcsb" href={`https://www.rcsb.org/structure/${pdbId}`} target="_blank" rel="noreferrer">Open {pdbId} at RCSB PDB</a>
-          )}
         </>
       )}
     </section>
