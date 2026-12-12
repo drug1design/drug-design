@@ -85,13 +85,13 @@ function ProteinComplexes({ compound }) {
 }
 
 function CompoundShape({ compound }) {
-  const [view, setView] = useState("2d");
+  const [view, setView] = useState("3d");
   const label = compound.name || compound.chembl_id;
   return (
     <div className="dd-shape">
       <div className="dd-shape-toggle" role="group" aria-label="Structure view">
-        <button type="button" aria-pressed={view === "2d"} className={view === "2d" ? "is-on" : ""} onClick={() => setView("2d")}>2D</button>
         <button type="button" aria-pressed={view === "3d"} className={view === "3d" ? "is-on" : ""} onClick={() => setView("3d")}>3D</button>
+        <button type="button" aria-pressed={view === "2d"} className={view === "2d" ? "is-on" : ""} onClick={() => setView("2d")}>2D</button>
       </div>
       {view === "2d"
         ? <img className="dd-structure-large" src={compoundStructureUrl(compound.chembl_id, 600, 450)} alt={`2D structure of ${label}`} />
