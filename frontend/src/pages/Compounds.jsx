@@ -5,10 +5,76 @@ import { Missing, orMissing, Stats, StatArt } from "../components/ui.jsx";
 import { IconSearch } from "../components/Icons.jsx";
 import { compoundStructureUrl, fetchCompounds, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
+import { findCompoundComplexes } from "../lib/pdbComplexes.js";
+import Viewer from "../components/Viewer.jsx";
 
 const formatCount = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
 const formatNumber = (value, digits = 1) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "-";
 const PAGE_SIZE = 10;
+
+/* Real crystal structures (RCSB PDB) in which this compound is bound to a protein. Only measured
+   complexes are shown; when PDB has none, the section says so instead of inventing a pose. */
+function ProteinComplexes({ compound }) {
+  const [state, setState] = useState({ status: "loading", ligandId: null, entries: [] });
+  const [pdbId, setPdbId] = useState(null);
+  const [contacts, setContacts] = useState([]);
+  useEffect(() => {
+    let active = true;
+    setState({ status: "loading", ligandId: null, entries: [] });
+    setPdbId(null);
+    findCompoundComplexes(compound.smiles)
+      .then((found) => {
+        if (!active) return;
+        setState({ status: "done", ...found });
+        setPdbId(found.entries[0] || null);
+      })
+      .catch(() => { if (active) setState({ status: "error", ligandId: null, entries: [] }); });
+    return () => { active = false; };
+  }, [compound.smiles]);
+  useEffect(() => setContacts([]), [pdbId]);
+
+  return (
+    <section className="dd-complex">
+      <h3 className="dd-complex-title">Bound to a protein (RCSB PDB crystal structures)</h3>
+      {state.status === "loading" && <p className="dd-complex-note">Searching RCSB PDB for structures that contain this compound…</p>}
+      {state.status === "error" && <p className="dd-complex-note">Could not reach RCSB PDB. Check your internet connection and open the compound again.</p>}
+      {state.status === "done" && !state.entries.length && (
+        <p className="dd-complex-note">No experimental structure in RCSB PDB contains this compound bound to a protein.</p>
+      )}
+      {state.status === "done" && state.entries.length > 0 && (
+        <>
+          <p className="dd-complex-note">
+            PDB ligand <strong>{state.ligandId}</strong> appears in {state.entries.length === 6 ? "6+" : state.entries.length} structure{state.entries.length === 1 ? "" : "s"} (best resolution first).
+            The Binding view shows the measured pose and the residues within 5 Å of the compound.
+          </p>
+          <div className="dd-complex-pick" role="group" aria-label="PDB structure">
+            {state.entries.map((id) => (
+              <button key={id} type="button" className={id === pdbId ? "is-on" : ""} aria-pressed={id === pdbId} onClick={() => setPdbId(id)}>{id}</button>
+            ))}
+          </div>
+          {pdbId && (
+            <Viewer
+              key={pdbId}
+              pdbId={pdbId}
+              focusResidue={state.ligandId}
+              title={`${compound.name || compound.chembl_id} bound in PDB ${pdbId}`}
+              modes
+              initialMode="binding"
+              onContacts={setContacts}
+              className="dd-target-detail-viewer"
+            />
+          )}
+          {contacts.length > 0 && (
+            <p className="dd-complex-contacts"><strong>Contact residues ({contacts.length}):</strong> {contacts.join(", ")}</p>
+          )}
+          {pdbId && (
+            <a className="dd-btn dd-btn-ghost dd-target-rcsb" href={`https://www.rcsb.org/structure/${pdbId}`} target="_blank" rel="noreferrer">Open {pdbId} at RCSB PDB</a>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
 
 function StructureCell({ item, onOpen }) {
   const [failed, setFailed] = useState(false);
@@ -158,6 +224,7 @@ function Compounds() {
                 <div><dt>SMILES</dt><dd className="dd-smiles">{selectedCompound.smiles || "-"}</dd></div>
               </dl>
             </div>
+            <ProteinComplexes compound={selectedCompound} />
           </>
         )}
       </dialog>
