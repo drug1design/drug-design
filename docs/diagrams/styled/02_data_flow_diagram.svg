@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="880" viewBox="0 0 1460 880" font-family="Merriweather, 'DejaVu Serif', serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1b1b1b"/>
+  </marker>
+  <marker id="arrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M10,0 L0,5 L10,10 z" fill="#1b1b1b"/>
+  </marker>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.18"/>
+  </filter>
+</defs>
+
+<rect width="1460" height="880" fill="#fff"/>
+<rect x="430" y="22" width="600" height="62" rx="10" fill="#d3e4ee" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="730" y="53.0" font-size="27" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Drug Design Data Flow Diagram</text>
+<rect x="70" y="140" width="170" height="76" rx="12" fill="#d3e4ee" stroke="#1b1b1b" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="155.0" y="178.0" font-size="20" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Researcher</text>
+<rect x="560" y="130" width="200" height="96" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<path d="M560,160 L560,138 Q560,130 568,130 L752,130 Q760,130 760,138 L760,160 Z" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="660.0" y="146.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">1.0</text>
+<text x="660.0" y="182.8" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Authenticate</text>
+<text x="660.0" y="203.2" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">User</text>
+<rect x="560" y="280" width="200" height="96" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<path d="M560,310 L560,288 Q560,280 568,280 L752,280 Q760,280 760,288 L760,310 Z" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="660.0" y="296.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">2.0</text>
+<text x="660.0" y="332.8" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Search and</text>
+<text x="660.0" y="353.2" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Browse Data</text>
+<rect x="560" y="430" width="200" height="96" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<path d="M560,460 L560,438 Q560,430 568,430 L752,430 Q760,430 760,438 L760,460 Z" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="660.0" y="446.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">3.0</text>
+<text x="660.0" y="482.8" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Predict Binding</text>
+<text x="660.0" y="503.2" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Affinity</text>
+<rect x="560" y="580" width="200" height="96" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<path d="M560,610 L560,588 Q560,580 568,580 L752,580 Q760,580 760,588 L760,610 Z" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="660.0" y="596.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">4.0</text>
+<text x="660.0" y="632.8" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Predict</text>
+<text x="660.0" y="653.2" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Toxicity</text>
+<rect x="560" y="730" width="200" height="96" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<path d="M560,760 L560,738 Q560,730 568,730 L752,730 Q760,730 760,738 L760,760 Z" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="660.0" y="746.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">5.0</text>
+<text x="660.0" y="782.8" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Manage Shared</text>
+<text x="660.0" y="803.2" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Workspaces</text>
+<rect x="920" y="154" width="240" height="48" rx="2" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<rect x="920" y="154" width="48" height="48" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="944" y="178.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">D1</text>
+<text x="980" y="178.0" font-size="16" font-weight="800" text-anchor="start" dominant-baseline="central" fill="#1b1b1b">Users and Sessions</text>
+<rect x="920" y="304" width="240" height="48" rx="2" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<rect x="920" y="304" width="48" height="48" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="944" y="328.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">D2</text>
+<text x="980" y="328.0" font-size="16" font-weight="800" text-anchor="start" dominant-baseline="central" fill="#1b1b1b">Compounds &amp; Targets</text>
+<rect x="920" y="604" width="240" height="48" rx="2" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<rect x="920" y="604" width="48" height="48" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="944" y="628.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">D3</text>
+<text x="980" y="628.0" font-size="16" font-weight="800" text-anchor="start" dominant-baseline="central" fill="#1b1b1b">Trained Models</text>
+<rect x="920" y="754" width="240" height="48" rx="2" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<rect x="920" y="754" width="48" height="48" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="944" y="778.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">D4</text>
+<text x="980" y="778.0" font-size="16" font-weight="800" text-anchor="start" dominant-baseline="central" fill="#1b1b1b">Projects and Results</text>
+<rect x="1230" y="110" width="190" height="70" rx="12" fill="#d3e4ee" stroke="#1b1b1b" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="1325.0" y="145.0" font-size="19" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Administrator</text>
+<rect x="1225" y="280" width="200" height="96" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2.2"/>
+<path d="M1225,310 L1225,288 Q1225,280 1233,280 L1417,280 Q1425,280 1425,288 L1425,310 Z" fill="#8fb6cc" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="1325.0" y="296.0" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">6.0</text>
+<text x="1325.0" y="332.8" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Import and</text>
+<text x="1325.0" y="353.2" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Clean Data</text>
+<rect x="1215" y="470" width="220" height="76" rx="12" fill="#d3e4ee" stroke="#1b1b1b" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="1325.0" y="497.8" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">ChEMBL / UniProt</text>
+<text x="1325.0" y="518.2" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">/ PDB</text>
+<path d="M 240,160 L 560,160" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="400" y="146.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Email, Password</text>
+<path d="M 560,198 L 240,198" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="400" y="214.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Session Token</text>
+<path d="M 200,216 L 200,770" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+<path d="M 200,320 L 560,320" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="385" y="307.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Search Query</text>
+<path d="M 200,470 L 560,470" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="385" y="457.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Target + SMILES List</text>
+<path d="M 200,620 L 560,620" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="385" y="607.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">SMILES</text>
+<path d="M 200,770 L 560,770" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="385" y="757.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Dataset, Invite, Share</text>
+<path d="M 120,806 L 120,216" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<path d="M 560,356 L 120,356" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="385" y="343.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Results Tables</text>
+<path d="M 560,506 L 120,506" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="385" y="493.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Ranked Predicted Affinities</text>
+<path d="M 560,656 L 120,656" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="385" y="643.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Toxicity Endpoints</text>
+<path d="M 560,806 L 120,806" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+<text x="385" y="793.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Shared Results</text>
+<path d="M 760,178 L 920,178" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)" marker-start="url(#arrs)"/>
+<text x="840.0" y="162.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">User Record</text>
+<path d="M 920,328 L 760,328" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="840.0" y="312.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Matching Records</text>
+<path d="M 1000,352 L 1000,464 L 760,464" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="870" y="448.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Sequence, Compounds</text>
+<path d="M 1110,604 L 1110,500 L 760,500" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="870" y="484.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">DTI Model</text>
+<path d="M 920,628 L 760,628" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="862" y="612.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Tox21 Model</text>
+<path d="M 760,778 L 920,778" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)" marker-start="url(#arrs)"/>
+<text x="862" y="764.0" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Projects, Results</text>
+<path d="M 760,752 L 800,752 L 800,548 L 720,548 L 720,526" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="812" y="690.0" font-size="14" font-weight="700" text-anchor="start" dominant-baseline="central" fill="#1b1b1b">Shared Dataset Run</text>
+<path d="M 1225,328 L 1160,328" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1193" y="294.8" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Cleaned</text>
+<text x="1193" y="309.2" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Records</text>
+<path d="M 1300,180 L 1300,280" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1225" y="216.6" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Import</text>
+<text x="1225" y="233.4" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Command</text>
+<path d="M 1360,280 L 1360,180" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1412" y="216.6" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Import</text>
+<text x="1412" y="233.4" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Log</text>
+<path d="M 1300,376 L 1300,470" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1230" y="413.6" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">API</text>
+<text x="1230" y="430.4" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Queries</text>
+<path d="M 1360,470 L 1360,376" fill="none" stroke="#1b1b1b" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1412" y="413.6" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Raw</text>
+<text x="1412" y="430.4" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">Records</text>
+</svg>
