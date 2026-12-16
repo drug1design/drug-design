@@ -506,6 +506,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
     };
     const host = ref.current;
     const gestures = ["wheel", "pointerup", "touchend"];
+    const spinListeners = [];
     gestures.forEach((name) => host.addEventListener(name, keepInSlab, { passive: true }));
     const resizeViewer = () => {
       if (dead) return;
@@ -535,11 +536,17 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
         window.requestAnimationFrame(() => {
           v.resize();
           v.render();
-          // Turn slowly on its own; the first touch or drag stops it so the person can rotate by hand.
+          // spin="always": turn slowly on its own until the first touch or drag, so it can be rotated by hand.
+          // spin="hover": turn only while the mouse is over it, so a page of many cards stays light.
           const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-          if (spin && !reduceMotion && !dead) {
-            v.spin("y", 0.6);
-            const stopSpin = () => { if (!dead) v.spin(false); };
+          if (!spin || reduceMotion || dead) return;
+          const startSpin = () => { if (!dead) v.spin("y", 0.6); };
+          const stopSpin = () => { if (!dead) v.spin(false); };
+          if (spin === "hover") {
+            spinListeners.push(["pointerenter", startSpin], ["pointerleave", stopSpin], ["pointerdown", stopSpin]);
+            spinListeners.forEach(([name, fn]) => host.addEventListener(name, fn));
+          } else {
+            startSpin();
             host.addEventListener("pointerdown", stopSpin, { once: true });
           }
         });
@@ -549,6 +556,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
     return () => {
       dead = true;
       try { v.spin(false); } catch { /* viewer already gone */ }
+      spinListeners.forEach(([name, fn]) => host.removeEventListener(name, fn));
       sceneRef.current = null;
       if (observer) observer.disconnect();
       gestures.forEach((name) => host.removeEventListener(name, keepInSlab));

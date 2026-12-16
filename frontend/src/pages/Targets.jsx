@@ -72,7 +72,7 @@ function Targets() {
         {!loading && !error && targets.map((t) => (
           <article className="dd-target" key={t.chembl_id}>
             {t.pdb_id
-              ? <LazyMount className="dd-target-viewer-slot is-clickable" onOpen={() => setSelectedTarget(t)} placeholder={<div className="dd-target-viewer" aria-hidden="true" />}><Viewer pdbId={t.pdb_id} title={`${t.name || t.chembl_id} protein structure`} compact modes spin uniprotId={t.uniprot_id || ""} className="dd-target-viewer" /></LazyMount>
+              ? <LazyMount className="dd-target-viewer-slot is-clickable" onOpen={() => setSelectedTarget(t)} placeholder={<div className="dd-target-viewer" aria-hidden="true" />}><Viewer pdbId={t.pdb_id} title={`${t.name || t.chembl_id} protein structure`} compact modes spin="hover" uniprotId={t.uniprot_id || ""} className="dd-target-viewer" /></LazyMount>
               : <div className="dd-target-no-structure">No PDB structure available</div>}
             {/* The whole text part of the card opens the details; the button keeps it reachable by keyboard. */}
             <div className="dd-target-body is-clickable" onClick={() => setSelectedTarget(t)}>
@@ -125,7 +125,7 @@ function Targets() {
             </div>
             <div className="dd-target-detail">
               {selectedTarget.pdb_id
-                ? <Viewer pdbId={selectedTarget.pdb_id} title={`${selectedTarget.name || selectedTarget.chembl_id} protein structure`} modes spin uniprotId={selectedTarget.uniprot_id || ""} className="dd-target-detail-viewer" />
+                ? <Viewer pdbId={selectedTarget.pdb_id} title={`${selectedTarget.name || selectedTarget.chembl_id} protein structure`} modes spin="always" uniprotId={selectedTarget.uniprot_id || ""} className="dd-target-detail-viewer" />
                 : <div className="dd-target-no-structure">No PDB structure available</div>}
               <dl className="dd-target-facts">
                 <div><dt>ChEMBL</dt><dd>{selectedTarget.chembl_id || "-"}</dd></div>
