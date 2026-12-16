@@ -82,9 +82,9 @@ function Targets() {
                   onClick={() => setSelectedTarget(t)}
                   aria-label={`View ${t.name || t.chembl_id || "target"} details`}
                 >
-                  {t.name || t.chembl_id || "-"}
+                  <span>{t.name || t.chembl_id || "-"}</span>
+                  <IconChevron aria-hidden="true" />
                 </button>
-                <IconChevron aria-hidden="true" />
               </div>
               <div className="dd-target-desc">{t.organism || t.target_type || "-"}</div>
               <div className="dd-target-meta">{t.uniprot_id || "-"} / {t.target_type || "-"} / {t.pdb_id || "-"}</div>

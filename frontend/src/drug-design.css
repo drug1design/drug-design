@@ -540,7 +540,7 @@
 .dd-target-no-structure { display: grid; min-height: 104px; place-items: center; border-radius: 10px; background: var(--dd-ink); color: var(--dd-brand-soft); font-size: 11px; }
 .dd-target-body { padding: 12px 6px 4px; }
 .dd-target-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.dd-target-open { min-width: 0; padding: 0; border: 0; background: transparent; color: var(--dd-ink); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -.015em; text-align: left; cursor: pointer; }
+.dd-target-open { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--dd-ink); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -.015em; text-align: left; cursor: pointer; }
 .dd-target-open:hover { color: var(--dd-brand); }
 .dd-target-open:focus-visible { outline: 2px solid var(--dd-brand); outline-offset: 3px; border-radius: 3px; }
 .dd-target-top svg { color: var(--dd-faint); flex: 0 0 14px; }
