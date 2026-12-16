@@ -1,7 +1,7 @@
 /* Rotatable 3D shape of one compound: an RDKit conformer (ETKDG + MMFF) from the backend,
    drawn with the same 3Dmol library as the protein viewer. Jmol colours (F green, S yellow). */
 import { useEffect, useRef, useState } from "react";
-import { loadViewerScript } from "./Viewer.jsx";
+import { createIsolatedViewer, loadViewerScript } from "./Viewer.jsx";
 import { elementName, elementSymbol, elementsPresent } from "../lib/elements.js";
 
 const STYLES = [
@@ -33,12 +33,14 @@ export default function MoleculeViewer({ url, title = "3D structure", className 
 
   useEffect(() => {
     let dead = false;
+    let dispose = null;
     setMsg("Loading 3D shape...");
     Promise.all([loadViewerScript(), fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })])
       .then(([, sdf]) => {
         if (dead || !ref.current) return;
-        ref.current.innerHTML = "";
-        const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33" });
+        const created = createIsolatedViewer(ref.current);
+        const v = created.v;
+        dispose = created.dispose;
         v.addModel(sdf, "sdf");
         v.setStyle({}, STYLES.find((s) => s.id === "ball").style);
         v.zoomTo();
@@ -52,7 +54,7 @@ export default function MoleculeViewer({ url, title = "3D structure", className 
         if (dead) return;
         setMsg(err.message === "404" ? "A 3D shape could not be generated for this compound." : "Unable to load the 3D shape. Check your internet connection.");
       });
-    return () => { dead = true; viewerRef.current = null; };
+    return () => { dead = true; viewerRef.current = null; dispose?.(); };
   }, [url]);
 
   useEffect(() => {

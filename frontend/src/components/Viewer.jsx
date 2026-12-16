@@ -473,6 +473,26 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
   };
 }
 
+/* A 3Dmol viewer in its own inner div. Each viewer watches its container and, when it thinks its
+   drawing context is gone, puts a fresh canvas back into that container. Viewers left over from an
+   earlier render (React runs effects twice in development, and again when props change) used to put
+   their empty canvases back on top of the live one: dragging then drew those empty canvases and the
+   structure vanished until the mouse was released. Disposing removes the inner div and stops the
+   watcher, so an old viewer can never reach the visible container again. */
+export function createIsolatedViewer(host, config = { backgroundColor: "0x0b1a33" }) {
+  host.innerHTML = "";
+  const stage = document.createElement("div");
+  stage.style.cssText = "position: relative; width: 100%; height: 100%;";
+  host.appendChild(stage);
+  const v = window.$3Dmol.createViewer(stage, config);
+  const dispose = () => {
+    try { v.spin(false); } catch { /* already stopped */ }
+    v.divwatcher?.disconnect();
+    stage.remove();
+  };
+  return { v, dispose };
+}
+
 export default function Viewer({ pdbId, smiles, title = "3D structure", className = "", focusResidue, compact = false, modes = false, uniprotId = "", initialMode = "ribbon", onContacts, spin = false }) {
   const ref = useRef(null);
   const sceneRef = useRef(null);
@@ -494,9 +514,8 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
     }
     if (!ref.current || !pdbId) return undefined;
     let dead = false;
-    ref.current.innerHTML = "";
     sceneRef.current = null;
-    const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33" });
+    const { v, dispose } = createIsolatedViewer(ref.current);
     // 3Dmol keeps the clipping slab from the last zoomTo; zooming in with the wheel or a pinch
     // then pushes the whole structure outside it and the canvas goes blank. Widen it at the start of
     // every gesture too: dragging to rotate with the narrow slab left the canvas empty until release.
@@ -564,7 +583,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
       .catch(() => !dead && setMsg("Failed to load structure from PDB."));
     return () => {
       dead = true;
-      try { v.spin(false); } catch { /* viewer already gone */ }
+      dispose();
       spinListeners.forEach(([name, fn]) => host.removeEventListener(name, fn));
       sceneRef.current = null;
       if (observer) observer.disconnect();
