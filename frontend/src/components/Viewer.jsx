@@ -473,7 +473,7 @@ function applyMode(scene, mode, { compact, focusResidue, uniprotId, onContacts }
   };
 }
 
-export default function Viewer({ pdbId, smiles, title = "3D structure", className = "", focusResidue, compact = false, modes = false, uniprotId = "", initialMode = "ribbon", onContacts }) {
+export default function Viewer({ pdbId, smiles, title = "3D structure", className = "", focusResidue, compact = false, modes = false, uniprotId = "", initialMode = "ribbon", onContacts, spin = false }) {
   const ref = useRef(null);
   const sceneRef = useRef(null);
   const viewerStatus = useViewerScript();
@@ -535,12 +535,20 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
         window.requestAnimationFrame(() => {
           v.resize();
           v.render();
+          // Turn slowly on its own; the first touch or drag stops it so the person can rotate by hand.
+          const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+          if (spin && !reduceMotion && !dead) {
+            v.spin("y", 0.6);
+            const stopSpin = () => { if (!dead) v.spin(false); };
+            host.addEventListener("pointerdown", stopSpin, { once: true });
+          }
         });
         setMsg("");
       })
       .catch(() => !dead && setMsg("Failed to load structure from PDB."));
     return () => {
       dead = true;
+      try { v.spin(false); } catch { /* viewer already gone */ }
       sceneRef.current = null;
       if (observer) observer.disconnect();
       gestures.forEach((name) => host.removeEventListener(name, keepInSlab));
@@ -551,7 +559,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
         gl?.getExtension("WEBGL_lose_context")?.loseContext();
       });
     };
-  }, [viewerStatus, pdbId, smiles, focusResidue, compact]);
+  }, [viewerStatus, pdbId, smiles, focusResidue, compact, spin]);
 
   useEffect(() => {
     const scene = sceneRef.current;
