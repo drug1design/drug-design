@@ -498,28 +498,15 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
     sceneRef.current = null;
     const v = window.$3Dmol.createViewer(ref.current, { backgroundColor: "0x0b1a33" });
     // 3Dmol keeps the clipping slab from the last zoomTo; zooming in with the wheel or a pinch
-    // then pushes the whole structure outside it and the canvas goes blank. Widen it after every gesture.
+    // then pushes the whole structure outside it and the canvas goes blank. Widen it at the start of
+    // every gesture too: dragging to rotate with the narrow slab left the canvas empty until release.
     const keepInSlab = () => {
       if (dead) return;
       v.setSlab(-1000, 1000);
       v.render();
     };
     const host = ref.current;
-    // A touchpad scroll or pinch over the viewer zooms it, and without a limit the structure
-    // shrinks to a speck and seems to vanish. On the first touch, when the view is still the
-    // fitted one, allow zooming out to about 2x that distance and no further.
-    let zoomLimited = false;
-    const limitZoomOut = () => {
-      if (zoomLimited || dead || !Number.isFinite(v.CAMERA_Z) || !v.rotationGroup) return;
-      const fitted = v.CAMERA_Z - v.rotationGroup.position.z;
-      if (fitted > 0) {
-        zoomLimited = true;
-        v.setZoomLimits(0, fitted * 2);
-      }
-    };
-    host.addEventListener("wheel", limitZoomOut, { capture: true, passive: true });
-    host.addEventListener("pointerdown", limitZoomOut, { capture: true });
-    const gestures = ["wheel", "pointerup", "touchend"];
+    const gestures = ["pointerdown", "touchstart", "wheel", "pointerup", "touchend"];
     const spinListeners = [];
     gestures.forEach((name) => host.addEventListener(name, keepInSlab, { passive: true }));
     const resizeViewer = () => {
@@ -582,8 +569,6 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
       sceneRef.current = null;
       if (observer) observer.disconnect();
       gestures.forEach((name) => host.removeEventListener(name, keepInSlab));
-      host.removeEventListener("wheel", limitZoomOut, { capture: true });
-      host.removeEventListener("pointerdown", limitZoomOut, { capture: true });
     };
   }, [viewerStatus, pdbId, smiles, focusResidue, compact, spin]);
 
