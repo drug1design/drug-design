@@ -536,7 +536,7 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
         window.requestAnimationFrame(() => {
           v.resize();
           v.render();
-          // spin="always": turn slowly on its own until the first touch or drag, so it can be rotated by hand.
+          // spin="always": keep turning slowly; it pauses only while the mouse is held down to rotate by hand.
           // spin="hover": turn only while the mouse is over it, so a page of many cards stays light.
           const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
           if (!spin || reduceMotion || dead) return;
@@ -546,8 +546,16 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
             spinListeners.push(["pointerenter", startSpin], ["pointerleave", stopSpin], ["pointerdown", stopSpin]);
             spinListeners.forEach(([name, fn]) => host.addEventListener(name, fn));
           } else {
+            // Pause only while the mouse is held (dragging to rotate by hand), then keep turning.
             startSpin();
-            host.addEventListener("pointerdown", stopSpin, { once: true });
+            const holdSpin = () => {
+              stopSpin();
+              // Listen on the window so letting go outside the viewer still restarts it.
+              window.addEventListener("pointerup", startSpin, { once: true });
+              window.addEventListener("pointercancel", startSpin, { once: true });
+            };
+            spinListeners.push(["pointerdown", holdSpin]);
+            spinListeners.forEach(([name, fn]) => host.addEventListener(name, fn));
           }
         });
         setMsg("");
