@@ -26,8 +26,20 @@ export function useNearScreen(ref, { rootMargin = "300px", once = false } = {}) 
   return near;
 }
 
-export default function LazyMount({ className = "", placeholder = null, rootMargin, once = false, children }) {
+/* onOpen runs on a plain click (not a drag that rotates a 3D view, and not a click on a button inside). */
+export default function LazyMount({ className = "", placeholder = null, rootMargin, once = false, onOpen, children }) {
   const ref = useRef(null);
+  const down = useRef(null);
   const near = useNearScreen(ref, { rootMargin, once });
-  return <div ref={ref} className={className}>{near ? children : placeholder}</div>;
+  const handlers = onOpen ? {
+    onPointerDown: (event) => { down.current = { x: event.clientX, y: event.clientY }; },
+    onClick: (event) => {
+      const start = down.current;
+      down.current = null;
+      if (event.target.closest("button, a, input, select")) return;
+      if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5) return;
+      onOpen();
+    },
+  } : {};
+  return <div ref={ref} className={className} {...handlers}>{near ? children : placeholder}</div>;
 }
