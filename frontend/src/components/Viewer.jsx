@@ -544,6 +544,12 @@ export default function Viewer({ pdbId, smiles, title = "3D structure", classNam
       sceneRef.current = null;
       if (observer) observer.disconnect();
       gestures.forEach((name) => host.removeEventListener(name, keepInSlab));
+      // Hand the WebGL context back now instead of waiting for garbage collection: browsers
+      // allow only about 16 live 3D canvases, and long target lists mount and unmount many.
+      host.querySelectorAll("canvas").forEach((canvas) => {
+        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+        gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      });
     };
   }, [viewerStatus, pdbId, smiles, focusResidue, compact]);
 

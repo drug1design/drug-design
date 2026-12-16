@@ -153,7 +153,7 @@ def stats():
 
 def list_compounds(qs):
     q = qget(qs, "q")
-    limit = as_int(qget(qs, "limit"), 25, 1, 100)
+    limit = as_int(qget(qs, "limit"), 25, 1, 300)
     offset = as_int(qget(qs, "offset"), 0, 0)
     where = ""
     params: list = []
@@ -206,7 +206,7 @@ def one_compound(chembl_id: str):
 
 def list_proteins(qs):
     q = qget(qs, "q")
-    limit = as_int(qget(qs, "limit"), 25, 1, 100)
+    limit = as_int(qget(qs, "limit"), 25, 1, 300)
     offset = as_int(qget(qs, "offset"), 0, 0)
     where = ""
     params: list = []

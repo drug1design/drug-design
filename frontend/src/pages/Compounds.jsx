@@ -1,7 +1,7 @@
 /* Compound properties and activity counts from ChEMBL. */
 
 import React, { useEffect, useRef, useState } from "react";
-import { Missing, orMissing, Stats, StatArt } from "../components/ui.jsx";
+import { Missing, orMissing, PageSizeSelect, Stats, StatArt } from "../components/ui.jsx";
 import { IconSearch } from "../components/Icons.jsx";
 import { compoundConformerUrl, compoundStructureUrl, fetchCompounds, fetchStats } from "../api.js";
 import { downloadCsv } from "../lib/utils.js";
@@ -12,7 +12,7 @@ import Molecule3DThumb from "../components/Molecule3DThumb.jsx";
 
 const formatCount = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
 const formatNumber = (value, digits = 1) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "-";
-const PAGE_SIZE = 10;
+const PAGE_SIZES = [10, 50, 100, 200, 300];
 
 function EntryLabel({ id, summary }) {
   return (
@@ -141,6 +141,7 @@ function Compounds() {
   const [searchInput, setSearchInput] = useState("");
   const [query, setQuery] = useState("");
   const [offset, setOffset] = useState(0);
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [statsError, setStatsError] = useState("");
@@ -161,7 +162,7 @@ function Compounds() {
     let active = true;
     setLoading(true);
     setError("");
-    fetchCompounds({ limit: PAGE_SIZE, offset, q: query })
+    fetchCompounds({ limit: pageSize, offset, q: query })
       .then((page) => {
         if (!active) return;
         setCompounds(page?.items || []);
@@ -170,9 +171,9 @@ function Compounds() {
       .catch((err) => { if (active) setError(err.message || "Unable to load compounds."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [offset, query]);
-  const pageNumber = Math.floor(offset / PAGE_SIZE) + 1;
-  const pageCount = Math.ceil((total || 0) / PAGE_SIZE);
+  }, [offset, pageSize, query]);
+  const pageNumber = Math.floor(offset / pageSize) + 1;
+  const pageCount = Math.ceil((total || 0) / pageSize);
   const exportCompounds = () => downloadCsv("chembl-compounds.csv", [
     ["ChEMBL ID", "Name", "IUPAC name", "SMILES", "Molecular weight", "cLogP", "Max phase", "Lipinski violations", "Activity records"],
     ...compounds.map((item) => [
@@ -204,6 +205,7 @@ function Compounds() {
       <section className="dd-card dd-card-flush dd-mt16">
         <div className="dd-card-head" style={{ padding: "18px 20px 12px" }}>
           <span className="dd-card-title">Compounds</span>
+          <PageSizeSelect value={pageSize} options={PAGE_SIZES} disabled={loading} onChange={(size) => { setOffset(0); setPageSize(size); }} />
           <button type="button" className="dd-link" onClick={exportCompounds} disabled={!compounds.length}>Export current page ({formatCount(compounds.length)}) CSV →</button>
         </div>
         {!loading && !error && compounds.length > 0 && (
@@ -238,9 +240,9 @@ function Compounds() {
         <div className="dd-table-foot">
           <span>{loading ? "Loading compounds..." : `Showing ${formatCount(offset + (compounds.length ? 1 : 0))}–${formatCount(offset + compounds.length)} of ${formatCount(total)} · ordered by activity record count`}</span>
           <span className="dd-page-actions">
-            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} disabled={offset === 0 || loading}>Previous</button>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - pageSize))} disabled={offset === 0 || loading}>Previous</button>
             <span>Page {formatCount(pageNumber)} of {formatCount(pageCount)}</span>
-            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(offset + PAGE_SIZE)} disabled={offset + PAGE_SIZE >= (total || 0) || loading}>Next</button>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(offset + pageSize)} disabled={offset + pageSize >= (total || 0) || loading}>Next</button>
           </span>
         </div>
       </section>

@@ -473,7 +473,7 @@ def stats():
 
 
 @app.get("/api/proteins")
-def proteins(q: str | None = None, limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0)):
+def proteins(q: str | None = None, limit: int = Query(25, ge=1, le=300), offset: int = Query(0, ge=0)):
     arguments = []
     where = ""
     if q:
@@ -579,7 +579,7 @@ def target_report(target_id: str, lang: Literal["en", "ar"] = "en"):
 
 
 @app.get("/api/compounds")
-def compounds(q: str | None = None, limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0)):
+def compounds(q: str | None = None, limit: int = Query(25, ge=1, le=300), offset: int = Query(0, ge=0)):
     arguments = []
     where = ""
     if q:

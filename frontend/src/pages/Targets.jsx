@@ -1,13 +1,14 @@
 /* Protein target index and linked PDB structures. */
 
 import React, { useEffect, useRef, useState } from "react";
-import { Bar } from "../components/ui.jsx";
+import { Bar, PageSizeSelect } from "../components/ui.jsx";
+import LazyMount from "../components/LazyMount.jsx";
 import { IconChevron, IconSearch } from "../components/Icons.jsx";
 import Viewer from "../components/Viewer.jsx";
 import { fetchTargets } from "../api.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
-const PAGE_SIZE = 6;
+const PAGE_SIZES = [6, 50, 100, 200, 300];
 
 function Targets() {
   const [targets, setTargets] = useState([]);
@@ -15,6 +16,7 @@ function Targets() {
   const [searchInput, setSearchInput] = useState("");
   const [query, setQuery] = useState("");
   const [offset, setOffset] = useState(0);
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedTarget, setSelectedTarget] = useState(null);
@@ -30,7 +32,7 @@ function Targets() {
     setError("");
     (async () => {
       try {
-        const page = await fetchTargets({ limit: PAGE_SIZE, offset, q: query });
+        const page = await fetchTargets({ limit: pageSize, offset, q: query });
         if (active) {
           setTargets(page?.items || []);
           setTargetCount(page?.total ?? 0);
@@ -39,10 +41,10 @@ function Targets() {
       finally { if (active) setLoading(false); }
     })();
     return () => { active = false; };
-  }, [offset, query]);
+  }, [offset, pageSize, query]);
   const maxActivityCount = Math.max(1, ...targets.map((target) => Number(target.activity_count) || 0));
-  const pageNumber = Math.floor(offset / PAGE_SIZE) + 1;
-  const pageCount = Math.ceil((targetCount || 0) / PAGE_SIZE);
+  const pageNumber = Math.floor(offset / pageSize) + 1;
+  const pageCount = Math.ceil((targetCount || 0) / pageSize);
   return (
     <>
       <header className="dd-card dd-page-head">
@@ -51,7 +53,10 @@ function Targets() {
       </header>
 
       <div className="dd-card dd-toolbar dd-row-between" style={{ marginTop: 16, flexWrap: "wrap", gap: 12 }}>
-        <span className="dd-pill is-on">{count(targetCount)} targets</span>
+        <span className="dd-row-between" style={{ gap: 12, flexWrap: "wrap" }}>
+          <span className="dd-pill is-on">{count(targetCount)} targets</span>
+          <PageSizeSelect value={pageSize} options={PAGE_SIZES} disabled={loading} onChange={(size) => { setOffset(0); setPageSize(size); }} />
+        </span>
         <form className="dd-search-form" onSubmit={(event) => { event.preventDefault(); setOffset(0); setQuery(searchInput.trim()); }}>
           <label className="dd-search">
             <IconSearch />
@@ -67,7 +72,7 @@ function Targets() {
         {!loading && !error && targets.map((t) => (
           <article className="dd-target" key={t.chembl_id}>
             {t.pdb_id
-              ? <Viewer pdbId={t.pdb_id} title={`${t.name || t.chembl_id} protein structure`} compact modes uniprotId={t.uniprot_id || ""} className="dd-target-viewer" />
+              ? <LazyMount className="dd-target-viewer-slot" placeholder={<div className="dd-target-viewer" aria-hidden="true" />}><Viewer pdbId={t.pdb_id} title={`${t.name || t.chembl_id} protein structure`} compact modes uniprotId={t.uniprot_id || ""} className="dd-target-viewer" /></LazyMount>
               : <div className="dd-target-no-structure">No PDB structure available</div>}
             <div className="dd-target-body">
               <div className="dd-target-top">
@@ -96,9 +101,9 @@ function Targets() {
         <div className="dd-card dd-table-foot dd-mt16">
           <span>{targets.length ? `Showing ${count(offset + 1)}–${count(Math.min(offset + targets.length, targetCount || 0))} of ${count(targetCount)}` : `No targets found (${count(targetCount)} total matches)`}</span>
           <span className="dd-page-actions">
-            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} disabled={offset === 0}>Previous</button>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(Math.max(0, offset - pageSize))} disabled={offset === 0}>Previous</button>
             <span>Page {count(pageNumber)} of {count(pageCount)}</span>
-            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(offset + PAGE_SIZE)} disabled={offset + PAGE_SIZE >= (targetCount || 0)}>Next</button>
+            <button type="button" className="dd-btn dd-btn-ghost" onClick={() => setOffset(offset + pageSize)} disabled={offset + pageSize >= (targetCount || 0)}>Next</button>
           </span>
         </div>
       )}

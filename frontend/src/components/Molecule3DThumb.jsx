@@ -1,8 +1,9 @@
 /* Small 3D picture of a compound for tables: the RDKit conformer drawn ball-and-stick by 3Dmol in
    one shared, off-screen viewer and kept as an image. One WebGL context serves the whole table,
    so a page of rows never runs into the browser's limit on live 3D canvases. */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loadViewerScript } from "./Viewer.jsx";
+import { useNearScreen } from "./LazyMount.jsx";
 
 const WIDTH = 240;
 const HEIGHT = 180;
@@ -48,7 +49,12 @@ function renderThumb(url) {
 
 export default function Molecule3DThumb({ url, alt, fallback = null }) {
   const [state, setState] = useState({ src: null, failed: false });
+  // Only rows on or near the screen ask the server for their 3D shape, so a 300-row page
+  // spreads its requests out as the person scrolls instead of sending them all at once.
+  const box = useRef(null);
+  const near = useNearScreen(box, { rootMargin: "400px", once: true });
   useEffect(() => {
+    if (!near) return undefined;
     let active = true;
     setState({ src: null, failed: false });
     renderThumb(url).then(
@@ -56,10 +62,10 @@ export default function Molecule3DThumb({ url, alt, fallback = null }) {
       () => { if (active) setState({ src: null, failed: true }); },
     );
     return () => { active = false; };
-  }, [url]);
+  }, [url, near]);
   if (state.failed) return fallback;
   return (
-    <span className="dd-thumb3d">
+    <span className="dd-thumb3d" ref={box}>
       {state.src ? <img src={state.src} alt={alt} width="120" height="90" /> : <span className="dd-thumb3d-wait" aria-label="Loading 3D shape" />}
       <span className="dd-thumb3d-badge" aria-hidden="true">3D</span>
     </span>

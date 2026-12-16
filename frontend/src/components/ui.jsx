@@ -66,4 +66,14 @@ const Missing = () => (
    nothing at all) becomes <Missing />; real values, including negatives like "-0.3", pass through. */
 const orMissing = (text) => (text === "-" || text === null || text === undefined || text === "" ? <Missing /> : text);
 
-export { Stats, StatArt, Bar, KV, AssayBadge, Missing, orMissing };
+/* "Rows per page" picker for the paginated lists. The first option is the page's own default. */
+const PageSizeSelect = ({ value, options, onChange, label = "Rows per page", disabled = false }) => (
+  <label className="dd-page-size">
+    <span>{label}</span>
+    <select value={value} onChange={(event) => onChange(Number(event.target.value))} disabled={disabled}>
+      {options.map((size) => <option key={size} value={size}>{size}</option>)}
+    </select>
+  </label>
+);
+
+export { Stats, StatArt, Bar, KV, AssayBadge, Missing, orMissing, PageSizeSelect };

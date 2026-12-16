@@ -11,11 +11,11 @@ The running application is defined in `backend/app/main.py`; every route is regi
 | POST | `/api/auth/logout` | None | — | `{status}`; clears session cookie |
 | GET | `/api/account/me` | Session cookie | — | `{id, email}`; 401 if unauthorized |
 | GET | `/api/stats` | None | — | `{proteins, compounds, activities, activities_with_pchembl, assay_types[], standard_types[]}` |
-| GET | `/api/proteins` | `q?`, `limit` (1–100, default 25), `offset` (default 0) | — | `{total, limit, offset, items:[{chembl_id,name,organism,target_type,uniprot_id,pdb_id,fasta,activity_count}]}` |
+| GET | `/api/proteins` | `q?`, `limit` (1–300, default 25), `offset` (default 0) | — | `{total, limit, offset, items:[{chembl_id,name,organism,target_type,uniprot_id,pdb_id,fasta,activity_count}]}` |
 | GET | `/api/proteins/{chembl_id}` | `chembl_id` path | — | Protein fields plus `activity_count` |
 | GET | `/api/proteins/{chembl_id}/top-ligands` | `chembl_id`, `limit` (1–100, default 20) | — | Array of `{chembl_id,name,smiles,pchembl_value,standard_type,standard_value,standard_units,assay_chembl_id,pdb,evidence_confidence}` |
 | GET | `/api/report/target/{target_id}` | `target_id`, `lang` (`en` or `ar`, default `en`) | — | Target report object; 404 if target not found |
-| GET | `/api/compounds` | `q?`, `limit` (1–100, default 25), `offset` (default 0) | — | `{total,limit,offset,items:[compound database fields plus lipinski,tpsa]}` |
+| GET | `/api/compounds` | `q?`, `limit` (1–300, default 25), `offset` (default 0) | — | `{total,limit,offset,items:[compound database fields plus lipinski,tpsa]}` |
 | GET | `/api/compounds/{chembl_id}` | `chembl_id` path | — | Compound database fields plus RDKit descriptors, `lipinski`, `activity_count` |
 | GET | `/api/activities` | `compound?`, `protein?`, `standard_type?`, `q?`, `min_pchembl?`, `limit` (1–100, default 25), `offset` (default 0) | — | `{total,limit,offset,items:[activity fields plus compound/protein fields and evidence_confidence]}` |
 | POST | `/api/predict` | Optional `min_confidence` (`high`,`medium`,`low`), `exclude_single_measurement` | `{input_type, value, top_n?, min_confidence?, exclude_single_measurement?}` | `{results:[{name,chembl_id,smiles,predicted_affinity,dl_probability,ml_probability,prediction_source,vina_score,pdb,uncertainty,evidence_confidence,evidence_label}], model}`. Current source may be historical ChEMBL ranking, as marked in each result. |
