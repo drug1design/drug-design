@@ -1,10 +1,9 @@
 # Runtime dependencies for serving the API only.
 #
-# This is requirements.txt without torch. The API imports torch in exactly one
-# place (tox21_runtime_available in app/main.py), already guarded by
-# try/except ImportError, and only reachable when ENABLE_TOX21 is true. With
-# ENABLE_TOX21 unset or false the served DTI regressor is a scikit-learn
-# RandomForest, so the deployed image does not need a deep-learning stack.
+# This is requirements.txt without torch. Nothing the API serves needs it: the
+# affinity regressor, the activity classifier and the Tox21 assay classifiers
+# are all scikit-learn forests over RDKit features. torch is only needed by the
+# retired exploratory scripts under scripts/.
 #
 # Use requirements.txt for training, evaluation and anything under scripts/.
 fastapi>=0.104.0

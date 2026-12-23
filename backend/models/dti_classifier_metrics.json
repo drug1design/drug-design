@@ -1,0 +1,105 @@
+{
+  "model": "RandomForestClassifier on Morgan fingerprints and hashed protein 3-mers",
+  "model_file": "dti_classifier.joblib",
+  "task": "Classify a compound-target pair as measured-active or measured-inactive.",
+  "positive_rule": "strongest recorded pChEMBL >= 6.0",
+  "negative_rule": "strongest recorded pChEMBL < 5.0 (experimentally measured, not assumed)",
+  "excluded_rule": "pChEMBL in [5.0, 6.0) excluded as ambiguous",
+  "source": "ChEMBL activity records in backend/data/dti.db",
+  "seed": 42,
+  "holdout_fraction": 0.2,
+  "feature_spec": {
+    "compound": "RDKit Morgan fingerprint, radius=2, 2048 bits",
+    "target": "CRC32-hashed protein 3-mer counts, 1024 buckets, L2-normalized, plus normalized log sequence length",
+    "input_width": 3073
+  },
+  "model_parameters": {
+    "n_estimators": 400,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "labelled_pairs": 35271,
+  "ambiguous_pairs_excluded": 8878,
+  "positive_rate": 0.578208726715999,
+  "unique_compounds": 34484,
+  "unique_targets": 120,
+  "serving_model_split": "random",
+  "serving_training_rows": 28216,
+  "splits": {
+    "random": {
+      "description": "held-out measured pairs",
+      "held_out_entities": null,
+      "train_rows": 28216,
+      "test_rows": 7055,
+      "elapsed_seconds": 26.319,
+      "threshold": 0.5,
+      "test_positive_rate": 0.5773210489014883,
+      "majority_class_accuracy": 0.5773210489014883,
+      "roc_auc": 0.9743039627403508,
+      "average_precision": 0.9843427526872003,
+      "accuracy": 0.9335223245924876,
+      "balanced_accuracy": 0.9335778563680965,
+      "precision": 0.9507253626813407,
+      "recall": 0.9332187576724773,
+      "f1": 0.9418907198612315,
+      "brier_score": 0.05209989003600886
+    },
+    "cold_compound": {
+      "description": "held-out compounds; no training pair shares a compound",
+      "held_out_entities": 6897,
+      "train_rows": 28231,
+      "test_rows": 7040,
+      "elapsed_seconds": 24.368,
+      "threshold": 0.5,
+      "test_positive_rate": 0.5772727272727273,
+      "majority_class_accuracy": 0.5772727272727273,
+      "roc_auc": 0.9784216977288122,
+      "average_precision": 0.9871007275929058,
+      "accuracy": 0.9430397727272727,
+      "balanced_accuracy": 0.9442773156379646,
+      "precision": 0.9640233088421586,
+      "recall": 0.93626968503937,
+      "f1": 0.9499438272375483,
+      "brier_score": 0.04614330339877568
+    },
+    "cold_protein": {
+      "description": "held-out targets that have both measured actives and measured inactives",
+      "held_out_entities": 13,
+      "train_rows": 31068,
+      "test_rows": 4203,
+      "elapsed_seconds": 33.751,
+      "threshold": 0.5,
+      "test_positive_rate": 0.9428979300499644,
+      "majority_class_accuracy": 0.9428979300499644,
+      "roc_auc": 0.6289138068803095,
+      "average_precision": 0.9564331286866425,
+      "accuracy": 0.9428979300499644,
+      "balanced_accuracy": 0.5,
+      "precision": 0.9428979300499644,
+      "recall": 1.0,
+      "f1": 0.97060984570169,
+      "brier_score": 0.08106516714881906
+    }
+  },
+  "cold_protein_data_limit": {
+    "minimum_rows": 30,
+    "minimum_minority_share": 0.15,
+    "targets_total": 120,
+    "targets_rankable": 4,
+    "note": "Almost every target in this snapshot is recorded as nearly all active or nearly all inactive, so the cold-protein holdout cannot be balanced and its accuracy only restates the class balance. Read its ROC AUC, not its accuracy. Cold-protein generalization is measured properly on DAVIS by the affinity regressor, not here."
+  },
+  "supersedes": [
+    "dti_metrics.json (Dual-GRU, ROC AUC 0.477 on its own holdout)",
+    "dti_benchmark_metrics.json (hashed character n-gram logistic regression, ROC AUC 0.464)"
+  ],
+  "limitations": [
+    "Negatives are weak measured binders, not verified non-binders at every concentration.",
+    "Cold-protein generalization stays far below the random and cold-compound splits; amino-acid-composition features carry little structural information about an unseen target.",
+    "ChEMBL records are biased towards targets and chemotypes that have been studied.",
+    "Retrospective evaluation only; not prospective or clinical validation."
+  ],
+  "previous_metrics_replaced": true
+}

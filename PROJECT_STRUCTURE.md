@@ -57,7 +57,8 @@ dti-platform/
 │   │   ├── import_chembl_api.py  # Incremental import of selected targets from the ChEMBL API
 │   │   ├── load_chembl.py        # Compatibility wrapper around import_chembl.py
 │   │   ├── select_chembl_targets.py
-│   │   ├── train_dti_deep_learning.py
+│   │   ├── train_dti_classifier.py  # served measured active/inactive classifier
+│   │   ├── train_dti_deep_learning.py  # retired, below chance
 │   │   ├── train_served_davis.py
 │   │   ├── train_tdc_baseline.py
 │   │   ├── train_tox21_model.py
@@ -73,7 +74,8 @@ dti-platform/
 │   ├── models/
 │   │   ├── baseline/             # *_random_forest.joblib, davis_served.joblib, metrics JSON
 │   │   ├── research/             # PyTorch checkpoints per TDC dataset
-│   │   ├── dti_deep_model.pt, dti_ml_baseline.pt, tox21_model.pt
+│   │   ├── dti_classifier.joblib # measured active/inactive classifier
+│   │   ├── tox21_model.joblib    # 12 per-assay forests
 │   │   └── *_metrics.json
 │   │
 │   └── reports/

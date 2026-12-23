@@ -22,7 +22,9 @@ The running application is defined in `backend/app/main.py`; every route is regi
 | POST | `/api/batch-predict` | Optional `min_confidence`, `exclude_single_measurement` | `{compounds:[string], protein?, top_n?, min_confidence?, exclude_single_measurement?}` | `{results:[compound evidence lookup rows], unresolved[], count, model, caveat}` |
 | GET | `/api/baseline/status` | None | — | `{available,datasets}` or unavailable metadata |
 | POST | `/api/baseline/predict` | None | `{dataset: davis\|kiba\|bindingdb_kd, target_sequence, smiles[]}` | `{dataset,affinity_scale,feature_spec,results[]}`; 422/503 on invalid or unavailable model |
-| GET | `/api/model/status` | None | — | Model availability, served/Dual-GRU metrics, chemistry tools, docking and ADMET status |
+| GET | `/api/model/status` | None | — | Model availability, served-model metrics, activity classifier, chemistry tools, docking and ADMET status |
+| GET | `/api/activity/status` | None | — | `{available,type,task,metrics}` for the measured-activity classifier |
+| POST | `/api/activity/classify` | None | `{target_sequence, smiles[]}` | `{task,model,holdout_roc_auc,results[]}` with a per-compound active probability; 422/503 on invalid or unavailable model |
 | GET | `/api/evidence` | None | — | `{dataset,model_card,evidence_confidence,limitations[]}` |
 | GET | `/api/evidence-confidence` | Required `compound_id`, `target_id` | — | IDs plus confidence score/level, measurements, sources, assay types, flags and components |
 | GET | `/api/quality` | None | — | Compound/activity counts, missing-SMILES and pChEMBL rates, duplicate-pair count, assay types and year distribution |
