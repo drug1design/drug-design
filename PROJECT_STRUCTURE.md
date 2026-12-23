@@ -57,6 +57,7 @@ dti-platform/
 │   │   ├── import_chembl_api.py  # Incremental import of selected targets from the ChEMBL API
 │   │   ├── load_chembl.py        # Compatibility wrapper around import_chembl.py
 │   │   ├── select_chembl_targets.py
+│   │   ├── build_activity_dataset.py   # merge + clean ChEMBL, DAVIS, BindingDB_Kd
 │   │   ├── train_dti_classifier.py  # served measured active/inactive classifier
 │   │   ├── train_dti_deep_learning.py  # retired, below chance
 │   │   ├── train_served_davis.py

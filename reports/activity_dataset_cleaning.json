@@ -1,0 +1,46 @@
+{
+  "output": "data/processed/activity_dataset.csv",
+  "sources": {
+    "chembl": "backend/data/dti.db activity records, pChEMBL scale",
+    "davis": "backend/data/tdc/davis.tab, Kd_nM converted to pKd",
+    "bindingdb_kd": "backend/data/tdc/bindingdb_kd.tab, Kd_nM converted to pKd"
+  },
+  "excluded_sources": {
+    "kiba": "KIBA score is a fused rescaled quantity, not a -log10 molar affinity, so it cannot share the pKd thresholds."
+  },
+  "labelling": {
+    "active": "affinity >= 6.0",
+    "inactive": "affinity <= 5.0",
+    "excluded": "5.0 < affinity < 6.0",
+    "censoring_note": "A Kd reported at exactly 10,000 nM is the assays' 'no binding detected' floor and maps to pKd 5.0, so the inactive rule is inclusive at 5.0."
+  },
+  "cleaning": {
+    "records_read": 122195,
+    "bindingdb_kd_rows_read": 52274,
+    "chembl_rows_read": 44149,
+    "davis_rows_read": 25772,
+    "dropped_unscalable_affinity": 2,
+    "duplicate_pair_measurements": 19484,
+    "excluded_ambiguous_band": 15653,
+    "pairs_whose_label_changed_on_merge": 778,
+    "pairs_after_merge": 87056
+  },
+  "dataset": {
+    "rows": 87056,
+    "positives": 39426,
+    "positive_rate": 0.4528809042455431,
+    "unique_compounds": 44163,
+    "unique_targets": 1450,
+    "rows_per_source": {
+      "bindingdb_kd": 40493,
+      "chembl": 35851,
+      "davis": 22801
+    }
+  },
+  "target_census": {
+    "minimum_rows": 30,
+    "minimum_minority_share": 0.15,
+    "targets_total": 1450,
+    "targets_rankable": 332
+  }
+}

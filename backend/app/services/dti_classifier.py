@@ -1,8 +1,9 @@
 """Serve the DTI activity classifier.
 
 The forest is fitted by ``scripts/train_dti_classifier.py`` on compound-target
-pairs whose labels are both experimentally measured: active at pChEMBL >= 6,
-inactive at pChEMBL < 5. It answers "is this pair likely to have been measured
+pairs whose labels are both experimentally measured, drawn from ChEMBL, DAVIS
+and BindingDB_Kd on one -log10 molar affinity scale: active at >= 6, inactive at
+<= 5. It answers "is this pair likely to have been measured
 as active", which is a different question from the affinity regressor's
 "how strong is the binding" and is served alongside it, not instead of it.
 """
@@ -125,9 +126,10 @@ def classify(target_sequence: str, smiles_values: list[str]):
         "inactive_threshold": bundle["inactive_threshold"],
         "holdout_roc_auc": gate_roc_auc(),
         "interpretation": (
-            "Probability that this pair would be recorded as active at "
-            f"pChEMBL >= {bundle['active_threshold']}. Retrospective over ChEMBL records; "
-            "cold-target generalization is weak, see the metrics manifest."
+            "Probability that this pair would be measured as active at an affinity of "
+            f"{bundle['active_threshold']} or stronger on the -log10 molar scale. "
+            "Retrospective over published measurements from ChEMBL, DAVIS and BindingDB; "
+            "per-split holdout results are in the metrics manifest."
         ),
         "results": rows,
     }
