@@ -7,10 +7,16 @@ is a near-complete 68 x 379 compound-target matrix, so every one of its targets
 carries both binders and non-binders, and BindingDB_Kd adds about a thousand
 more targets with a wide affinity spread.
 
-All three sources are reduced to one scale, -log10 molar affinity:
+Every source is reduced to one scale, -log10 molar affinity:
 
 * ChEMBL stores pChEMBL directly.
 * DAVIS and BindingDB_Kd store Kd in nM, so pKd = 9 - log10(Kd).
+* KIBA has no fixed conversion: its score fuses Ki, Kd and IC50 into a rescaled
+  quantity. It is mapped onto the same scale by a least-squares line fitted
+  here, on the pairs it shares with the direct sources, and it only contributes
+  pairs that no direct source measured. The fit, its error and how often it
+  reproduces the direct label are all written to the cleaning report, so the
+  calibration can be judged instead of taken on trust.
 
 Cleaning, in order:
 
@@ -64,12 +70,19 @@ INACTIVE_THRESHOLD = 5.0
 MIN_SEQUENCE_LENGTH = 20
 AA = set("ACDEFGHIKLMNPQRSTVWY")
 
-# KIBA is deliberately absent: its score is a fused, rescaled quantity, not a
-# -log10 molar affinity, so it cannot share these thresholds.
+# Sources whose values are already a -log10 molar affinity, or convert to one
+# by a fixed formula. These are direct measurements.
 TDC_SOURCES = {
     "davis": {"file": "davis.tab", "scale": "Kd_nM"},
     "bindingdb_kd": {"file": "bindingdb_kd.tab", "scale": "Kd_nM"},
 }
+
+# KIBA cannot join them directly: its score fuses Ki, Kd and IC50 into a
+# rescaled quantity with no fixed conversion. It is brought in through a
+# calibration fitted here, on the pairs it shares with the direct sources, and
+# it is only allowed to contribute pairs that no direct source measured.
+KIBA_FILE = "kiba.tab"
+MIN_CALIBRATION_PAIRS = 200
 
 
 def clean_sequence(value) -> str | None:
@@ -146,11 +159,11 @@ def read_tdc(name: str, meta: dict, counters: Counter):
     ]
 
 
-def build(records, counters: Counter):
+def merge_records(records, counters: Counter, best: dict | None = None):
     """Canonicalize, validate and collapse every record into one pair per key."""
     smiles_cache: dict[str, str | None] = {}
     sequence_cache: dict[str, str | None] = {}
-    best: dict[tuple[str, str], dict] = {}
+    best = {} if best is None else best
 
     for source, raw_smiles, raw_sequence, raw_affinity, scale in records:
         raw_smiles = str(raw_smiles).strip().strip('"')
@@ -193,6 +206,11 @@ def build(records, counters: Counter):
                 counters["pairs_whose_label_changed_on_merge"] += 1
             existing["affinity"] = affinity
 
+    return best
+
+
+def to_frame(best: dict, counters: Counter):
+    """Apply the labelling rules and return the dataset."""
     rows = []
     for entry in best.values():
         affinity = entry["affinity"]
@@ -214,6 +232,116 @@ def build(records, counters: Counter):
             }
         )
     return pd.DataFrame(rows)
+
+
+def calibrate_kiba(best: dict, counters: Counter):
+    """Fit KIBA score -> -log10 molar affinity on pairs the direct sources share.
+
+    The fit is least squares over every KIBA pair that a direct source also
+    measured, so the mapping is derived from this repository's own data and can
+    be re-derived by rerunning the script. Nothing here is a hand-written
+    constant. The returned report carries the fit, its error and how well the
+    mapped labels agree with the direct ones, so the calibration can be judged
+    rather than trusted.
+    """
+    path = TDC_DIR / KIBA_FILE
+    if not path.is_file():
+        print(f"skipping KIBA: {path} is absent", flush=True)
+        return [], None
+
+    frame = pd.read_csv(path, sep="\t").drop_duplicates()
+    counters["kiba_rows_read"] = len(frame)
+    smiles_cache: dict[str, str | None] = {}
+    sequence_cache: dict[str, str | None] = {}
+    rows: list[tuple[tuple[str, str], float]] = []
+    for raw_smiles, raw_sequence, raw_score in zip(frame["X1"], frame["X2"], frame["Y"]):
+        raw_smiles = str(raw_smiles).strip().strip('"')
+        raw_sequence = str(raw_sequence).strip().strip('"')
+        if raw_smiles not in smiles_cache:
+            smiles_cache[raw_smiles] = canonical_smiles(raw_smiles)
+        if raw_sequence not in sequence_cache:
+            sequence_cache[raw_sequence] = clean_sequence(raw_sequence)
+        smiles = smiles_cache[raw_smiles]
+        sequence = sequence_cache[raw_sequence]
+        if smiles is None:
+            counters["kiba_dropped_unparsable_smiles"] += 1
+            continue
+        if sequence is None:
+            counters["kiba_dropped_invalid_sequence"] += 1
+            continue
+        try:
+            score = float(raw_score)
+        except (TypeError, ValueError):
+            counters["kiba_dropped_unscalable_score"] += 1
+            continue
+        if not math.isfinite(score):
+            counters["kiba_dropped_unscalable_score"] += 1
+            continue
+        rows.append(((smiles, sequence), score))
+
+    shared = [(score, best[key]["affinity"]) for key, score in rows if key in best]
+    if len(shared) < MIN_CALIBRATION_PAIRS:
+        print(
+            f"skipping KIBA: only {len(shared)} pairs overlap the direct sources, "
+            f"fewer than the {MIN_CALIBRATION_PAIRS} needed to fit a calibration",
+            flush=True,
+        )
+        return [], {
+            "status": "skipped",
+            "reason": "too few shared pairs to fit a calibration",
+            "shared_pairs": len(shared),
+        }
+
+    scores = np.asarray([score for score, _ in shared], dtype=np.float64)
+    direct = np.asarray([affinity for _, affinity in shared], dtype=np.float64)
+    slope, intercept = np.polyfit(scores, direct, 1)
+    mapped = slope * scores + intercept
+    rmse = float(np.sqrt(np.mean((mapped - direct) ** 2)))
+    spearman = float(pd.Series(scores).corr(pd.Series(direct), method="spearman"))
+
+    # How often the mapped score lands on the same label as the direct value,
+    # counting only pairs that both schemes call active or inactive outright.
+    def label_of(values):
+        return np.where(values >= ACTIVE_THRESHOLD, 1, np.where(values <= INACTIVE_THRESHOLD, 0, -1))
+
+    mapped_labels, direct_labels = label_of(mapped), label_of(direct)
+    comparable = (mapped_labels >= 0) & (direct_labels >= 0)
+    agreement = (
+        float((mapped_labels[comparable] == direct_labels[comparable]).mean())
+        if comparable.any()
+        else None
+    )
+
+    contributed = [
+        ("kiba", entry[0][0], entry[0][1], slope * entry[1] + intercept, "pchembl")
+        for entry in rows
+        if entry[0] not in best
+    ]
+    counters["kiba_pairs_already_measured_directly"] = len(rows) - len(contributed)
+    counters["kiba_pairs_contributed"] = len(contributed)
+    report = {
+        "status": "calibrated",
+        "fit": "least-squares line from KIBA score to -log10 molar affinity",
+        "slope": float(slope),
+        "intercept": float(intercept),
+        "shared_pairs_used": len(shared),
+        "rmse_against_direct_measurements": rmse,
+        "spearman_against_direct_measurements": spearman,
+        "label_agreement_with_direct_measurements": agreement,
+        "comparable_pairs_for_agreement": int(comparable.sum()),
+        "precedence": (
+            "KIBA only contributes pairs that no direct source measured; where both exist "
+            "the direct measurement is kept and the KIBA score is used for calibration only."
+        ),
+    }
+    agreement_text = "n/a" if agreement is None else f"{agreement:.4f}"
+    print(
+        f"KIBA calibrated on {len(shared)} shared pairs: "
+        f"affinity = {slope:.4f} * score + {intercept:.4f}, RMSE {rmse:.3f}, "
+        f"label agreement {agreement_text}",
+        flush=True,
+    )
+    return contributed, report
 
 
 def target_census(frame: pd.DataFrame, min_rows=30, min_minority_share=0.15):
@@ -245,7 +373,13 @@ def main() -> None:
         records += read_tdc(name, meta, counters)
     print(f"records read: {len(records)}", flush=True)
 
-    frame = build(records, counters)
+    # Direct measurements first, so the KIBA calibration has something to fit
+    # against and so a calibrated value can never overrule a measured one.
+    best = merge_records(records, counters)
+    kiba_records, kiba_report = calibrate_kiba(best, counters)
+    if kiba_records:
+        merge_records(kiba_records, counters, best)
+    frame = to_frame(best, counters)
     frame = frame.sort_values(["sequence", "smiles"]).reset_index(drop=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(args.output, index=False)
@@ -262,11 +396,12 @@ def main() -> None:
                 name: f"backend/data/tdc/{meta['file']}, {meta['scale']} converted to pKd"
                 for name, meta in TDC_SOURCES.items()
             },
+            "kiba": (
+                f"backend/data/tdc/{KIBA_FILE}, KIBA score mapped onto the -log10 molar scale "
+                "by a calibration fitted on the pairs it shares with the direct sources"
+            ),
         },
-        "excluded_sources": {
-            "kiba": "KIBA score is a fused rescaled quantity, not a -log10 molar affinity, "
-                    "so it cannot share the pKd thresholds."
-        },
+        "kiba_calibration": kiba_report,
         "labelling": {
             "active": f"affinity >= {ACTIVE_THRESHOLD}",
             "inactive": f"affinity <= {INACTIVE_THRESHOLD}",
@@ -293,6 +428,8 @@ def main() -> None:
     }
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if kiba_report:
+        print(json.dumps({"kiba_calibration": kiba_report}, indent=2), flush=True)
     print(json.dumps(report["cleaning"], indent=2), flush=True)
     print(json.dumps(report["dataset"], indent=2), flush=True)
     print(json.dumps(report["target_census"], indent=2), flush=True)

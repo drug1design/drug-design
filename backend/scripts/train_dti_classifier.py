@@ -77,12 +77,12 @@ ACTIVE_THRESHOLD = 6.0
 INACTIVE_THRESHOLD = 5.0
 HOLDOUT_FRACTION = 0.2
 FOREST = {
-    # 87k rows of 3,073 features build very deep trees, so the fitted forest has
-    # to be kept under GitHub's 100 MB file ceiling. Measured on this dataset,
+    # 127k rows of 3,073 features build very deep trees, so the fitted forest
+    # has to be kept under GitHub's 100 MB file ceiling. Measured on this data,
     # raising the leaf floor to 5 costs real accuracy (cold-target ROC AUC
-    # 0.850 -> 0.817) while dropping tree count does not, so the floor stays at
-    # 2 and the count carries the size.
-    "n_estimators": 250,
+    # 0.850 -> 0.817 on the 87k-row version) while dropping the tree count costs
+    # little, so the floor stays at 2 and the count carries the size.
+    "n_estimators": 200,
     "min_samples_leaf": 2,
     "max_features": "sqrt",
     "class_weight": "balanced_subsample",
