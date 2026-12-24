@@ -14,12 +14,17 @@
 The merged activity dataset is a build artifact and is not committed. Rebuild it
 before retraining the activity classifier:
 
-1. `cd backend && python3 scripts/build_activity_dataset.py`
+1. Optional, to widen target coverage beyond the SQLite snapshot:
+   `cd backend && python3 scripts/fetch_chembl_activities.py --max-activities N`
+   Pulls pChEMBL-valued human activities from the ChEMBL API, then resolves each
+   target to a sequence through UniProt. Resumable; roughly 1,000 activity rows
+   per minute. Its output is picked up automatically by the next step.
+2. `cd backend && python3 scripts/build_activity_dataset.py`
    Writes `data/processed/activity_dataset.csv` and `reports/activity_dataset_cleaning.json`.
-2. `python3 scripts/train_dti_classifier.py`
+3. `python3 scripts/train_dti_classifier.py`
    Writes `backend/models/dti_classifier.joblib` and its metrics manifest. Takes
    about 15 minutes on four cores; `--skip-splits` fits the serving model only.
-3. `python3 scripts/train_tox21_model.py` for the ADMET assay forests.
+4. `python3 scripts/train_tox21_model.py` for the ADMET assay forests.
 
 ## Data
 - Preserve data/dti.db and model artifacts before updates.

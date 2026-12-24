@@ -23,5 +23,7 @@
 - PDB structures are used for illustrative visualization only.
 
 ## UniProt
-- Source: https://www.uniprot.org/
-- Verify attribution and reuse terms for target metadata.
+- Source: https://www.uniprot.org/ , API at https://rest.uniprot.org/
+- Used for target metadata and, by `scripts/fetch_chembl_activities.py`, to resolve ChEMBL target ids to amino-acid sequences through UniProt's ChEMBL cross references.
+- UniProtKB data is available under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://www.uniprot.org/help/license
+- Verify attribution and reuse terms before redistribution.

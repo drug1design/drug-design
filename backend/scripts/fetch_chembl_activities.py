@@ -10,15 +10,13 @@ It walks two endpoints:
 * ``activity`` for records that carry a pChEMBL value, which is already the
   -log10 molar scale the dataset uses. This part works: about 1,000 rows every
   30 seconds.
-* ``target`` for the amino-acid sequence of each target the activities name.
-  **This part is currently a dead end.** On ChEMBL_37 the ``target`` resource
-  returns ``target_components`` without a ``sequence`` field, and the endpoint
-  answers in roughly 13 seconds per target even when ids are batched, so a few
-  hundred targets exceed any reasonable run. Until a sequence source is wired
-  in - UniProt by accession is the obvious one - the downloaded activities
-  cannot join ``build_activity_dataset.py``, which keys every pair on the
-  target sequence. The activity pull is kept because it is the slow half and it
-  is resumable.
+* UniProt's search API for the amino-acid sequence of each target the
+  activities name. ChEMBL's own ``target`` resource is not used for this: on
+  ChEMBL_37 it returns ``target_components`` with no ``sequence`` field and
+  answers in roughly 13 seconds per target, so a few hundred targets would take
+  hours and still yield nothing. UniProt indexes ChEMBL target ids as cross
+  references, so one query resolves a batch of them straight to sequences in
+  about a second.
 
 Pagination is by offset and each page of 1,000 records takes several seconds,
 so the pull is bounded by ``--max-activities`` and writes incrementally: an
@@ -79,46 +77,79 @@ def fetch(path: str, params: dict):
     raise RuntimeError(f"ChEMBL request failed after {RETRIES} attempts: {url}: {last_error}")
 
 
-def download_target_sequences(target_ids, output: Path):
-    """Write one amino-acid sequence per target, looked up in batches by id.
+UNIPROT_SEARCH = "https://rest.uniprot.org/uniprotkb/search"
+UNIPROT_BATCH = 25
 
-    Only the targets that the activity pull actually produced are fetched. A
-    full scan of all 18,552 targets would move several hundred megabytes of
-    component metadata for targets the dataset never references.
+
+def fetch_uniprot(query: str, size: int):
+    """GET one UniProt search page, retrying transient failures."""
+    url = f"{UNIPROT_SEARCH}?" + urllib.parse.urlencode(
+        {"query": query, "fields": "accession,xref_chembl,sequence", "format": "json", "size": size}
+    )
+    last_error = None
+    for attempt in range(RETRIES):
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except (
+            urllib.error.URLError,
+            urllib.error.HTTPError,
+            http.client.HTTPException,
+            TimeoutError,
+            ConnectionError,
+            OSError,
+            json.JSONDecodeError,
+        ) as error:
+            last_error = error
+            if attempt == RETRIES - 1:
+                break
+            time.sleep(BACKOFF_SECONDS * (attempt + 1))
+    raise RuntimeError(f"UniProt request failed after {RETRIES} attempts: {url}: {last_error}")
+
+
+def download_target_sequences(target_ids, output: Path):
+    """Resolve ChEMBL target ids to sequences through UniProt cross references.
+
+    One UniProt entry can list several ChEMBL target ids, and one ChEMBL id can
+    match several entries; every pairing found is written, and the merge
+    downstream keys on the sequence itself, so a target reached twice collapses
+    into one entity rather than two.
     """
     output.parent.mkdir(parents=True, exist_ok=True)
     ids = sorted(target_ids)
+    wanted = set(ids)
     written = 0
-    batch_size = 50
+    resolved: set[str] = set()
     with output.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["target_chembl_id", "pref_name", "sequence"])
-        for start in range(0, len(ids), batch_size):
-            batch = ids[start:start + batch_size]
-            payload = fetch(
-                "target",
-                {
-                    "target_chembl_id__in": ",".join(batch),
-                    "limit": batch_size,
-                },
-            )
-            for target in payload.get("targets", []):
-                if target.get("target_type") != "SINGLE PROTEIN":
-                    continue
-                sequence = next(
-                    (
-                        component.get("sequence")
-                        for component in target.get("target_components", [])
-                        if component.get("sequence")
-                    ),
-                    None,
-                )
+        writer.writerow(["target_chembl_id", "uniprot_accession", "sequence"])
+        for start in range(0, len(ids), UNIPROT_BATCH):
+            batch = ids[start:start + UNIPROT_BATCH]
+            query = " OR ".join(f"(xref:chembl-{identifier})" for identifier in batch)
+            payload = fetch_uniprot(query, UNIPROT_BATCH * 4)
+            for entry in payload.get("results", []):
+                sequence = (entry.get("sequence") or {}).get("value")
                 if not sequence:
                     continue
-                writer.writerow([target.get("target_chembl_id"), target.get("pref_name"), sequence])
-                written += 1
+                accession = entry.get("primaryAccession")
+                for reference in entry.get("uniProtKBCrossReferences", []):
+                    if reference.get("database") != "ChEMBL":
+                        continue
+                    identifier = reference.get("id")
+                    if identifier not in wanted:
+                        continue
+                    writer.writerow([identifier, accession, sequence])
+                    resolved.add(identifier)
+                    written += 1
             handle.flush()
-            print(f"targets: {written} sequences from {start + len(batch)} of {len(ids)} ids", flush=True)
+            print(
+                f"targets: {len(resolved)} of {start + len(batch)} ids resolved ({written} rows)",
+                flush=True,
+            )
+    missing = len(wanted - resolved)
+    if missing:
+        print(f"{missing} target ids had no UniProt entry with a sequence", flush=True)
     return written
 
 

@@ -84,6 +84,13 @@ TDC_SOURCES = {
 KIBA_FILE = "kiba.tab"
 MIN_CALIBRATION_PAIRS = 200
 
+# Optional pull from the ChEMBL web API, produced by fetch_chembl_activities.py.
+# The repository's SQLite snapshot holds 120 targets; this widens that without
+# shipping a multi-gigabyte database. Absent files are simply skipped.
+CHEMBL_API_DIR = ROOT / "data" / "chembl_api"
+CHEMBL_API_ACTIVITIES = CHEMBL_API_DIR / "human_activities.csv"
+CHEMBL_API_TARGETS = CHEMBL_API_DIR / "human_targets.csv"
+
 
 def clean_sequence(value) -> str | None:
     """Strip FASTA headers and keep the sequence if it is long enough."""
@@ -141,6 +148,41 @@ def read_chembl(counters: Counter):
     connection.close()
     counters["chembl_rows_read"] = len(rows)
     return [("chembl", row["smiles"], row["fasta"], row["affinity"], "pchembl") for row in rows]
+
+
+def read_chembl_api(counters: Counter):
+    """Join the ChEMBL API activity pull to its UniProt-resolved sequences.
+
+    An activity whose target did not resolve to a sequence is dropped: the model
+    encodes the protein from its sequence, so such a row has no target side. A
+    fair number do not resolve, because ChEMBL lists protein families, complexes
+    and other non-single-protein targets that have no one sequence.
+    """
+    if not CHEMBL_API_ACTIVITIES.is_file() or not CHEMBL_API_TARGETS.is_file():
+        print("skipping the ChEMBL API pull: no downloaded files", flush=True)
+        return []
+    targets = pd.read_csv(CHEMBL_API_TARGETS)
+    activities = pd.read_csv(CHEMBL_API_ACTIVITIES)
+    counters["chembl_api_activity_rows_read"] = len(activities)
+    counters["chembl_api_target_rows_read"] = len(targets)
+    sequence_by_target: dict[str, str] = {}
+    for target_id, sequence in zip(targets["target_chembl_id"], targets["sequence"]):
+        # One ChEMBL id can map to several UniProt entries; keep the longest,
+        # which is the canonical full-length chain rather than a fragment.
+        if target_id not in sequence_by_target or len(str(sequence)) > len(sequence_by_target[target_id]):
+            sequence_by_target[target_id] = str(sequence)
+
+    records = []
+    for target_id, smiles, value in zip(
+        activities["target_chembl_id"], activities["canonical_smiles"], activities["pchembl_value"]
+    ):
+        sequence = sequence_by_target.get(target_id)
+        if sequence is None:
+            counters["chembl_api_dropped_unresolved_target"] += 1
+            continue
+        records.append(("chembl_api", smiles, sequence, value, "pchembl"))
+    counters["chembl_api_rows_usable"] = len(records)
+    return records
 
 
 def read_tdc(name: str, meta: dict, counters: Counter):
@@ -369,6 +411,7 @@ def main() -> None:
 
     counters: Counter = Counter()
     records = read_chembl(counters)
+    records += read_chembl_api(counters)
     for name, meta in TDC_SOURCES.items():
         records += read_tdc(name, meta, counters)
     print(f"records read: {len(records)}", flush=True)
@@ -392,6 +435,10 @@ def main() -> None:
         "output": str(args.output.relative_to(REPO_ROOT)),
         "sources": {
             "chembl": "backend/data/dti.db activity records, pChEMBL scale",
+            "chembl_api": (
+                "backend/data/chembl_api/ pull from the ChEMBL web API, pChEMBL scale, "
+                "target sequences resolved through UniProt cross references"
+            ),
             **{
                 name: f"backend/data/tdc/{meta['file']}, {meta['scale']} converted to pKd"
                 for name, meta in TDC_SOURCES.items()
