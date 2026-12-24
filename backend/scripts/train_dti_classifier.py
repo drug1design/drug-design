@@ -44,7 +44,7 @@ import numpy as np
 import pandas as pd
 from rdkit import Chem, DataStructs, RDLogger
 from rdkit.Chem import rdFingerprintGenerator
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import (
     accuracy_score,
     average_precision_score,
@@ -76,19 +76,26 @@ PROTEIN_FEATURES = 1024
 ACTIVE_THRESHOLD = 6.0
 INACTIVE_THRESHOLD = 5.0
 HOLDOUT_FRACTION = 0.2
-FOREST = {
-    # 139k rows of 3,073 features build very deep trees, so the fitted forest
-    # has to be kept under GitHub's 100 MB file ceiling. Measured on this data,
-    # raising the leaf floor to 5 costs real accuracy (cold-target ROC AUC
-    # 0.850 -> 0.817 on the 87k-row version) while dropping the tree count costs
-    # little, so the floor stays at 2 and the count carries the size. The forest
-    # grows with the dataset, so this count comes down as rows are added.
-    "n_estimators": 160,
-    "min_samples_leaf": 2,
-    "max_features": "sqrt",
-    "class_weight": "balanced_subsample",
+BOOSTER = {
+    # A random forest was the first model tried here and it generalized badly to
+    # targets it had never seen: on a held-out validation cold-target split of
+    # this dataset it reached ROC AUC 0.805, against 0.856 for plain logistic
+    # regression on the same features and 0.888 for this booster. Deep forest
+    # trees key on individual targets, which the cold-target split then takes
+    # away. Wider boosted trees kept helping up to 127 leaves and then flattened
+    # inside the noise of the split (255 leaves measured 0.888, 511 leaves
+    # 0.887), and 255-leaf trees over 3,073 features exhausted the training
+    # machine's memory, so the width stays at 127.
+    # reports/dti_classifier_model_search.md records every configuration tried,
+    # including the ones that lost.
+    "max_iter": 250,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 127,
+    # One histogram per node over 3,073 features costs 24 bytes a bin, so the
+    # default 255 bins ran the training machine out of memory. 64 bins fit, and
+    # cost 0.008 ROC AUC on the validation cold-target split.
+    "max_bins": 64,
     "random_state": SEED,
-    "n_jobs": -1,
 }
 FEATURE_SPEC = {
     "compound": f"RDKit Morgan fingerprint, radius={FP_RADIUS}, {FP_BITS} bits",
@@ -135,10 +142,18 @@ def load_dataset(path: Path):
 
 def build_matrix(frame: pd.DataFrame):
     """Featurize every pair, caching one fingerprint per compound and one
-    profile per target so each distinct entity is encoded once."""
+    profile per target so each distinct entity is encoded once.
+
+    The matrix is preallocated as float32 and filled row by row. Collecting the
+    rows in a list and stacking them afterwards held two copies of a 139k x 3073
+    matrix at once, which exhausted the training machine's memory.
+    """
     fingerprints: dict[str, np.ndarray | None] = {}
     profiles: dict[str, np.ndarray | None] = {}
-    features, labels, compound_keys, protein_keys = [], [], [], []
+    width = FEATURE_SPEC["input_width"]
+    features = np.empty((len(frame), width), dtype=np.float32)
+    labels, compound_keys, protein_keys = [], [], []
+    kept = 0
     for smiles, sequence, label in zip(frame["smiles"], frame["sequence"], frame["label"]):
         if smiles not in fingerprints:
             fingerprints[smiles] = fingerprint(smiles)
@@ -150,12 +165,14 @@ def build_matrix(frame: pd.DataFrame):
         protein = profiles[sequence]
         if compound is None or protein is None:
             continue
-        features.append(np.concatenate((compound.astype(np.float32), protein)))
+        features[kept, : len(compound)] = compound
+        features[kept, len(compound) :] = protein
+        kept += 1
         labels.append(int(label))
         compound_keys.append(smiles)
         protein_keys.append(sequence)
     return (
-        np.stack(features),
+        features[:kept],
         np.asarray(labels, dtype=np.int64),
         np.asarray(compound_keys),
         np.asarray(protein_keys),
@@ -278,7 +295,7 @@ def evaluate(truth: np.ndarray, probabilities: np.ndarray, threshold: float = 0.
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--trees", type=int, default=FOREST["n_estimators"])
+    parser.add_argument("--max-iter", type=int, default=BOOSTER["max_iter"])
     parser.add_argument(
         "--skip-splits",
         action="store_true",
@@ -298,7 +315,7 @@ def main() -> None:
         flush=True,
     )
 
-    parameters = {**FOREST, "n_estimators": args.trees}
+    parameters = {**BOOSTER, "max_iter": args.max_iter}
     split_report = {}
     if not args.skip_splits:
         for name, split in build_splits(labels, compound_ids, protein_ids).items():
@@ -308,7 +325,7 @@ def main() -> None:
                 print(f"{name}: skipped, holdout has a single class", flush=True)
                 continue
             started = time.time()
-            model = RandomForestClassifier(**parameters)
+            model = HistGradientBoostingClassifier(**parameters)
             model.fit(features[train], labels[train])
             probabilities = model.predict_proba(features[test])[:, 1]
             metrics = evaluate(labels[test], probabilities)
@@ -330,7 +347,7 @@ def main() -> None:
     # The serving model is fit on the random split's training rows so that the
     # reported random-split metrics describe the artifact that is shipped.
     serving_split = build_splits(labels, compound_ids, protein_ids)["random"]
-    model = RandomForestClassifier(**parameters)
+    model = HistGradientBoostingClassifier(**parameters)
     model.fit(features[serving_split["train"]], labels[serving_split["train"]])
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(
@@ -350,7 +367,10 @@ def main() -> None:
     )
 
     report = {
-        "model": "RandomForestClassifier on Morgan fingerprints and hashed protein 3-mers",
+        "model": (
+            "HistGradientBoostingClassifier on Morgan fingerprints and hashed "
+            "protein 3-mers"
+        ),
         "model_file": MODEL_PATH.name,
         "task": "Classify a compound-target pair as measured-active or measured-inactive.",
         "positive_rule": f"strongest measured affinity >= {ACTIVE_THRESHOLD} (-log10 molar)",

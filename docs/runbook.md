@@ -23,7 +23,10 @@ before retraining the activity classifier:
    Writes `data/processed/activity_dataset.csv` and `reports/activity_dataset_cleaning.json`.
 3. `python3 scripts/train_dti_classifier.py`
    Writes `backend/models/dti_classifier.joblib` and its metrics manifest. Takes
-   about 15 minutes on four cores; `--skip-splits` fits the serving model only.
+   about 20 minutes on four cores and peaks near 13 GB of memory, so run it with
+   nothing else heavy on the machine; `--skip-splits` fits the serving model only.
+   `reports/dti_classifier_model_search.md` records the configurations that were
+   tried and rejected, so a change to the model should start there.
 4. `python3 scripts/train_tox21_model.py` for the ADMET assay forests.
 
 ## Data
