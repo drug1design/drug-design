@@ -1,0 +1,3318 @@
+{
+ "000DF3DF71556D8C": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "00CBAB6CE354605F": {
+  "accession": "P49336",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Cyclin-dependent kinase 8",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "0143DAC84E0C36A2": {
+  "accession": "C4YL05",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "leucine--tRNA ligase",
+  "organism": "Candida albicans (strain WO-1)",
+  "reviewed": false
+ },
+ "0463CCC5A26078D7": {
+  "accession": "P15056",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Serine/threonine-protein kinase B-raf",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "056FA73CE677C3F6": {
+  "accession": "P34971",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 91.9,
+  "name": "Beta-1 adrenergic receptor",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "057EB50F98798762": {
+  "accession": "P25440",
+  "blasted": true,
+  "coverage": 68.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 83.5,
+  "name": "Bromodomain-containing protein 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "05B0F54918C697EF": {
+  "accession": "P0A8U6",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Met repressor",
+  "organism": "Escherichia coli (strain K12)",
+  "reviewed": true
+ },
+ "06A12473BA0F87C8": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "088B313226786395": {
+  "accession": "P25963",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "NF-kappa-B inhibitor alpha",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "094D4A2F78096724": {
+  "accession": "P35557",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Hexokinase-4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "09EB564E357B33C5": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "0B253CAC1601E5B0": {
+  "accession": "P04585",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Gag-Pol polyprotein",
+  "organism": "Human immunodeficiency virus type 1 group M subtype B (isolate HXB2)",
+  "reviewed": true
+ },
+ "0C29BEEB4BAB39AA": {
+  "accession": "P9WNE1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "F420-dependent glucose-6-phosphate dehydrogenase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "0C823A62922CA0E3": {
+  "accession": "P35354",
+  "blasted": true,
+  "coverage": 98.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Prostaglandin G/H synthase 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "0CA50C58A4A49D93": {
+  "accession": "P27448",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "MAP/microtubule affinity-regulating kinase 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "0D266CA626CC2340": {
+  "accession": "P10447",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.1,
+  "name": "Tyrosine-protein kinase transforming protein Abl",
+  "organism": "Feline sarcoma virus (strain Hardy-Zuckerman 2)",
+  "reviewed": true
+ },
+ "0E9ADB41E6DECDE1": {
+  "accession": "Q07817",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.6,
+  "name": "Bcl-2-like protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "0EA98F09F9AB109F": {
+  "accession": "Q5TCQ9",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.3,
+  "name": "Membrane-associated guanylate kinase, WW and PDZ domain-containing protein 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "0F73C9340E1D2598": {
+  "accession": "O14607",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Histone demethylase UTY",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "0FB62AD6E1340013": {
+  "accession": "P80192",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Mitogen-activated protein kinase kinase kinase 9",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "10579D3A25BDF6F4": {
+  "accession": "Q385E8",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Lanosterol 14-alpha-demethylase",
+  "organism": "Trypanosoma brucei brucei (strain 927/4 GUTat10.1)",
+  "reviewed": false
+ },
+ "107FEEDB09886F92": {
+  "accession": "P34975",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "115F55761D12B782": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "117430C3C1232D97": {
+  "accession": "Q9I4X0",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Multiple virulence factor regulator MvfR",
+  "organism": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+  "reviewed": true
+ },
+ "11D092B06F9487A7": {
+  "accession": "Q9NQV7",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Histone-lysine N-methyltransferase PRDM9",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "13D4D3ECD74351A7": {
+  "accession": "P9WPP9",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Sterol 14alpha-demethylase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "14EE571BEC7EAD2F": {
+  "accession": "O14745",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Na(+)/H(+) exchange regulatory cofactor NHE-RF1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "156E9765D42FE0D1": {
+  "accession": "E9QY26",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Sterol 14-alpha demethylase cyp51B",
+  "organism": "Aspergillus fumigatus (strain ATCC MYA-4609 / CBS 101355 / FGSC A1100 / Af293)",
+  "reviewed": true
+ },
+ "15A282284CD98A2E": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "15DB16A955A6E0E2": {
+  "accession": "O97775",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Androgen receptor",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "160E56C368C67A69": {
+  "accession": "Q9P1W9",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Serine/threonine-protein kinase pim-2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "168F819C678C70AC": {
+  "accession": "Q6PHW0",
+  "blasted": true,
+  "coverage": 99.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Iodotyrosine deiodinase 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "179F11404725DDCB": {
+  "accession": "P36897",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "TGF-beta receptor type-1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "19670E3C4CC29055": {
+  "accession": "P31224",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Multidrug efflux pump subunit AcrB",
+  "organism": "Escherichia coli (strain K12)",
+  "reviewed": true
+ },
+ "197F49061943A8D3": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "19C2731834C4BBC9": {
+  "accession": "P19327",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "5-hydroxytryptamine receptor 1A",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "1A89D5F098CD3EF8": {
+  "accession": "Q6MGA9",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 2",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "1BAD9A58ECA6F1A9": {
+  "accession": "P10721",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Mast/stem cell growth factor receptor Kit",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "1BE113BC5538FAAB": {
+  "accession": "P29320",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Ephrin type-A receptor 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "1CB0CD9AA7B91C45": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 93.8,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "1D20300294185BF2": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "1D2914061D10C6F2": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "1D2E4EAE1D12A9DA": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "1D2E5E99135DB222": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "1D756CA7CCEA4D33": {
+  "accession": "P0AEU0",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Histidine-binding periplasmic protein",
+  "organism": "Escherichia coli (strain K12)",
+  "reviewed": true
+ },
+ "1D916BDAD5A30998": {
+  "accession": "Q746J6",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Cytochrome P450",
+  "organism": "Thermus thermophilus (strain ATCC BAA-163 / DSM 7039 / HB27)",
+  "reviewed": false
+ },
+ "1FB02943A03F92E3": {
+  "accession": "P35354",
+  "blasted": true,
+  "coverage": 98.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Prostaglandin G/H synthase 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "203C09023473CBA9": {
+  "accession": "A5A4K8",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Growth hormone secretagogue receptor type 1",
+  "organism": "Oryctolagus cuniculus",
+  "reviewed": false
+ },
+ "20AB94DABEF962E8": {
+  "accession": "P33950",
+  "blasted": true,
+  "coverage": 99.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 71.1,
+  "name": "Heme-binding protein A",
+  "organism": "Haemophilus influenzae (strain ATCC 51907 / DSM 11121 / KW20 / Rd)",
+  "reviewed": true
+ },
+ "20B6529E6A571ABA": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "20D31EB5D97B7402": {
+  "accession": "P21127",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 97.5,
+  "name": "Cyclin-dependent kinase 11B",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "216E56CEE5CA32FB": {
+  "accession": "P61169",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Dopamine receptor D2",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "2273C92B3315288F": {
+  "accession": "O14607",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Histone demethylase UTY",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "23E58BFD92DB1BA7": {
+  "accession": "Q93NH4",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "(S)-6-hydroxynicotine oxidase",
+  "organism": "Paenarthrobacter nicotinovorans",
+  "reviewed": true
+ },
+ "24282466BB8CA1A6": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "25F05BADA8A2A50C": {
+  "accession": "P04629",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "High affinity nerve growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "270CC4A16EDDD995": {
+  "accession": "Q5IS84",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 96.2,
+  "name": "Mu-type opioid receptor",
+  "organism": "Saimiri boliviensis boliviensis",
+  "reviewed": true
+ },
+ "274427FBE1C94D8C": {
+  "accession": "P04256",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Heterogeneous nuclear ribonucleoprotein A1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "2814D09E6A571AB4": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "286C81D0487618B3": {
+  "accession": "Q16539",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Mitogen-activated protein kinase 14",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "2B26E9F917AC883D": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "2BF41004A4B59DEF": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "2C80D7CB0CF90519": {
+  "accession": "B0BL08",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "dihydrofolate reductase",
+  "organism": "Escherichia coli",
+  "reviewed": false
+ },
+ "2DB5B85C55C4CE2B": {
+  "accession": "Q8K2F0",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 3",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "2DBA06B173E95E4E": {
+  "accession": "Q58F21",
+  "blasted": true,
+  "coverage": 63.9,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 84.0,
+  "name": "Bromodomain testis-specific protein",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "2DD2CF1322667073": {
+  "accession": "P55245",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Macaca mulatta",
+  "reviewed": true
+ },
+ "2EC8B47D09DEE186": {
+  "accession": "P9WPL1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Cytochrome P450 144",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "2EC8DF1C439280E3": {
+  "accession": "A0A0F6B3R8",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Lysine transporter",
+  "organism": "Salmonella typhimurium (strain 14028s / SGSC 2262)",
+  "reviewed": false
+ },
+ "2F36E9F910AB883A": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "2FBB992A1090EAF9": {
+  "accession": "P09382",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Galectin-1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "2FDC615B33856F0A": {
+  "accession": "P33950",
+  "blasted": true,
+  "coverage": 99.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 69.5,
+  "name": "Heme-binding protein A",
+  "organism": "Haemophilus influenzae (strain ATCC 51907 / DSM 11121 / KW20 / Rd)",
+  "reviewed": true
+ },
+ "302B69F482348825": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "304B5B4486AD0A6B": {
+  "accession": "P49759",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Dual specificity protein kinase CLK1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "314CF2247B1DBDFB": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "331E702471EDBA05": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "3453851C17570F45": {
+  "accession": "P03367",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Gag-Pol polyprotein",
+  "organism": "Human immunodeficiency virus type 1 group M subtype B (isolate BRU/LAI)",
+  "reviewed": true
+ },
+ "35A7047E2A0D0D67": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "3606209693D0B5F3": {
+  "accession": "O75676",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Ribosomal protein S6 kinase alpha-4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "361E40D992BA0A9A": {
+  "accession": "Q9KL41",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Heme oxygenase HutZ",
+  "organism": "Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)",
+  "reviewed": true
+ },
+ "361E40D993EB4F8F": {
+  "accession": "Q9KL41",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.9,
+  "name": "Heme oxygenase HutZ",
+  "organism": "Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)",
+  "reviewed": true
+ },
+ "361E40D998302232": {
+  "accession": "Q9KL41",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.9,
+  "name": "Heme oxygenase HutZ",
+  "organism": "Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)",
+  "reviewed": true
+ },
+ "361E40D99A92A818": {
+  "accession": "Q9KL41",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.9,
+  "name": "Heme oxygenase HutZ",
+  "organism": "Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)",
+  "reviewed": true
+ },
+ "3652518D70344425": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "37A461E552F113D2": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "38D4112C2FDBD44C": {
+  "accession": "Q13555",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.6,
+  "name": "Calcium/calmodulin-dependent protein kinase type II subunit gamma",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "38EA98303AC02CCE": {
+  "accession": "P14779",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Bifunctional cytochrome P450/NADPH--P450 reductase",
+  "organism": "Priestia megaterium (strain ATCC 14581 / DSM 32 / CCUG 1817 / JCM 2506 / NBRC 15308 / NCIMB 9376 / NCTC 10342 / NRRL B-14308 / VKM B-512 / Ford 19)",
+  "reviewed": true
+ },
+ "394CE9F3080FE22F": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "39760B2893BD7BDA": {
+  "accession": "Q8VH26",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Muscarinic acetylcholine receptor",
+  "organism": "Cavia porcellus",
+  "reviewed": false
+ },
+ "3986919A18183818": {
+  "accession": "Q5IJ49",
+  "blasted": true,
+  "coverage": 83.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Melanin-concentrating hormone receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "3BB6022381E0BA0B": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "3BE50D68C4A8F18A": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "3C818F88A769213B": {
+  "accession": "Q58F21",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain testis-specific protein",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "3CA06738B4E71092": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "3DA3B8E90FBD6F25": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "3DA807F7EF5A86CB": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "3DA826290FB074F5": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "3DABFD790FB164A5": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "3DAF70F09F2D81BC": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "3DE5CE48830F070F": {
+  "accession": "I6YFP0",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Biotin--[acetyl-CoA-carboxylase] ligase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "3EA30F059885F846": {
+  "accession": "Q00532",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Cyclin-dependent kinase-like 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "403A2731CD40C9F4": {
+  "accession": "P63185",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Tyrosine-protein kinase transforming protein Src",
+  "organism": "Rous sarcoma virus subgroup E (strain Schmidt-Ruppin)",
+  "reviewed": true
+ },
+ "415E6FA5A0C69857": {
+  "accession": "O15151",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Protein Mdm4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "418ED6C1D60655FE": {
+  "accession": "P14779",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Bifunctional cytochrome P450/NADPH--P450 reductase",
+  "organism": "Priestia megaterium (strain ATCC 14581 / DSM 32 / CCUG 1817 / JCM 2506 / NBRC 15308 / NCIMB 9376 / NCTC 10342 / NRRL B-14308 / VKM B-512 / Ford 19)",
+  "reviewed": true
+ },
+ "41E9F470AF58859A": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "4308A9BE04B03B95": {
+  "accession": "G3XCZ8",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Heme oxygenase PigA",
+  "organism": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+  "reviewed": true
+ },
+ "43243D860A4B4E04": {
+  "accession": "O00167",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Protein phosphatase EYA2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "452661F187B486F0": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "4567F4ED2CC1F2F2": {
+  "accession": "P12497",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 96.0,
+  "name": "Gag-Pol polyprotein",
+  "organism": "Human immunodeficiency virus type 1 group M subtype B (isolate NY5)",
+  "reviewed": true
+ },
+ "457BE13BCEC4DECC": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "46E0FE2C4826B644": {
+  "accession": "Q58F21",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain testis-specific protein",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "47671E5385CB3A52": {
+  "accession": "P35228",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Nitric oxide synthase, inducible",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "4861EEEF06F095EC": {
+  "accession": "P18031",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Tyrosine-protein phosphatase non-receptor type 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "49E165262172ADE7": {
+  "accession": "Q05397",
+  "blasted": true,
+  "coverage": 98.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Focal adhesion kinase 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "4B5502021396D11B": {
+  "accession": "P31749",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "RAC-alpha serine/threonine-protein kinase",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "4B9DEFAEFC38EA99": {
+  "accession": "P9WNE1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "F420-dependent glucose-6-phosphate dehydrogenase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "4BCF5059C9A7F3B2": {
+  "accession": "P04618",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Protein Rev",
+  "organism": "Human immunodeficiency virus type 1 group M subtype B (isolate HXB2)",
+  "reviewed": true
+ },
+ "4DAF2BDA13032C3B": {
+  "accession": "Q67863",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.1,
+  "name": "Putative X-Core fused protein",
+  "organism": "Hepatitis B virus genotype C subtype adr (isolate Korea/Kim/1989)",
+  "reviewed": true
+ },
+ "4DD96B00CEDA3E22": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "4DF61CB6DA0CA184": {
+  "accession": "P29317",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Ephrin type-A receptor 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "4E9F4BD8E386DDE9": {
+  "accession": "A0ABN5MP16",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "ABC transporter substrate-binding protein",
+  "organism": "Actinobacillus pleuropneumoniae",
+  "reviewed": false
+ },
+ "4EB4F122BF58EA7F": {
+  "accession": "Q6XEC0",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Beta-lactamase OXA-48",
+  "organism": "Klebsiella pneumoniae",
+  "reviewed": true
+ },
+ "52882A00CEC4DECB": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "5433011D95D0F2CB": {
+  "accession": "Q14004",
+  "blasted": true,
+  "coverage": 96.3,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Cyclin-dependent kinase 13",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "5465AE76B92B6F2C": {
+  "accession": "Q48485",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.7,
+  "name": "UDP-galactopyranose mutase",
+  "organism": "Klebsiella pneumoniae",
+  "reviewed": true
+ },
+ "558E8180CDC6C313": {
+  "accession": "Q9Z2V5",
+  "blasted": true,
+  "coverage": 98.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 62.8,
+  "name": "Protein deacetylase HDAC6",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "55B3A6679B1C4EA2": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "564F7CE0C9167986": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "56C78BEEDEC4DECC": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "56D3E12866C4DECC": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "56D966581B44DECC": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "56D96B00CEC4DECC": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "56D96B00D02430DC": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "56D96B07C9B4AECC": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "58812874DD6C85FA": {
+  "accession": "Q00987",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "E3 ubiquitin-protein ligase Mdm2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "59485C9FA1FF8AE1": {
+  "accession": "P09867",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Heterogeneous nuclear ribonucleoprotein A1",
+  "organism": "Bos taurus",
+  "reviewed": true
+ },
+ "599FF23BB4A735CE": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "5ACD6BF4C0235302": {
+  "accession": "Q9Z2V5",
+  "blasted": true,
+  "coverage": 98.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 62.3,
+  "name": "Protein deacetylase HDAC6",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "5B1EAB6FBE1EF6F1": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "5B7B036AEB63C309": {
+  "accession": "P00523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Proto-oncogene tyrosine-protein kinase Src",
+  "organism": "Gallus gallus",
+  "reviewed": true
+ },
+ "5CB78242295411D9": {
+  "accession": "Q13233",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Mitogen-activated protein kinase kinase kinase 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "5CD938D3565BD01A": {
+  "accession": "Q07002",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Cyclin-dependent kinase 18",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "5EA8DC9CCC2937B3": {
+  "accession": "A0A8I6GM68",
+  "blasted": true,
+  "coverage": 98.9,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 59.7,
+  "name": "Protein deacetylase HDAC6",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "5F3712E750BB8E39": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 93.8,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "5F400B4BBA6FE900": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "604E761BBD217D24": {
+  "accession": "Q9BRL4",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "cyclin-dependent kinase",
+  "organism": "Homo sapiens",
+  "reviewed": false
+ },
+ "60EAFFF4EF83BCC9": {
+  "accession": "P63185",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 93.3,
+  "name": "Tyrosine-protein kinase transforming protein Src",
+  "organism": "Rous sarcoma virus subgroup E (strain Schmidt-Ruppin)",
+  "reviewed": true
+ },
+ "60FE442074C38E94": {
+  "accession": "P22621",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.6,
+  "name": "Apical membrane antigen 1",
+  "organism": "Plasmodium falciparum (isolate FC27 / Papua New Guinea)",
+  "reviewed": true
+ },
+ "6103BB8FFD499E42": {
+  "accession": "Q8K2F0",
+  "blasted": true,
+  "coverage": 53.4,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.4,
+  "name": "Bromodomain-containing protein 3",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "65152C9A639A6986": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "6675E262F627D08B": {
+  "accession": "Q22993",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Phosphoethanolamine N-methyltransferase 2",
+  "organism": "Caenorhabditis elegans",
+  "reviewed": true
+ },
+ "675D9AE9BA01A94B": {
+  "accession": "P03372",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Estrogen receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "6AD8F163B551F1E4": {
+  "accession": "P02774",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.6,
+  "name": "Vitamin D-binding protein",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "6B92FF852FF98CB4": {
+  "accession": "Q9Y468",
+  "blasted": true,
+  "coverage": 91.5,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.6,
+  "name": "Lethal(3)malignant brain tumor-like protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "6CB12FAE840A683E": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "6D0048673483EA11": {
+  "accession": "P51449",
+  "blasted": true,
+  "coverage": 99.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Nuclear receptor ROR-gamma",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "6DE397F9A25DF686": {
+  "accession": "Q9HV14",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "N-acetyltransferase domain-containing protein",
+  "organism": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+  "reviewed": false
+ },
+ "6E002018BD35DAD3": {
+  "accession": "P23253",
+  "blasted": true,
+  "coverage": 92.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 89.4,
+  "name": "Sialidase",
+  "organism": "Trypanosoma cruzi",
+  "reviewed": true
+ },
+ "6F1A25062BE61727": {
+  "accession": "P00746",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Complement factor D",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7078CE712FEE2EB6": {
+  "accession": "A2TEF2",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Putative lanosterol 14-alpha-demethylase",
+  "organism": "Leishmania infantum",
+  "reviewed": false
+ },
+ "707BBA5D4293B02C": {
+  "accession": "Q8TF76",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Serine/threonine-protein kinase haspin",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "70FE30EEDEAAB774": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "710FE095955352D9": {
+  "accession": "O15530",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "3-phosphoinositide-dependent protein kinase 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "713C9C6E8A8BF058": {
+  "accession": "O95372",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.6,
+  "name": "Acyl-protein thioesterase 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "714FBC786D51C616": {
+  "accession": "P55245",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Macaca mulatta",
+  "reviewed": true
+ },
+ "71BA432E841904B3": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "74FF30F3E13CBBD7": {
+  "accession": "Q23552",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Phosphoethanolamine N-methyltransferase 1",
+  "organism": "Caenorhabditis elegans",
+  "reviewed": true
+ },
+ "758E0E3B9654AAC5": {
+  "accession": "Q8TD08",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Mitogen-activated protein kinase 15",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "766DC330465D86BB": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7674A66F647BE37E": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "77E9BD2AE6A5C575": {
+  "accession": "P35354",
+  "blasted": true,
+  "coverage": 98.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Prostaglandin G/H synthase 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "78F56FED6FE1835C": {
+  "accession": "P0AES8",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "DNA gyrase subunit B",
+  "organism": "Shigella flexneri",
+  "reviewed": true
+ },
+ "7A62E4284AB9EE95": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7A83E8FA2A8B6130": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7AC7EE9D39D8AB89": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "7B873AC54C7180C2": {
+  "accession": "P51449",
+  "blasted": true,
+  "coverage": 98.2,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.0,
+  "name": "Nuclear receptor ROR-gamma",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7C43390AA5CB1F62": {
+  "accession": "P79074",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "endo-polygalacturonase",
+  "organism": "Chondrostereum purpureum",
+  "reviewed": false
+ },
+ "7C795105A9B9DCA6": {
+  "accession": "P34152",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 96.4,
+  "name": "Focal adhesion kinase 1",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "7CE628D4DF172206": {
+  "accession": "Q9Y2K2",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Serine/threonine-protein kinase SIK3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7DCAC196C5ADFA19": {
+  "accession": "Q9UGL1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Lysine-specific demethylase 5B",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7DFA2A8B61301BF1": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7E79C8BA3D241325": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7F62621E995AE0CE": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7F626C28423960CE": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "7FEEA8BAFE951BA2": {
+  "accession": "Q93NH4",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "(S)-6-hydroxynicotine oxidase",
+  "organism": "Paenarthrobacter nicotinovorans",
+  "reviewed": true
+ },
+ "82A2B43D12C10561": {
+  "accession": "P00918",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.6,
+  "name": "Carbonic anhydrase 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "833D1C6A7DCFFDC1": {
+  "accession": "O14607",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Histone demethylase UTY",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "833DF69E7372B8F5": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "8467A66A35E95E2F": {
+  "accession": "P26637",
+  "blasted": true,
+  "coverage": 99.9,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 64.9,
+  "name": "Leucine--tRNA ligase, cytoplasmic",
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "reviewed": true
+ },
+ "84E0B334A6AEDDBF": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "868D538516491D47": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "86B7BF51A15F6154": {
+  "accession": "P10721",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Mast/stem cell growth factor receptor Kit",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "872EFE11E6CDCF56": {
+  "accession": "Q02763",
+  "blasted": true,
+  "coverage": 97.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Angiopoietin-1 receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "88F39CCB61301D47": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "88FA257B9E301D47": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "88FA2A8B61301D47": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "88FA2A8B6136ABF7": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "88FA2A8B6FEB9D47": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "88FA2A9590DF1D47": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "8925F4484174303A": {
+  "accession": "Q6Q253",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "5-hydroxytryptamine receptor 4",
+  "organism": "Sus scrofa",
+  "reviewed": false
+ },
+ "8A06BDC4732DED0B": {
+  "accession": "Q9UQ88",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Cyclin-dependent kinase 11A",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "8AB338965D464F47": {
+  "accession": "Q9NAV7",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Dehaloperoxidase B",
+  "organism": "Amphitrite ornata",
+  "reviewed": false
+ },
+ "8B2566D12FE1C301": {
+  "accession": "Q15059",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "8CD84FBB25B90D84": {
+  "accession": "P55245",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Macaca mulatta",
+  "reviewed": true
+ },
+ "8E623C113E7CE793": {
+  "accession": "P14340",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 97.9,
+  "name": "Genome polyprotein",
+  "organism": "Dengue virus type 2 (strain Thailand/NGS-C/1944)",
+  "reviewed": true
+ },
+ "8F211428EA8BBE23": {
+  "accession": "Q0SFK6",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "3-hydroxybenzoate 6-hydroxylase",
+  "organism": "Rhodococcus jostii (strain RHA1)",
+  "reviewed": true
+ },
+ "8F2D2111EFB78B1A": {
+  "accession": "Q0SFK6",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "3-hydroxybenzoate 6-hydroxylase",
+  "organism": "Rhodococcus jostii (strain RHA1)",
+  "reviewed": true
+ },
+ "8FAE6C2482F0164B": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9026D551628CEB16": {
+  "accession": "O52376",
+  "blasted": true,
+  "coverage": 99.4,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 42.3,
+  "name": "Thiol:disulfide interchange protein DsbA",
+  "organism": "Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)",
+  "reviewed": true
+ },
+ "9041898B61229FD7": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "92FD61711883E857": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "9419087181E06706": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "948E297ADEC39012": {
+  "accession": "P05696",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Protein kinase C alpha type",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "964ABFBC7EB63FCA": {
+  "accession": "P23253",
+  "blasted": true,
+  "coverage": 92.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 89.4,
+  "name": "Sialidase",
+  "organism": "Trypanosoma cruzi",
+  "reviewed": true
+ },
+ "97F072CFA4395430": {
+  "accession": "A0ACT4QDV0",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "TspO/MBR family protein",
+  "organism": "Tolypothrix sp. PCC 7601",
+  "reviewed": false
+ },
+ "97FBD35F46805418": {
+  "accession": "P9WNE1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "F420-dependent glucose-6-phosphate dehydrogenase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "99235793B953BF37": {
+  "accession": "P29475",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Nitric oxide synthase 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9A11673DAF5B8937": {
+  "accession": "P98170",
+  "blasted": true,
+  "coverage": 99.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "E3 ubiquitin-protein ligase XIAP",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9A94541F0A855733": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9AE10C04358E0699": {
+  "accession": "P19525",
+  "blasted": true,
+  "coverage": 99.8,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Interferon-induced, double-stranded RNA-activated protein kinase",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9B8E5667E569214F": {
+  "accession": "F4KU78",
+  "blasted": true,
+  "coverage": 97.4,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Iodotyrosine deiodinase",
+  "organism": "Haliscomenobacter hydrossis (strain ATCC 27775 / DSM 1100 / LMG 10767 / O)",
+  "reviewed": true
+ },
+ "9C797BD6B52B6057": {
+  "accession": "P20917",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Myelin-associated glycoprotein",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "9DA220DD9DF7E593": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9DA36588C8A0E593": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9DA6E85262025093": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "9E58FBF2798AF9BD": {
+  "accession": "P9WNE1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "F420-dependent glucose-6-phosphate dehydrogenase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "A036F0B3DE456038": {
+  "accession": "Q13363",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "C-terminal-binding protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "A25059725E3A60B3": {
+  "accession": "P9WNE1",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "F420-dependent glucose-6-phosphate dehydrogenase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "A29C6B00CEC4C5D6": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 94.1,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "A2A124639D0660D9": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "A305334167233FCF": {
+  "accession": "P07451",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Carbonic anhydrase 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "A3C896B616EAFB13": {
+  "accession": "Q9UBN7",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Protein deacetylase HDAC6",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "A8781D6F86FDC52E": {
+  "accession": "P29320",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Ephrin type-A receptor 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "A89412C23FFD19A7": {
+  "accession": "P00921",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Carbonic anhydrase 2",
+  "organism": "Bos taurus",
+  "reviewed": true
+ },
+ "A96008EC056CAD1C": {
+  "accession": "P29375",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Lysine-specific demethylase 5A",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "A98C3DFD6129680B": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "A9B9EC284CE2E43D": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "ABD54C6F7D675C0A": {
+  "accession": "P00523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Proto-oncogene tyrosine-protein kinase Src",
+  "organism": "Gallus gallus",
+  "reviewed": true
+ },
+ "AC6E747FEB09F3E5": {
+  "accession": "P78527",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "DNA-dependent protein kinase catalytic subunit",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "ACC8A6900FB3BB16": {
+  "accession": "Q6MGA9",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 2",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "ACEB54F50658A69B": {
+  "accession": "Q81VW8",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Dihydropteroate synthase",
+  "organism": "Bacillus anthracis",
+  "reviewed": false
+ },
+ "AF0C3759F80C3135": {
+  "accession": "P15823",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Alpha-1B adrenergic receptor",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "B05FB05EDE07527D": {
+  "accession": "P10447",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.1,
+  "name": "Tyrosine-protein kinase transforming protein Abl",
+  "organism": "Feline sarcoma virus (strain Hardy-Zuckerman 2)",
+  "reviewed": true
+ },
+ "B0E06EAE7607F3E6": {
+  "accession": "P07900",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Heat shock protein HSP 90-alpha",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "B17F95196AA14E08": {
+  "accession": "Q9Y4K4",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Mitogen-activated protein kinase kinase kinase kinase 5",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "B2B1DC24B05160F7": {
+  "accession": "Q13363",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "C-terminal-binding protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "B3D671EA9542A57B": {
+  "accession": "P9WPP9",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Sterol 14alpha-demethylase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "B6A0867B8318D75D": {
+  "accession": "P26664",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 97.6,
+  "name": "Genome polyprotein",
+  "organism": "Hepatitis C virus genotype 1a (isolate 1)",
+  "reviewed": true
+ },
+ "B6FF2E09269A02AF": {
+  "accession": "P21917",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 87.4,
+  "name": "Dopamine receptor D4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "B7AB5B233CE710F5": {
+  "accession": "Q9UBN7",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Protein deacetylase HDAC6",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "B99070495C458DCD": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "BA7F83ABA4C7752A": {
+  "accession": "P26637",
+  "blasted": true,
+  "coverage": 99.9,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 64.9,
+  "name": "Leucine--tRNA ligase, cytoplasmic",
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "reviewed": true
+ },
+ "BA95561011D910EB": {
+  "accession": "Q9UBN7",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Protein deacetylase HDAC6",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "BB5E57C2C855D931": {
+  "accession": "P55245",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Macaca mulatta",
+  "reviewed": true
+ },
+ "BBA163CFC7CE29C2": {
+  "accession": "P10721",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Mast/stem cell growth factor receptor Kit",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "BC4CF22473FE3433": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "BC604F3BE6A57743": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.9,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "BEA210E5959BE0B0": {
+  "accession": "Q3ULW8",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.1,
+  "name": "Protein mono-ADP-ribosyltransferase PARP3",
+  "organism": "Mus musculus",
+  "reviewed": true
+ },
+ "BF3192CFF36023D3": {
+  "accession": "P0A6R0",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Beta-ketoacyl-[acyl-carrier-protein] synthase III",
+  "organism": "Escherichia coli (strain K12)",
+  "reviewed": true
+ },
+ "BF728C3D88722029": {
+  "accession": "Q9Y6F1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Protein mono-ADP-ribosyltransferase PARP3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C029E335316A60DD": {
+  "accession": "Q2G0Q5",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine diphosphokinase",
+  "organism": "Staphylococcus aureus (strain NCTC 8325 / PS 47)",
+  "reviewed": false
+ },
+ "C04C471593EA7003": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C04EDE71DFE07DCD": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C07CEE9A4F7A6804": {
+  "accession": "P21127",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Cyclin-dependent kinase 11B",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C08B5F69C9F451E1": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C0FE7D1195AEF106": {
+  "accession": "Q07002",
+  "blasted": true,
+  "coverage": 98.9,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cyclin-dependent kinase 18",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C14714503BCB8169": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 93.8,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "C43583E3BFD07614": {
+  "accession": "Q93NH4",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "(S)-6-hydroxynicotine oxidase",
+  "organism": "Paenarthrobacter nicotinovorans",
+  "reviewed": true
+ },
+ "C45DC972CBF36ACD": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C4A7F565BC88372F": {
+  "accession": "Q16620",
+  "blasted": true,
+  "coverage": 97.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "BDNF/NT-3 growth factors receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C52E490C351503FF": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "C58C436A901C04E0": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "C6104F7A7A9278E0": {
+  "accession": "Q01469",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 98.5,
+  "name": "Fatty acid-binding protein 5",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C9836409D9057F27": {
+  "accession": "P06276",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Cholinesterase",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "C9DA2F094E284AE5": {
+  "accession": "P14779",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Bifunctional cytochrome P450/NADPH--P450 reductase",
+  "organism": "Priestia megaterium (strain ATCC 14581 / DSM 32 / CCUG 1817 / JCM 2506 / NBRC 15308 / NCIMB 9376 / NCTC 10342 / NRRL B-14308 / VKM B-512 / Ford 19)",
+  "reviewed": true
+ },
+ "C9EA2B8B7D40012B": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "CA20C3E053E80635": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "CC823A8926BEE9C7": {
+  "accession": "P35354",
+  "blasted": true,
+  "coverage": 98.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Prostaglandin G/H synthase 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "CCD0CC1621FFAE9C": {
+  "accession": "Q9UGI6",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Small conductance calcium-activated potassium channel protein 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "CDA6EAAFD4D93948": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D02159E2BEDBE7B9": {
+  "accession": "O60678",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Protein arginine N-methyltransferase 3",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D18AC1EE969E94E0": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "D198437E841C04E0": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "D19C576E800814E0": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "D29340A1575A2358": {
+  "accession": "P08191",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Type 1 fimbrin D-mannose specific adhesin",
+  "organism": "Escherichia coli (strain K12)",
+  "reviewed": true
+ },
+ "D2A45E1579D2C951": {
+  "accession": "P62344",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Calcium-dependent protein kinase 1",
+  "organism": "Plasmodium falciparum (isolate 3D7)",
+  "reviewed": true
+ },
+ "D342A7B94F1E882F": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D35326F198D97BAA": {
+  "accession": "Q969R2",
+  "blasted": true,
+  "coverage": 78.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Oxysterol-binding protein 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D39C247E243F87CD": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D59C437A801C04E0": {
+  "accession": "P0A523",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.3,
+  "name": "Probable ATP-dependent Clp protease ATP-binding subunit",
+  "organism": "Mycobacterium bovis (strain ATCC BAA-935 / AF2122/97)",
+  "reviewed": true
+ },
+ "D5A1247E2A0F87CD": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D69774BC432A2977": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 51.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.2,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D69ED4652410B054": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "D85821AC59275F1F": {
+  "accession": "Q07820",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Induced myeloid leukemia cell differentiation protein Mcl-1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D861AC382098A7CB": {
+  "accession": "P63185",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 93.3,
+  "name": "Tyrosine-protein kinase transforming protein Src",
+  "organism": "Rous sarcoma virus subgroup E (strain Schmidt-Ruppin)",
+  "reviewed": true
+ },
+ "D8A3C1DF3944D712": {
+  "accession": "P00533",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.9,
+  "name": "Epidermal growth factor receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D9E2E9FE65194F4F": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "D9EED1BBB582EABA": {
+  "accession": "Q9BWU1",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Cyclin-dependent kinase 19",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "DA04354AC14CAC20": {
+  "accession": "Q01827",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Synaptic vesicular amine transporter",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "DC3E65C51E145C7B": {
+  "accession": "Q2FV99",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Sortase A",
+  "organism": "Staphylococcus aureus (strain NCTC 8325 / PS 47)",
+  "reviewed": true
+ },
+ "DC642462DEEDB7A4": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "DC823F1FE1A29800": {
+  "accession": "P35354",
+  "blasted": true,
+  "coverage": 98.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Prostaglandin G/H synthase 2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "DC8D238421CE0C33": {
+  "accession": "Q13363",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "C-terminal-binding protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "DD1D4DEDD2509506": {
+  "accession": "E9QYP0",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "L-ornithine N(5)-monooxygenase",
+  "organism": "Aspergillus fumigatus (strain ATCC MYA-4609 / CBS 101355 / FGSC A1100 / Af293)",
+  "reviewed": true
+ },
+ "E421E90AFA6AB396": {
+  "accession": "Q2YS77",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Coproheme decarboxylase",
+  "organism": "Staphylococcus aureus (strain bovine RF122 / ET3-1)",
+  "reviewed": true
+ },
+ "E46D9A7CE9218ECB": {
+  "accession": "P23253",
+  "blasted": true,
+  "coverage": 92.7,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 89.6,
+  "name": "Sialidase",
+  "organism": "Trypanosoma cruzi",
+  "reviewed": true
+ },
+ "E59A66AFE17B646C": {
+  "accession": "P20272",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "E5A6E9EF99349EB3": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "E5AE1F7F77B2F8D3": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "E605E9F91D361837": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "E82E49020812ABF9": {
+  "accession": "Q5IS73",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "Cannabinoid receptor 1",
+  "organism": "Pan troglodytes",
+  "reviewed": true
+ },
+ "EA3730DD89F2247A": {
+  "accession": "P63086",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Mitogen-activated protein kinase 1",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "EA394102AE20C893": {
+  "accession": "P63185",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 97.1,
+  "name": "Tyrosine-protein kinase transforming protein Src",
+  "organism": "Rous sarcoma virus subgroup E (strain Schmidt-Ruppin)",
+  "reviewed": true
+ },
+ "EABE209C288BBCA8": {
+  "accession": "P9WNE1",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "F420-dependent glucose-6-phosphate dehydrogenase",
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "reviewed": true
+ },
+ "EAC1D680A285603F": {
+  "accession": "Q13363",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "C-terminal-binding protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "ED226C284236AFF2": {
+  "accession": "P54764",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.4,
+  "name": "Ephrin type-A receptor 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "EDA369F90FB730C6": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "EEB0D2EEA6FE85E1": {
+  "accession": "Q76270",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Env polyprotein",
+  "organism": "Human immunodeficiency virus type 1",
+  "reviewed": false
+ },
+ "EF821B5349711BC3": {
+  "accession": "P04049",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "RAF proto-oncogene serine/threonine-protein kinase",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "EFC7D40E8A287886": {
+  "accession": "P35568",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Insulin receptor substrate 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F04040BCC3A3FEB1": {
+  "accession": "Q01469",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 97.8,
+  "name": "Fatty acid-binding protein 5",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F04302A539CEFB3C": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 93.8,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "F05C6B7355BE8945": {
+  "accession": "P00519",
+  "blasted": true,
+  "coverage": 94.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Tyrosine-protein kinase ABL1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F071DD3C83805036": {
+  "accession": "Q13363",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "C-terminal-binding protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F11CA20BB129A15D": {
+  "accession": "O14745",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Na(+)/H(+) exchange regulatory cofactor NHE-RF1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F1708BD65642861E": {
+  "accession": "Q13363",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.8,
+  "name": "C-terminal-binding protein 1",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F37CE163876BC983": {
+  "accession": "Q00987",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "E3 ubiquitin-protein ligase Mdm2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F44E2BB8126C85F8": {
+  "accession": "Q00987",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "E3 ubiquitin-protein ligase Mdm2",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "F578BD1F64C61D50": {
+  "accession": "P33533",
+  "coverage": 100.0,
+  "how": "exact sequence match",
+  "identity": 100.0,
+  "name": "Delta-type opioid receptor",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "F61DBDB25A1F2373": {
+  "accession": "P08483",
+  "blasted": true,
+  "coverage": 71.1,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 93.8,
+  "name": "Muscarinic acetylcholine receptor M3",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "F83DFF3DE07BF533": {
+  "accession": "P02591",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Troponin C, slow skeletal and cardiac muscles",
+  "organism": "Oryctolagus cuniculus",
+  "reviewed": true
+ },
+ "FBDEE9F919220833": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "FDA1303220855FA9": {
+  "accession": "Q0SFK6",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "3-hydroxybenzoate 6-hydroxylase",
+  "organism": "Rhodococcus jostii (strain RHA1)",
+  "reviewed": true
+ },
+ "FE7ADC99371B37BB": {
+  "accession": "A0A8I6GM68",
+  "blasted": true,
+  "coverage": 98.9,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 60.0,
+  "name": "Protein deacetylase HDAC6",
+  "organism": "Rattus norvegicus",
+  "reviewed": true
+ },
+ "FEA6E9EB8D249AA7": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "FF040EE016B37F87": {
+  "accession": "O60885",
+  "blasted": true,
+  "coverage": 99.6,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 100.0,
+  "name": "Bromodomain-containing protein 4",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ },
+ "FFEFC84FD4D93D3E": {
+  "accession": "P41145",
+  "blasted": true,
+  "coverage": 100.0,
+  "how": "BLAST against UniProtKB/Swiss-Prot",
+  "identity": 99.7,
+  "name": "Kappa-type opioid receptor",
+  "organism": "Homo sapiens",
+  "reviewed": true
+ }
+}
