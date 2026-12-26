@@ -35,9 +35,6 @@ data/*.db
 backend/data/chembl_target_selection_checkpoint.json
 backend/data/chembl_import_checkpoint.json
 
-# Repacked models, written by backend/scripts/compact_baseline_models.py
-backend/models/baseline/compact/
-
 # Environment
 .env
 .env.local

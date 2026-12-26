@@ -22,7 +22,7 @@ from slowapi.middleware import SlowAPIMiddleware
 from slowapi.util import get_remote_address
 
 from app.config import settings
-from app.db import ensure_compound_columns
+from app.db import DB_PATH, ensure_compound_columns
 from app.core.security import DUMMY_PASSWORD_HASH, get_password_hash, verify_password
 from app.services.evidence_confidence import (
     CONFIDENCE_CONFIG,
@@ -38,7 +38,6 @@ from app.services.chemistry import (
 from app.services.target_reporting import build_target_report
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "data" / "dti.db"
 APP_VERSION = "1.0.0"
 _EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 logger = logging.getLogger("dti")

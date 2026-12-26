@@ -120,7 +120,8 @@ def _domain_thresholds(bundle, persist=True):
 
 
 def _bundle_filename(dataset: str) -> str:
-    if dataset == "davis" and (MODEL_DIR / "davis_served.joblib").is_file():
+    served = (MODEL_DIR / "davis_served.joblib", MODEL_DIR / "compact" / "davis_served.npz")
+    if dataset == "davis" and any(path.is_file() for path in served):
         return "davis_served.joblib"
     return f"{dataset}_random_forest.joblib"
 
@@ -138,15 +139,18 @@ def load_bundle(dataset: str):
     if dataset not in {"davis", "kiba", "bindingdb_kd"}:
         raise ValueError("Unknown baseline dataset.")
     path = _bundle_path(dataset)
+    bundle = compact_forest.load_bundle(path, _compact_path(dataset))
+    if bundle is not None:
+        return bundle
     if not path.is_file():
         raise FileNotFoundError(f"No trained baseline is available for {dataset}.")
-    return compact_forest.load_bundle(path, _compact_path(dataset)) or _load_joblib_bundle(dataset)
+    return _load_joblib_bundle(dataset)
 
 
-def _load_joblib_bundle(dataset: str):
+def _load_joblib_bundle(dataset: str, persist_thresholds=True):
     bundle = joblib.load(_bundle_path(dataset))
     if not bundle.get("domain_thresholds"):
-        _domain_thresholds(bundle)
+        _domain_thresholds(bundle, persist=persist_thresholds)
     return bundle
 
 
