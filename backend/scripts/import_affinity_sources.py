@@ -64,6 +64,12 @@ TDC_DIR = ROOT / "data" / "tdc"
 NAME_CACHE = ROOT / "data" / "uniprot_target_names.json"
 
 MIN_SEQUENCE_LENGTH = 20
+# A dissociation constant below 1 pM is past what a binding assay can resolve,
+# and BindingDB carries a handful of rows at 1e-6 nM that are a unit or
+# transcription slip at the source rather than a measurement. They are dropped
+# and counted: left in, those twelve rows sort above every real measurement on a
+# page ranked by affinity.
+MIN_MEASURABLE_KD_NM = 0.001
 AA = set("ACDEFGHIKLMNPQRSTVWY")
 
 TDC_RELEASE = "TDC Dataverse doi:10.7910/DVN/21LKWG"
@@ -492,6 +498,9 @@ def main() -> None:
                 continue
             if not math.isfinite(value) or value <= 0:
                 counters[f"{source}_dropped_unusable_value"] += 1
+                continue
+            if meta["standard_type"] == "Kd" and value < MIN_MEASURABLE_KD_NM:
+                counters[f"{source}_dropped_below_measurable_range"] += 1
                 continue
             compound_id = compound_id_for(source, row.ID1, smiles)
             protein_id = protein_id_for(source, row.ID2, sequence)
