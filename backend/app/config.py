@@ -11,7 +11,10 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://127.0.0.1:5173,http://localhost:5173"
     DEBUG: bool = False
     API_DOCS_ENABLED: bool = False
-    ENABLE_TOX21: bool = False
+    # The ADMET endpoint used to need a torch runtime, so it defaulted off to
+    # keep deployment images small. The assay classifiers are scikit-learn
+    # forests now, which the API already loads, so it serves by default.
+    ENABLE_TOX21: bool = True
     # This database snapshot has no recorded ChEMBL release or extraction date.
     chembl_version: str = ""
     chembl_download_date: str = ""

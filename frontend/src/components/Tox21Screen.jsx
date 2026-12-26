@@ -52,7 +52,7 @@ export default function Tox21Screen({ enabled, available, smiles }) {
             </div>
           ))}
           <p style={{ gridColumn: "1 / -1", opacity: 0.7 }}>
-            Random split by SMILES string; related compounds may occur in both sets. Character n-gram model, exploratory only.
+            Random split by SMILES string; related compounds may occur in both sets. One random forest per assay over RDKit fingerprints and descriptors; in-vitro assay activity only, not human toxicity.
             {" "}<a href={result.source_url} target="_blank" rel="noreferrer">Tox21 dataset source</a>
           </p>
         </div>
