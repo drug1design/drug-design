@@ -44,8 +44,20 @@ To rebuild it from the committed sources:
    duplicated. Target names come from UniProt and are cached in
    `data/uniprot_target_names.json`, so a rerun needs no network; pass
    `--offline` to skip UniProt entirely. Takes under a minute.
-2. `python3 -c "import sqlite3; c = sqlite3.connect('data/dti.db'); c.execute('ANALYZE'); c.execute('VACUUM')"`
-3. `gzip -9 -c data/dti.db > data/dti.db.gz` and commit the compressed file.
+2. `python3 scripts/identify_unnamed_targets.py`
+   Puts a scientific name on the targets BindingDB sends with a sequence but no
+   accession, by an exact checksum match in UniProt and otherwise a BLAST search
+   of Swiss-Prot at the EBI, accepting only hits at least 95% identical over 80%
+   of the sequence. Matches are cached in `data/uniprot_sequence_matches.json`;
+   `--offline` uses the cache alone. A full run takes about half an hour, a
+   cached one seconds.
+3. `python3 scripts/fill_target_structures.py`
+   Gives each target a representative PDB entry from its UniProt cross
+   references: the sharpest X-ray structure when there is one. It also fills in a
+   name or organism that is still missing. Cached in
+   `data/uniprot_target_structures.json`; `--offline` uses the cache alone.
+4. `python3 -c "import sqlite3; c = sqlite3.connect('data/dti.db'); c.execute('ANALYZE'); c.execute('VACUUM')"`
+5. `gzip -9 -c data/dti.db > data/dti.db.gz` and commit the compressed file.
 
 ## Data
 - Preserve data/dti.db.gz and model artifacts before updates.

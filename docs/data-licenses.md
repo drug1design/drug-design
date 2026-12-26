@@ -26,9 +26,21 @@
 ## RCSB PDB
 - Source: https://www.rcsb.org/
 - PDB structures are used for illustrative visualization only.
+- Which entry a target shows is taken from that target's UniProt cross
+  references by `scripts/fill_target_structures.py`; only the four-character
+  code is stored, and the coordinates are fetched from RCSB by the browser when
+  the viewer is opened.
 
 ## UniProt
 - Source: https://www.uniprot.org/ , API at https://rest.uniprot.org/
 - Used for target metadata and, by `scripts/fetch_chembl_activities.py`, to resolve ChEMBL target ids to amino-acid sequences through UniProt's ChEMBL cross references.
 - UniProtKB data is available under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://www.uniprot.org/help/license
 - Verify attribution and reuse terms before redistribution.
+
+## EMBL-EBI sequence similarity search (BLAST)
+- Service: https://www.ebi.ac.uk/Tools/services/rest/ncbiblast
+- Used once, by `scripts/identify_unnamed_targets.py`, to identify the BindingDB
+  target constructs that carry no accession. Only the target's amino-acid
+  sequence is sent; the results are cached in the repository so the service is
+  not called again on a rebuild.
+- EMBL-EBI's terms of use apply: https://www.ebi.ac.uk/about/terms-of-use
