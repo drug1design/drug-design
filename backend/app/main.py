@@ -1197,6 +1197,14 @@ def model_status():
         "type": "Davis RandomForest DTI regressor" if served_available else "pChEMBL ranking fallback",
         "reason": None if served_available else "Trained model is missing or did not exceed chance on cold-protein validation.",
         "cold_protein_ci": cold_protein_ci,
+        # This gate is a property of the recipe, not of the shipped artifact: the
+        # served forest is fitted on rows the cold-protein split holds out, so it
+        # cannot be scored on them. The number comes from a forest with the same
+        # settings fitted on that split's own rows. ``measures`` on the entry in
+        # served_model_metrics.test_metrics says so for every split.
+        "cold_protein_ci_measures": (
+            split_metrics.get("cold_protein", {}).get("measures")
+        ),
         "per_drug_ci": per_drug_ci,
         "margin": margin,
         "served_model_metrics": served,

@@ -1,4 +1,19 @@
-"""Train the Davis serving forest on the repository random train+validation split."""
+"""Train the Davis serving forest and measure every split here.
+
+Earlier versions of this script copied the cold-split numbers out of
+``reports/rf_cold_results.md``. Those numbers were real, but they described
+forests fitted on each cold split's own training rows, while the artifact this
+script ships is fitted on the random split's train+validation rows -- which
+include about 90% of the cold-split test rows. Published next to the served
+model they read as that model's cold-split performance, which they are not.
+
+Every number in ``served_metrics.json`` is now measured in this run. The random
+split is measured on the served artifact itself. Each cold split is measured on
+a fresh forest with the same settings, fitted on that split's own
+train+validation rows, because no honest cold number can be taken from a model
+that was trained on the rows being tested. ``measures`` on each entry says
+which of the two it is.
+"""
 from __future__ import annotations
 
 import json
@@ -20,11 +35,12 @@ if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
 from app.services.dti_baseline import AA, MODEL_DIR, _domain_thresholds, _fingerprint, _protein_encoding
+from src.evaluation.metrics import regression_metrics  # noqa: E402
 
 DATA_PATH = ROOT / "data/processed/davis_clean.csv"
 SPLITS_PATH = ROOT / "data/processed/splits.json"
-RF_REPORT = ROOT / "reports/rf_cold_results.md"
 BASELINE_REPORT = ROOT / "reports/baseline_results.json"
+SPLIT_NAMES = ("random", "cold_protein", "cold_drug")
 MODEL_PATH = MODEL_DIR / "davis_served.joblib"
 METRICS_PATH = MODEL_DIR / "served_metrics.json"
 FEATURE_SPEC = {
@@ -41,39 +57,13 @@ PARAMETERS = {
 }
 
 
-def load_rf_test_metrics() -> tuple[dict, dict]:
-    """Read measured RF fold metrics from the completed cold-split report."""
-    if not RF_REPORT.is_file():
-        raise FileNotFoundError(f"Required completed report is missing: {RF_REPORT}")
-    text = RF_REPORT.read_text(encoding="utf-8")
-    metrics = {}
-    for split in ("random", "cold_protein", "cold_drug"):
-        marker = f"## {split}\n"
-        if marker not in text:
-            raise ValueError(f"No completed {split} section in {RF_REPORT}")
-        section = text.split(marker, 1)[1].split("\n## ", 1)[0]
-        row = next((line for line in section.splitlines() if line.startswith("| RandomForest |")), None)
-        if row is None:
-            raise ValueError(f"No RandomForest row for {split} in {RF_REPORT}")
-        cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
-        if len(cells) != 6:
-            raise ValueError(f"Malformed RandomForest metric row for {split}: {row}")
-        if "N/A" in cells:
-            raise ValueError(f"Incomplete RandomForest metrics for {split}: {row}")
-        mse, rmse, ci, pearson, spearman = cells[1:]
-        metrics[split] = {
-            "mse": float(mse),
-            "rmse": float(rmse),
-            "concordance_index": float(ci),
-            "pearson": float(pearson),
-            "spearman": float(spearman),
-        }
+def per_drug_baseline_ci() -> float:
+    """The cold-protein per-drug mean baseline, for comparison with the forest."""
     baseline = json.loads(BASELINE_REPORT.read_text(encoding="utf-8"))
-    per_drug = next(
+    return float(next(
         item["concordance_index"] for item in baseline["results"]
         if item["split"] == "cold_protein" and item["baseline"] == "B3 per-drug mean"
-    )
-    return metrics, {"cold_protein_per_drug_ci": float(per_drug)}
+    ))
 
 
 def oob_conformal_quantile(model, features: np.ndarray, y: np.ndarray) -> tuple[float, dict]:
@@ -107,6 +97,36 @@ def oob_conformal_quantile(model, features: np.ndarray, y: np.ndarray) -> tuple[
     }
 
 
+def encode_frame(frame: pd.DataFrame) -> np.ndarray:
+    """Encode every row of the Davis frame once, reusing dti_baseline's helpers."""
+    fingerprints_by_smiles = {}
+    for smiles in frame["smiles"].drop_duplicates():
+        fp = _fingerprint(str(smiles))
+        if fp is None:
+            raise ValueError(f"Invalid SMILES: {smiles}")
+        fingerprints_by_smiles[str(smiles)] = fp
+    unique_targets = frame[["target_id", "sequence"]].drop_duplicates()
+    if unique_targets["target_id"].duplicated(keep=False).any():
+        raise ValueError("A target_id maps to multiple sequences")
+    proteins_by_target = {}
+    for target_id, sequence in unique_targets.itertuples(index=False, name=None):
+        encoded = _protein_encoding(str(sequence))
+        if encoded is None:
+            raise ValueError(f"No valid amino acids for target {target_id}")
+        proteins_by_target[str(target_id)] = encoded
+    matrix = np.empty((len(frame), 512 + len(AA) + 1), dtype=np.float32)
+    pairs = frame[["smiles", "target_id"]].itertuples(index=False, name=None)
+    for row, (smiles, target_id) in enumerate(pairs):
+        matrix[row, :512] = fingerprints_by_smiles[str(smiles)]
+        matrix[row, 512:] = proteins_by_target[str(target_id)]
+    return matrix
+
+
+def fit_rows(split: dict) -> list[int]:
+    """Train plus validation rows, which is what the serving recipe fits on."""
+    return list(split["rows"]["train"]) + list(split["rows"]["validation"])
+
+
 def atomic_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False, newline="\n") as handle:
@@ -130,35 +150,59 @@ def main() -> None:
     if not set(train_indices).isdisjoint(test_indices):
         raise AssertionError("Random test rows overlap serving train+validation rows")
 
-    model_metrics, marginal = load_rf_test_metrics()
+    features = encode_frame(frame)
+    y_all = frame["y"].to_numpy(dtype=np.float64)
     train_rows = frame.iloc[train_indices]
-    fingerprints_by_smiles = {}
-    for smiles in train_rows["smiles"].drop_duplicates():
-        fp = _fingerprint(str(smiles))
-        if fp is None:
-            raise ValueError(f"Invalid training SMILES: {smiles}")
-        fingerprints_by_smiles[str(smiles)] = fp
-    proteins_by_target = {}
-    unique_targets = train_rows[["target_id", "sequence"]].drop_duplicates()
-    if unique_targets["target_id"].duplicated(keep=False).any():
-        raise ValueError("A target_id maps to multiple sequences")
-    for target_id, sequence in unique_targets.itertuples(index=False, name=None):
-        encoded = _protein_encoding(str(sequence))
-        if encoded is None:
-            raise ValueError(f"No valid amino acids for target {target_id}")
-        proteins_by_target[str(target_id)] = encoded
-
-    X = np.empty((len(train_rows), 512 + len(AA) + 1), dtype=np.float32)
-    for row, (smiles, target_id) in enumerate(train_rows[["smiles", "target_id"]].itertuples(index=False, name=None)):
-        X[row, :512] = fingerprints_by_smiles[str(smiles)]
-        X[row, 512:] = proteins_by_target[str(target_id)]
-    y = train_rows["y"].to_numpy(dtype=np.float64)
+    X = features[train_indices]
+    y = y_all[train_indices]
 
     print(f"Fit rows: {len(train_rows)} (random train + validation); reserved random test rows: {len(test_indices)}", flush=True)
     print(f"Feature matrix: {X.shape}; parameters={PARAMETERS}", flush=True)
     model = RandomForestRegressor(**PARAMETERS)
     model.fit(X, y)
     conformal_q90, uncertainty = oob_conformal_quantile(model, X, y)
+
+    # The random split is scored on the artifact that is shipped. Each cold split
+    # is scored on its own fresh forest, because the shipped artifact was fitted
+    # on rows that the cold splits hold out.
+    model_metrics = {}
+    for split_name in SPLIT_NAMES:
+        split = split_data["splits"][split_name]
+        split_fit = fit_rows(split)
+        split_test = list(split["rows"]["test"])
+        if not set(split_fit).isdisjoint(split_test):
+            raise AssertionError(f"{split_name}: test rows overlap the fitted rows")
+        if split_name == "random":
+            scored, served_here = model, True
+        else:
+            entity = "target_id" if split_name == "cold_protein" else "smiles"
+            if not set(frame.iloc[split_fit][entity]).isdisjoint(
+                set(frame.iloc[split_test][entity])
+            ):
+                raise AssertionError(f"{split_name}: {entity} leaks across the split")
+            scored = RandomForestRegressor(**PARAMETERS)
+            scored.fit(features[split_fit], y_all[split_fit])
+            served_here = False
+        measured = regression_metrics(y_all[split_test], scored.predict(features[split_test]))
+        model_metrics[split_name] = {
+            **measured,
+            "fitted_rows": len(split_fit),
+            "test_rows": len(split_test),
+            "measures": (
+                "the served artifact"
+                if served_here
+                else "a fresh forest with the same settings, fitted on this split's "
+                "own train+validation rows; the served artifact was fitted on rows "
+                "this split holds out, so it cannot be scored here"
+            ),
+        }
+        print(
+            f"{split_name}: rmse={measured['rmse']:.6f} ci={measured['concordance_index']:.6f} "
+            f"(fit {len(split_fit)} rows, test {len(split_test)} rows, "
+            f"{'served artifact' if served_here else 'refit'})",
+            flush=True,
+        )
+    marginal = {"cold_protein_per_drug_ci": per_drug_baseline_ci()}
 
     # Domain reference entities are drawn only from the final serving training rows.
     train_fingerprints = np.unique(X[:, :512].astype(np.uint8), axis=0)
@@ -210,6 +254,12 @@ def main() -> None:
         "training": bundle["metadata"],
         "uncertainty_calibration": uncertainty,
         "domain_thresholds": thresholds,
+        "metrics_provenance": (
+            "Every entry under test_metrics was measured by this script in the run "
+            "that produced this file. The random entry scores the served artifact; "
+            "each cold entry scores a fresh forest with the same settings, fitted on "
+            "that split's own train+validation rows. See each entry's measures field."
+        ),
         "test_metrics": model_metrics,
     }
     atomic_json(METRICS_PATH, metrics_payload)
