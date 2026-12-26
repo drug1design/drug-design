@@ -147,9 +147,17 @@ function Admet() {
                 <div className="dd-admet-predictions">
                   {predictions.length
                     ? predictions.map((prediction, index) => (
-                        <div className="dd-kv" key={`${prediction.endpoint || prediction.name || "endpoint"}-${index}`}>
-                          <dt>{prediction.endpoint || prediction.name || "Assay endpoint"}</dt>
-                          <dd>{prediction.label || prediction.prediction || formatNumber(prediction.probability ?? prediction.score ?? prediction.value)}</dd>
+                        <div className="dd-kv" key={`${prediction.assay || prediction.endpoint || prediction.name || "endpoint"}-${index}`}>
+                          <dt>
+                            {prediction.assay || prediction.endpoint || prediction.name || "Assay endpoint"}
+                            {prediction.holdout_roc_auc != null && (
+                              <span className="dd-tiny"> · holdout ROC AUC {formatNumber(prediction.holdout_roc_auc, 3)}</span>
+                            )}
+                          </dt>
+                          <dd>{prediction.label || prediction.prediction || formatNumber(
+                            prediction.assay_activity_score ?? prediction.probability ?? prediction.score ?? prediction.value,
+                            3,
+                          )}</dd>
                         </div>
                       ))
                     : <p className="dd-tiny">{admetResult.detail || "The model returned no endpoint predictions."}</p>}
