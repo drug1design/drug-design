@@ -12,6 +12,8 @@ import numpy as np
 from rdkit import Chem, DataStructs
 from rdkit.Chem import rdFingerprintGenerator
 
+from app.services import compact_forest
+
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_DIR = ROOT / "models" / "baseline"
 METRICS_PATH = MODEL_DIR / "metrics.json"
@@ -127,6 +129,10 @@ def _bundle_path(dataset: str) -> Path:
     return MODEL_DIR / _bundle_filename(dataset)
 
 
+def _compact_path(dataset: str) -> Path:
+    return MODEL_DIR / "compact" / f"{_bundle_path(dataset).stem}.npz"
+
+
 @lru_cache(maxsize=3)
 def load_bundle(dataset: str):
     if dataset not in {"davis", "kiba", "bindingdb_kd"}:
@@ -134,7 +140,11 @@ def load_bundle(dataset: str):
     path = _bundle_path(dataset)
     if not path.is_file():
         raise FileNotFoundError(f"No trained baseline is available for {dataset}.")
-    bundle = joblib.load(path)
+    return compact_forest.load_bundle(path, _compact_path(dataset)) or _load_joblib_bundle(dataset)
+
+
+def _load_joblib_bundle(dataset: str):
+    bundle = joblib.load(_bundle_path(dataset))
     if not bundle.get("domain_thresholds"):
         _domain_thresholds(bundle)
     return bundle
@@ -183,9 +193,12 @@ def predict(dataset: str, sequence: str, smiles_values: list[str]):
         # One pass per tree over every in-domain query, instead of one call per
         # (tree, query) pair: same values, far fewer scikit-learn round trips.
         X = np.stack([features for _, features in scorable])
-        tree_values = np.stack([tree.predict(X) for tree in model.estimators_]).astype(np.float64)
+        if isinstance(model, compact_forest.CompactForest):
+            tree_values = model.tree_values(X)
+        else:
+            tree_values = np.stack([tree.predict(X) for tree in model.estimators_]).astype(np.float64)
         means = tree_values.mean(axis=0)
-        spreads = tree_values.std(axis=0, ddof=1) if len(model.estimators_) > 1 else np.zeros(len(scorable))
+        spreads = tree_values.std(axis=0, ddof=1) if len(tree_values) > 1 else np.zeros(len(scorable))
         for position, (row_index, _) in enumerate(scorable):
             mean = float(means[position])
             radius = max(float(spreads[position]) * float(bundle["conformal_q90"]), 1e-6)
