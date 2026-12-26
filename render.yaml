@@ -2,17 +2,21 @@
 #
 # The FastAPI backend cannot run on Vercel: it serves a 28 MB scikit-learn
 # model bundle and reads an 81 MB SQLite file from disk, both of which exceed
-# Vercel's serverless function limits. The frontend goes to Vercel (see
-# frontend/vercel.json) and points at this service through VITE_API_URL.
+# Vercel's serverless function limits. The frontend goes to Vercel, whose
+# rewrites in frontend/vercel.json forward /api and /health to this service. The
+# browser then sees a single origin, which the SameSite=Lax session cookie needs,
+# so VITE_API_URL must stay unset on Vercel.
 #
-# After the first deploy, set CORS_ORIGINS to the deployed frontend's origin.
+# If Render gives the service another address than
+# https://dti-platform-api.onrender.com, update frontend/vercel.json to match.
 services:
   - type: web
     name: dti-platform-api
     runtime: python
     rootDir: backend
     plan: free  # free tier: sleeps after 15 min idle, first request then takes ~1 min
-    buildCommand: pip install -r requirements-deploy.txt
+    # The second step repacks the affinity models so they fit in the free plan's 512 MB.
+    buildCommand: pip install -r requirements-deploy.txt && python scripts/compact_baseline_models.py
     startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
@@ -37,5 +41,8 @@ services:
         value: "true"
       - key: RATE_LIMIT_ENABLED
         value: "true"
+      # The Compounds page loads one structure image per row, up to 300 rows.
+      - key: RATE_LIMIT_DEFAULT
+        value: 600/minute
       - key: LOG_LEVEL
         value: INFO

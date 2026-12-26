@@ -5,6 +5,14 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://dti-platform-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://dti-platform-api.onrender.com/health"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
