@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Merriweather;font-weight:400;src:url(fonts/merriweather-latin-400-normal.woff2)}
+@font-face{font-family:Merriweather;font-weight:700;src:url(fonts/merriweather-latin-700-normal.woff2)}
+@font-face{font-family:Merriweather;font-weight:900;src:url(fonts/merriweather-latin-900-normal.woff2)}
+@page{size:A4 landscape;margin:0}
+html,body{margin:0;font-family:Inter,'Liberation Sans',sans-serif;color:#222}
+.page{width:297mm;height:210mm;box-sizing:border-box;page-break-after:always;overflow:hidden}
+.page.img{display:flex;align-items:center;justify-content:center;padding:10mm}
+.page.img img{max-width:100%;max-height:100%}
+/* cover */
+.cover{padding:12mm 40mm;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.uni{font-family:Merriweather;font-weight:700;letter-spacing:3px;font-size:17pt;margin:0}
+.fac{font-size:10pt;color:#555;margin:6px 0 0}
+hr.rule{border:0;border-top:1px solid #ccc;margin:12px 20mm 0}
+h1.title{font-family:Merriweather;font-weight:900;color:#1f5c6b;font-size:44pt;margin:22px 0 8px}
+.sub{font-size:11pt;color:#555;margin:0}
+h2.team{font-size:12.5pt;margin:20px 0 10px;font-weight:700}
+table{margin:0 auto;border-collapse:collapse;width:160mm;font-size:11pt;text-align:left}
+th{background:#f0f0f0;font-weight:700;font-size:9pt;padding:7px 10px;border-bottom:1px solid #ddd}
+td{padding:6px 10px;border-bottom:1px solid #e6e6e6}
+tr:last-child td{border-bottom:1.5px solid #333}
+.supby{font-size:8pt;color:#888;margin:18px 0 2px}
+.sup{font-weight:700;font-size:12pt;margin:0}
+.year{font-size:9.5pt;color:#555;margin:14px 0 0}
+.foot{font-size:8pt;color:#888;margin:14px 0 0;line-height:1.7}
+/* scenario */
+.scen{padding:14mm 18mm;font-family:Merriweather;font-size:12pt;line-height:1.6}
+.scen h2{font-family:Inter,sans-serif;color:#1f3a5a;font-size:17pt;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #2a5d9f}
+.scen p{margin:8px 0}
+.scen ol{margin:8px 0;padding-left:26px}
+.scen li{margin:3px 0}
+.summary{background:#f1f3f8;border-left:4px solid #2a5d9f;padding:8px 14px;margin-top:12px}
+</style></head><body>
+
+<section class="page cover">
+  <p class="uni">SINAI UNIVERSITY</p>
+  <p class="fac">Faculty of Information Technology and Computer Science</p>
+  <hr class="rule">
+  <h1 class="title">DTI Screening Platform</h1>
+  <p class="sub">An AI-based platform for predicting Drug–Target Interactions (DTI)</p>
+  <h2 class="team">Project Team Members</h2>
+  <table>
+    <tr><th>Student Full Name</th><th style="width:45mm">Student ID</th></tr>
+    <tr><td>Mohamed Hamada Mohamed</td><td>202304492</td></tr>
+    <tr><td>Osama Mohamed Mohamed</td><td>202304360</td></tr>
+    <tr><td>Ibrahim Khaled Kassem</td><td>202304643</td></tr>
+    <tr><td>Mohamed Said Mohamed</td><td>202304650</td></tr>
+    <tr><td>Seif Mohamed Abdelrazek</td><td>202304628</td></tr>
+  </table>
+  <p class="supby">Supervised By</p>
+  <p class="sup">Dr. Mohamed Said El-Talbany</p>
+  <p class="year">Academic Year 2026 – 2027</p>
+  <p class="foot">Graduation Project · System Diagrams<br>
+  Contents: 1. Project Scenario · 2. ER Diagram · 3. Context Diagram · 4. Data Flow Diagram · 5. Gantt Chart</p>
+</section>
+
+<section class="page scen">
+  <h2>1. Project Scenario</h2>
+  <p>Dr. Sara is a researcher in a pharmaceutical lab. She is looking for chemical compounds that could act as drugs against <b>EGFR</b>, a protein linked to lung cancer. Testing thousands of compounds in the lab takes months and costs a lot, so she uses our platform to narrow down the candidates first.</p>
+  <ol>
+    <li><b>Sign up and log in:</b> she creates an account with her email and a strong password. The system stores the password hashed with Argon2id and gives her a secure session.</li>
+    <li><b>Find the target:</b> on the Targets page she searches for "EGFR". The platform shows the protein's name, its ChEMBL and UniProt identifiers, its FASTA sequence, and its 3D structure loaded from RCSB PDB.</li>
+    <li><b>Screen and predict:</b> on the Screening page she enters the protein sequence or a PDB ID. The system returns a ranked list of candidate compounds ordered by binding strength (pChEMBL / predicted affinity), based on experimental ChEMBL data and a machine learning model (Random Forest).</li>
+    <li><b>Check the evidence:</b> each result carries an evidence confidence score from 0 to 100 (high / medium / low), based on how many measurements support it and how consistent they are, so she can filter out weak results.</li>
+    <li><b>Inspect compounds and toxicity:</b> she opens the best compound to view its structure and properties (molecular weight, Lipinski's rule of five) and runs an exploratory Tox21 toxicity screen across 12 assays.</li>
+    <li><b>Report and export:</b> finally she generates a target report (in English or Arabic) and exports the results as CSV, JSON or PDF, then picks the top 5 compounds to test in the lab.</li>
+  </ol>
+  <p>Behind the scenes, the <b>administrator</b> imports data from ChEMBL, UniProt and PDB (currently 100 proteins, about 20,785 compounds and 59,824 activity measurements), trains and evaluates the models on the Davis, KIBA and BindingDB benchmarks, and monitors server health and database backups.</p>
+  <div class="summary"><b>Summary:</b> the platform saves researchers time and effort by turning thousands of compounds into a short, evidence-backed list of candidates before any lab experiment. Results are for research use only, not for clinical decisions.</div>
+</section>
+
+<section class="page img"><img src="03_entity_relationship_diagram.png"></section>
+<section class="page img"><img src="01_context_diagram.png"></section>
+<section class="page img"><img src="02_data_flow_diagram.png"></section>
+<section class="page img" style="page-break-after:auto"><img src="04_gantt_chart.png"></section>
+</body></html>
