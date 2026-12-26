@@ -21,34 +21,43 @@
     "training_unique_targets": 379,
     "test_metrics": {
       "random": {
-        "mse": 0.340575,
-        "rmse": 0.583588,
-        "concordance_index": 0.825483,
-        "pearson": 0.669695,
-        "spearman": 0.578035
+        "mse": 0.33937983998243487,
+        "rmse": 0.5825631639422758,
+        "pearson": 0.6705299365418939,
+        "spearman": 0.5836123145846838,
+        "concordance_index": 0.8290638765701721,
+        "fitted_rows": 23194,
+        "test_rows": 2578,
+        "measures": "the served artifact"
       },
       "cold_protein": {
-        "mse": 0.610138,
-        "rmse": 0.781113,
-        "concordance_index": 0.7833,
-        "pearson": 0.581732,
-        "spearman": 0.544424
+        "mse": 0.5890046053621344,
+        "rmse": 0.767466354547308,
+        "pearson": 0.5973543371821425,
+        "spearman": 0.5609916939242588,
+        "concordance_index": 0.7927504566431365,
+        "fitted_rows": 23188,
+        "test_rows": 2584,
+        "measures": "a fresh forest with the same settings, fitted on this split's own train+validation rows; the served artifact was fitted on rows this split holds out, so it cannot be scored here"
       },
       "cold_drug": {
-        "mse": 0.434004,
-        "rmse": 0.658789,
-        "concordance_index": 0.739934,
-        "pearson": 0.483234,
-        "spearman": 0.456047
+        "mse": 0.4336258583631405,
+        "rmse": 0.6585027398296385,
+        "pearson": 0.5065023902676288,
+        "spearman": 0.4637380107612625,
+        "concordance_index": 0.7455476429080952,
+        "fitted_rows": 23119,
+        "test_rows": 2653,
+        "measures": "a fresh forest with the same settings, fitted on this split's own train+validation rows; the served artifact was fitted on rows this split holds out, so it cannot be scored here"
       }
     },
     "cold_protein_per_drug_ci": 0.7390198701031354,
-    "cold_protein_ci_margin": 0.044280129896864584
+    "cold_protein_ci_margin": 0.05373058654000107
   },
   "uncertainty_calibration": {
     "method": "90th-percentile normalized residual calibrated from out-of-bag predictions on the serving training rows",
     "nominal_coverage": 0.9,
-    "normalized_residual_quantile": 1.204794979744012,
+    "normalized_residual_quantile": 1.203746110282391,
     "oob_calibration_rows": 23194
   },
   "domain_thresholds": {
@@ -58,27 +67,37 @@
     "protein_composition_cosine_median": 0.9984679818153381,
     "method": "5th-percentile domain floor and median support, estimated from sampled leave-one-out nearest-neighbor similarities among training entities"
   },
+  "metrics_provenance": "Every entry under test_metrics was measured by this script in the run that produced this file. The random entry scores the served artifact; each cold entry scores a fresh forest with the same settings, fitted on that split's own train+validation rows. See each entry's measures field.",
   "test_metrics": {
     "random": {
-      "mse": 0.340575,
-      "rmse": 0.583588,
-      "concordance_index": 0.825483,
-      "pearson": 0.669695,
-      "spearman": 0.578035
+      "mse": 0.33937983998243487,
+      "rmse": 0.5825631639422758,
+      "pearson": 0.6705299365418939,
+      "spearman": 0.5836123145846838,
+      "concordance_index": 0.8290638765701721,
+      "fitted_rows": 23194,
+      "test_rows": 2578,
+      "measures": "the served artifact"
     },
     "cold_protein": {
-      "mse": 0.610138,
-      "rmse": 0.781113,
-      "concordance_index": 0.7833,
-      "pearson": 0.581732,
-      "spearman": 0.544424
+      "mse": 0.5890046053621344,
+      "rmse": 0.767466354547308,
+      "pearson": 0.5973543371821425,
+      "spearman": 0.5609916939242588,
+      "concordance_index": 0.7927504566431365,
+      "fitted_rows": 23188,
+      "test_rows": 2584,
+      "measures": "a fresh forest with the same settings, fitted on this split's own train+validation rows; the served artifact was fitted on rows this split holds out, so it cannot be scored here"
     },
     "cold_drug": {
-      "mse": 0.434004,
-      "rmse": 0.658789,
-      "concordance_index": 0.739934,
-      "pearson": 0.483234,
-      "spearman": 0.456047
+      "mse": 0.4336258583631405,
+      "rmse": 0.6585027398296385,
+      "pearson": 0.5065023902676288,
+      "spearman": 0.4637380107612625,
+      "concordance_index": 0.7455476429080952,
+      "fitted_rows": 23119,
+      "test_rows": 2653,
+      "measures": "a fresh forest with the same settings, fitted on this split's own train+validation rows; the served artifact was fitted on rows this split holds out, so it cannot be scored here"
     }
   }
 }

@@ -1,5 +1,9 @@
 # Davis Random Forest cold-split results
 
+_These forests are fitted on each split's train rows alone. The served model's
+manifest no longer copies these numbers: `scripts/train_served_davis.py` measures
+its own, on train+validation rows, and records which model each number describes._
+
 Forest settings: `n_estimators=200`, `max_features=0.33`, `min_samples_leaf=2`, `n_jobs=-1`, `random_state=42`. Features reuse `dti_baseline.py`: Morgan radius 2/512 bits plus 20 amino-acid fractions and normalized log sequence length. Baseline rows are copied from `reports/baseline_results.json`; only training rows fit each forest.
 
 ## random

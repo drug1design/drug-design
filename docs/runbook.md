@@ -28,6 +28,11 @@ before retraining the activity classifier:
    `reports/dti_classifier_model_search.md` records the configurations that were
    tried and rejected, so a change to the model should start there.
 4. `python3 scripts/train_tox21_model.py` for the ADMET assay forests.
+5. `python3 scripts/train_served_davis.py` for the DAVIS affinity regressor. It
+   measures all three splits itself, so `served_metrics.json` is written from
+   that run and never copied from a report. Follow it with
+   `python3 scripts/compact_baseline_models.py`, or the compact bundles the
+   serverless deployment reads will still hold the previous forest.
 
 ## Data
 - Preserve data/dti.db and model artifacts before updates.

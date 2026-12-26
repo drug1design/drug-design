@@ -254,6 +254,27 @@ class TargetReportingApiTests(unittest.TestCase):
         if status["metrics"] is not None:
             self.assertEqual(status["metrics"], status["served_model_metrics"])
 
+    def test_every_served_split_metric_says_what_it_measures(self):
+        """No split may publish a number without saying which model produced it."""
+        status = main.model_status()
+        served = status["served_model_metrics"]
+        if served is None:
+            self.skipTest("No served model metrics manifest is present.")
+        splits = served["test_metrics"]
+        self.assertIn("random", splits)
+        for name, entry in splits.items():
+            with self.subTest(split=name):
+                self.assertIn("measures", entry)
+                self.assertTrue(str(entry["measures"]).strip())
+                self.assertIn("fitted_rows", entry)
+                self.assertIn("test_rows", entry)
+        self.assertEqual(splits["random"]["measures"], "the served artifact")
+        for name in ("cold_protein", "cold_drug"):
+            self.assertTrue(splits[name]["measures"].startswith("a fresh forest"))
+        self.assertEqual(
+            status["cold_protein_ci_measures"], splits["cold_protein"]["measures"]
+        )
+
     def test_unknown_target_returns_not_found(self):
         with self.assertRaises(HTTPException) as raised:
             main.target_report("CHEMBL_MISSING", lang="en")

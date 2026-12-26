@@ -140,7 +140,7 @@ dti-platform/
 │
 ├── data/                         # Davis data (davis.tab, raw/, processed/)
 ├── reports/                      # Outputs of src/ (data_report.md, baseline and encoder results, warning lists)
-└── docs/                         # Runbook, security, data licenses, validation plan, target selection, EGFR case study
+└── docs/                         # Runbook, security, workspace, data licenses, validation plan, target selection, EGFR case study
 ```
 
 ## Backend
