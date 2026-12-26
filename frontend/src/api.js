@@ -71,6 +71,8 @@ export const admet = async (smiles) => request("/admet", json({ smiles }));
 export const fetchBaselineStatus = async () => request("/baseline/status");
 export const predictBaseline = async (payload) => request("/baseline/predict", json(payload));
 export const fetchModelStatus = async () => request("/model/status");
+export const fetchActivityClassifierStatus = async () => request("/activity/status");
+export const classifyActivity = async (payload) => request("/activity/classify", json(payload));
 export const fetchEvidence = async () => request("/evidence");
 export const fetchEvidenceConfidence = async (compoundId, targetId) => request(`/evidence-confidence${query({ compound_id: compoundId, target_id: targetId })}`);
 export const fetchQuality = async () => request("/quality");

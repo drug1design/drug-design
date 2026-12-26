@@ -473,6 +473,27 @@ def stats():
                     "SELECT DISTINCT standard_type FROM activities WHERE standard_type IS NOT NULL ORDER BY standard_type"
                 )
             ],
+            # Measured rows now come from several sources loaded side by side,
+            # so every count is reported per source as well as in total.
+            "sources": [
+                {
+                    "source": row["source"],
+                    "activities": row["activities"],
+                    "proteins": row["proteins"],
+                    "compounds": row["compounds"],
+                }
+                for row in connection.execute(
+                    """
+                    SELECT COALESCE(source, 'chembl') AS source,
+                           COUNT(*) AS activities,
+                           COUNT(DISTINCT protein_id) AS proteins,
+                           COUNT(DISTINCT compound_id) AS compounds
+                    FROM activities
+                    GROUP BY 1
+                    ORDER BY activities DESC
+                    """
+                )
+            ],
         }
 
 
@@ -504,7 +525,7 @@ def proteins(q: str | None = None, limit: int = Query(25, ge=1, le=300), offset:
         "offset": offset,
         "items": [
             {key: row[key] for key in (
-                "chembl_id", "name", "organism", "target_type", "uniprot_id", "pdb_id"
+                "chembl_id", "name", "organism", "target_type", "uniprot_id", "pdb_id", "source"
             )} | {"fasta": None, "activity_count": row["activity_count"]}
             for row in rows
         ],
@@ -719,6 +740,7 @@ def activities(
     compound: str | None = None,
     protein: str | None = None,
     standard_type: str | None = None,
+    source: str | None = None,
     q: str | None = None,
     min_pchembl: float | None = None,
     limit: int = Query(25, ge=1, le=100),
@@ -735,6 +757,9 @@ def activities(
     if standard_type:
         clauses.append("a.standard_type = ?")
         arguments.append(standard_type)
+    if source:
+        clauses.append("COALESCE(a.source, 'chembl') = ?")
+        arguments.append(source)
     if min_pchembl is not None:
         clauses.append("a.pchembl_value >= ?")
         arguments.append(min_pchembl)

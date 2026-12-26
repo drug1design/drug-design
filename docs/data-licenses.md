@@ -8,6 +8,11 @@
 - Official licensing reference: https://chembl.gitbook.io/chembl-interface-documentation/about.md
 
 ## DAVIS, KIBA and BindingDB_Kd (Therapeutics Data Commons)
+
+- These three sources are loaded into the served database as well as used for
+  training, so the deployed site redistributes their measurements. Each row
+  carries its origin in a `source` column and the interface names it in the
+  table, so no measurement is presented as a ChEMBL record.
 - Source: https://tdcommons.ai/multi_pred_tasks/dti/ , distributed through Harvard Dataverse: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/21LKWG
 - Local copies live in `backend/data/tdc/` and are consumed by `scripts/train_tdc_baseline.py` and `scripts/build_activity_dataset.py`.
 - DAVIS and BindingDB_Kd affinities are Kd in nM. A value of exactly 10,000 nM is the "no binding detected" censoring floor, not a measured Kd.

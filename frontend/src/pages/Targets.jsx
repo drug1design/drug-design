@@ -6,6 +6,7 @@ import LazyMount from "../components/LazyMount.jsx";
 import { IconChevron, IconSearch } from "../components/Icons.jsx";
 import Viewer from "../components/Viewer.jsx";
 import { fetchTargets } from "../api.js";
+import { sourceLabel, sourceNote } from "../lib/sources.js";
 
 const count = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value).toLocaleString("en-US") : "-";
 const PAGE_SIZES = [6, 50, 100, 200, 300];
@@ -49,7 +50,7 @@ function Targets() {
     <>
       <header className="dd-card dd-page-head">
         <h1 className="dd-h1">Targets in the index</h1>
-        <p className="dd-sub">{count(targetCount)} protein targets with measured bioactivity in ChEMBL 37. A 3D structure is shown when a linked PDB entry is available.</p>
+        <p className="dd-sub">{count(targetCount)} protein targets with measured bioactivity, loaded from ChEMBL, DAVIS, BindingDB and KIBA. A 3D structure is shown when a linked PDB entry is available.</p>
       </header>
 
       <div className="dd-card dd-toolbar dd-row-between" style={{ marginTop: 16, flexWrap: "wrap", gap: 12 }}>
@@ -88,7 +89,7 @@ function Targets() {
                 </button>
               </div>
               <div className="dd-target-desc">{t.organism || t.target_type || "-"}</div>
-              <div className="dd-target-meta">{t.uniprot_id || "-"} / {t.target_type || "-"} / {t.pdb_id || "-"}</div>
+              <div className="dd-target-meta">{t.uniprot_id || "-"} / {t.target_type || "-"} / {t.pdb_id || "-"} / {sourceLabel(t.source)}</div>
               <div className="dd-target-counts">
                 <div><b>{count(t.activity_count)}</b><span>records</span></div>
               </div>
@@ -128,7 +129,8 @@ function Targets() {
                 ? <Viewer pdbId={selectedTarget.pdb_id} title={`${selectedTarget.name || selectedTarget.chembl_id} protein structure`} modes spin="always" uniprotId={selectedTarget.uniprot_id || ""} className="dd-target-detail-viewer" />
                 : <div className="dd-target-no-structure">No PDB structure available</div>}
               <dl className="dd-target-facts">
-                <div><dt>ChEMBL</dt><dd>{selectedTarget.chembl_id || "-"}</dd></div>
+                <div><dt>Identifier</dt><dd>{selectedTarget.chembl_id || "-"}</dd></div>
+                <div><dt>Source</dt><dd title={sourceNote(selectedTarget.source)}>{sourceLabel(selectedTarget.source)}</dd></div>
                 <div><dt>UniProt</dt><dd>{selectedTarget.uniprot_id || "-"}</dd></div>
                 <div><dt>PDB structure</dt><dd>{selectedTarget.pdb_id || "-"}</dd></div>
                 <div><dt>Bioactivity records</dt><dd>{count(selectedTarget.activity_count)}</dd></div>

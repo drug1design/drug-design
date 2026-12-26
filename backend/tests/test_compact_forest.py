@@ -1,3 +1,5 @@
+import gzip
+import os
 import sys
 import tempfile
 import unittest
@@ -75,12 +77,62 @@ class WritableDatabaseTests(unittest.TestCase):
             temporary.mkdir()
             with (
                 patch.object(db, "BUNDLED_DB_PATH", bundled),
+                patch.object(db, "COMPRESSED_DB_PATH", Path(folder) / "absent.db.gz"),
                 patch("tempfile.gettempdir", return_value=str(temporary)),
                 patch.dict("os.environ", {"VERCEL": "1"}),
             ):
                 path = db.writable_database_path()
             self.assertEqual(path, temporary / "dti.db")
             self.assertEqual(path.read_bytes(), b"data")
+
+    def test_vercel_expands_the_compressed_dataset(self):
+        from app import db
+
+        with tempfile.TemporaryDirectory() as folder:
+            packed = Path(folder) / "dti.db.gz"
+            with gzip.open(packed, "wb") as handle:
+                handle.write(b"sqlite bytes")
+            temporary = Path(folder) / "tmp"
+            temporary.mkdir()
+            with (
+                patch.object(db, "BUNDLED_DB_PATH", Path(folder) / "absent.db"),
+                patch.object(db, "COMPRESSED_DB_PATH", packed),
+                patch("tempfile.gettempdir", return_value=str(temporary)),
+                patch.dict("os.environ", {"VERCEL": "1"}),
+            ):
+                path = db.writable_database_path()
+            self.assertEqual(path.read_bytes(), b"sqlite bytes")
+            self.assertEqual(
+                sorted(item.name for item in temporary.iterdir()),
+                ["dti.db"],
+                "no partial file should be left behind",
+            )
+
+    def test_local_run_expands_beside_the_compressed_file(self):
+        from app import db
+
+        with tempfile.TemporaryDirectory() as folder:
+            packed = Path(folder) / "dti.db.gz"
+            expanded = Path(folder) / "dti.db"
+            with gzip.open(packed, "wb") as handle:
+                handle.write(b"sqlite bytes")
+            environment = {key: value for key, value in os.environ.items() if key != "VERCEL"}
+            with (
+                patch.object(db, "BUNDLED_DB_PATH", expanded),
+                patch.object(db, "COMPRESSED_DB_PATH", packed),
+                patch.dict("os.environ", environment, clear=True),
+            ):
+                path = db.writable_database_path()
+            self.assertEqual(path, expanded)
+            self.assertEqual(expanded.read_bytes(), b"sqlite bytes")
+
+    def test_the_committed_dataset_is_the_compressed_one(self):
+        from app import db
+
+        self.assertTrue(
+            db.COMPRESSED_DB_PATH.is_file(),
+            "the repository ships data/dti.db.gz; the expanded file is built from it",
+        )
 
 
 if __name__ == "__main__":

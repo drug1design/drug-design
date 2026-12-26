@@ -31,7 +31,10 @@ env/
 *.db-wal
 *.sqlite3
 data/*.db
-!backend/data/dti.db
+# The dataset is committed compressed (about 19 MB); the expanded file is built
+# from it on first use and is not tracked. See backend/app/db.py.
+backend/data/dti.db
+!backend/data/dti.db.gz
 backend/data/chembl_target_selection_checkpoint.json
 backend/data/chembl_import_checkpoint.json
 

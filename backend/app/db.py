@@ -1,3 +1,4 @@
+import gzip
 import os
 import shutil
 import sqlite3
@@ -6,6 +7,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLED_DB_PATH = ROOT / "data" / "dti.db"
+# The dataset is committed compressed: with DAVIS, BindingDB and KIBA loaded
+# beside the ChEMBL rows the database is about 147 MB, over GitHub's 100 MB
+# file limit, and it gzips to about 19 MB. It is expanded once, into the
+# repository locally and into the instance's temporary disk on Vercel.
+COMPRESSED_DB_PATH = ROOT / "data" / "dti.db.gz"
+
+
+def _expand(target: Path) -> None:
+    """Write the committed database to target, through a partial file.
+
+    Several requests can reach a cold instance at once, so the file is built
+    under a name of this process's own and moved into place in one step: a
+    reader either sees no file or sees a complete one.
+    """
+    target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_suffix(f".{os.getpid()}.partial")
+    if COMPRESSED_DB_PATH.is_file():
+        with gzip.open(COMPRESSED_DB_PATH, "rb") as packed, partial.open("wb") as handle:
+            shutil.copyfileobj(packed, handle, length=4 * 1024 * 1024)
+    else:
+        shutil.copyfile(BUNDLED_DB_PATH, partial)
+    partial.replace(target)
 
 
 def writable_database_path() -> Path:
@@ -16,12 +39,12 @@ def writable_database_path() -> Path:
     instance; the proteins, compounds and activities come from the repository.
     """
     if not os.environ.get("VERCEL"):
+        if not BUNDLED_DB_PATH.is_file() and COMPRESSED_DB_PATH.is_file():
+            _expand(BUNDLED_DB_PATH)
         return BUNDLED_DB_PATH
     copy = Path(tempfile.gettempdir()) / "dti.db"
     if not copy.exists():
-        partial = copy.with_suffix(f".{os.getpid()}.partial")
-        shutil.copyfile(BUNDLED_DB_PATH, partial)
-        partial.replace(copy)
+        _expand(copy)
     return copy
 
 
