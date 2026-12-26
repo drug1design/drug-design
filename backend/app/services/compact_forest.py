@@ -6,9 +6,10 @@ than a 512 MB host has. The compact form stores the same trees as flat arrays in
 an .npz file and walks them with numpy, so predictions are identical and
 scikit-learn is never imported.
 
-Files are written by scripts/compact_baseline_models.py at deploy time. They are
-build artifacts: when one is missing or was made from another version of its
-.joblib bundle, dti_baseline falls back to the .joblib file.
+Files are written by scripts/compact_baseline_models.py and committed, because the
+Vercel deployment ships them without the .joblib bundles or scikit-learn. Run the
+script again after retraining. When a file is missing or was made from another
+version of its .joblib bundle, dti_baseline falls back to the .joblib file.
 """
 from __future__ import annotations
 
@@ -93,16 +94,16 @@ def save_bundle(bundle: dict, source: Path, target: Path) -> None:
         default=lambda item: item.tolist(),  # numpy scalars and arrays
     )
     target.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(target, metadata=np.array(metadata_json), **arrays)
+    np.savez_compressed(target, metadata=np.array(metadata_json), **arrays)
 
 
 def load_bundle(source: Path, target: Path) -> dict | None:
-    """Load a compact bundle, or None when it is absent or out of date."""
+    """Load a compact bundle, or None when it is absent or older than its source."""
     if not target.is_file():
         return None
     with np.load(target, allow_pickle=False) as stored:
         metadata = json.loads(str(stored["metadata"]))
-        if metadata["source_sha256"] != file_sha256(source):
+        if source.is_file() and metadata["source_sha256"] != file_sha256(source):
             return None
         bundle = metadata["bundle"]
         for name in stored.files:

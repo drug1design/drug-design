@@ -1,6 +1,7 @@
 """Write memory-light copies of the served affinity models.
 
-Runs in the Render build (see render.yaml) so the API fits in 512 MB of memory.
+Run it after retraining and commit the result: the Vercel deployment serves these
+files instead of the .joblib bundles.
 Usage, from backend/: python scripts/compact_baseline_models.py
 """
 import sys
@@ -17,7 +18,7 @@ def main() -> None:
     for dataset in ("davis", "kiba", "bindingdb_kd"):
         source = dti_baseline._bundle_path(dataset)
         target = dti_baseline._compact_path(dataset)
-        bundle = dti_baseline._load_joblib_bundle(dataset)
+        bundle = dti_baseline._load_joblib_bundle(dataset, persist_thresholds=False)
         compact_forest.save_bundle(bundle, source, target)
         print(f"{source.name} -> {target.relative_to(BACKEND_ROOT)} ({target.stat().st_size / 1e6:.0f} MB)")
 

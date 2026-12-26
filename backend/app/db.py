@@ -1,8 +1,31 @@
+import os
+import shutil
 import sqlite3
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "data" / "dti.db"
+BUNDLED_DB_PATH = ROOT / "data" / "dti.db"
+
+
+def writable_database_path() -> Path:
+    """Return a database file the API can write accounts and sessions to.
+
+    Vercel serves the code from a read-only disk, so each server instance works on
+    its own temporary copy. Accounts created there last only as long as that
+    instance; the proteins, compounds and activities come from the repository.
+    """
+    if not os.environ.get("VERCEL"):
+        return BUNDLED_DB_PATH
+    copy = Path(tempfile.gettempdir()) / "dti.db"
+    if not copy.exists():
+        partial = copy.with_suffix(f".{os.getpid()}.partial")
+        shutil.copyfile(BUNDLED_DB_PATH, partial)
+        partial.replace(copy)
+    return copy
+
+
+DB_PATH = writable_database_path()
 SCHEMA_PATH = ROOT / "schema.sql"
 
 

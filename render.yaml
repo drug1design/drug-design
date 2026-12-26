@@ -15,8 +15,7 @@ services:
     runtime: python
     rootDir: backend
     plan: free  # free tier: sleeps after 15 min idle, first request then takes ~1 min
-    # The second step repacks the affinity models so they fit in the free plan's 512 MB.
-    buildCommand: pip install -r requirements-deploy.txt && python scripts/compact_baseline_models.py
+    buildCommand: pip install -r requirements-deploy.txt
     startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
