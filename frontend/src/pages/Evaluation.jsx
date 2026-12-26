@@ -157,7 +157,7 @@ function Evaluation() {
               </div>
             )}
             <div className="dd-table-foot">
-              <span>{activityMetrics.model || "Classifier"} on pairs whose active and inactive labels are both measured. These rows train the classifier; the browsable tables stay on the loaded ChEMBL dataset.</span>
+              <span>{activityMetrics.model || "Classifier"} on pairs whose active and inactive labels are both measured. These rows train the classifier, and the measurements behind them are loaded into the target, compound and bioactivity tables, each row labelled with its source.</span>
             </div>
           </section>
         )}

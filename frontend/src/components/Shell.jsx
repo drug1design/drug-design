@@ -42,7 +42,7 @@ function Shell({ page, onNavigate, children }) {
           ))}
         </nav>
         <div className="dd-sidebar-foot">
-          ChEMBL 37 · UniProt · RCSB PDB<br />
+          ChEMBL · DAVIS · BindingDB · KIBA<br />UniProt · RCSB PDB<br />
           Research use only
         </div>
       </aside>
@@ -56,7 +56,7 @@ function Shell({ page, onNavigate, children }) {
         <div className="dd-page">{children}</div>
         <footer className="dd-footer">
           <span>Research use only, not for clinical decisions.</span>
-          <span>Data: ChEMBL 37 · Structures: RCSB PDB</span>
+          <span>Data: ChEMBL · DAVIS · BindingDB · KIBA · Structures: RCSB PDB</span>
         </footer>
       </div>
     </div>

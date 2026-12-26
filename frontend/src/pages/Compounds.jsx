@@ -185,7 +185,7 @@ function Compounds() {
     <>
       <header className="dd-card dd-page-head">
         <h1 className="dd-h1">Compound set</h1>
-        <p className="dd-sub">{formatCount(stats?.compounds)} compounds from the local ChEMBL 37 dataset. Properties below are the fields returned by the compound index.</p>
+        <p className="dd-sub">{formatCount(stats?.compounds)} compounds from the loaded dataset: ChEMBL records plus the compounds measured by DAVIS, BindingDB and KIBA. Properties below are the fields returned by the compound index.</p>
         {statsError && <p className="dd-error" role="alert">{statsError}</p>}
       </header>
 

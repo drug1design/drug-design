@@ -29,6 +29,24 @@ before retraining the activity classifier:
    tried and rejected, so a change to the model should start there.
 4. `python3 scripts/train_tox21_model.py` for the ADMET assay forests.
 
+## The served dataset
+`backend/data/dti.db.gz` is the committed dataset, about 19 MB. The expanded
+database is about 147 MB, which is over GitHub's 100 MB file limit, so it is not
+tracked: `backend/app/db.py` expands it on first use, into `backend/data/dti.db`
+locally and into the instance's temporary disk on Vercel.
+
+To rebuild it from the committed sources:
+
+1. `cd backend && python3 scripts/import_affinity_sources.py`
+   Loads DAVIS, BindingDB_Kd and KIBA from `data/tdc/` into `data/dti.db` beside
+   the ChEMBL rows, writing each row's origin into a `source` column and keying
+   targets by sequence and compounds by canonical SMILES so nothing is
+   duplicated. Target names come from UniProt and are cached in
+   `data/uniprot_target_names.json`, so a rerun needs no network; pass
+   `--offline` to skip UniProt entirely. Takes under a minute.
+2. `python3 -c "import sqlite3; c = sqlite3.connect('data/dti.db'); c.execute('ANALYZE'); c.execute('VACUUM')"`
+3. `gzip -9 -c data/dti.db > data/dti.db.gz` and commit the compressed file.
+
 ## Data
-- Preserve data/dti.db and model artifacts before updates.
+- Preserve data/dti.db.gz and model artifacts before updates.
 - Never present RDKit or docking as available until a real runtime probe passes.
