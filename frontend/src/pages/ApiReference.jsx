@@ -7,6 +7,7 @@ const ENDPOINTS = [
   { path: "/stats", title: "Dataset statistics", description: "Counts from the configured local dataset." },
   { path: "/model/status", title: "Served model status", description: "Availability and evaluation metadata for the active DTI model." },
   { path: "/baseline/status", title: "Baseline model status", description: "Available affinity datasets and benchmark metadata." },
+  { path: "/activity/status", title: "Activity classifier status", description: "Availability and holdout metrics for the measured-label activity classifier." },
   { path: "/proteins?limit=5", title: "Protein targets", description: "First five protein targets and their linked PDB identifiers." },
   { path: "/compounds?limit=5", title: "Compounds", description: "First five compound records with available ChEMBL properties." },
   { path: "/activities?limit=5", title: "Bioactivity records", description: "First five measured activity records." },
