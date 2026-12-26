@@ -164,8 +164,8 @@ class TargetReportingApiTests(unittest.TestCase):
         self.assertEqual(report["target"]["pchembl_compound_count"], counts[2])
         self.assertEqual(report["target"]["pchembl_activity_count"], counts[3])
 
-    def test_tox21_is_disabled_by_default_and_can_be_enabled(self):
-        self.assertFalse(Settings(_env_file=None).ENABLE_TOX21)
+    def test_tox21_is_enabled_by_default_and_can_be_disabled(self):
+        self.assertTrue(Settings(_env_file=None).ENABLE_TOX21)
         with patch.object(main.settings, "ENABLE_TOX21", False):
             self.assertEqual(
                 main.feature_flags(),

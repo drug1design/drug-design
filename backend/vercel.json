@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "app/main.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{tests/**,scripts/**,reports/**,data/admet/**,data/tdc/**,models/research/**,models/*.pt,models/baseline/*.joblib,run.py,app/server.py}"
+    }
+  }
+}

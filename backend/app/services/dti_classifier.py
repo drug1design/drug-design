@@ -66,10 +66,10 @@ def available() -> bool:
     roc_auc = gate_roc_auc()
     if roc_auc is None or float(roc_auc) <= MINIMUM_ROC_AUC:
         return False
-    try:
-        return _bundle().get("model") is not None
-    except (FileNotFoundError, OSError, KeyError, ValueError):
-        return False
+    # Availability is answered from the metrics gate alone: see the same note in
+    # app/services/admet.py. ``classify`` unpickles the model and answers 503 if
+    # the artifact cannot be read.
+    return True
 
 
 def _protein_sequence(value: str) -> str:

@@ -66,10 +66,11 @@ def available() -> bool:
     report = metrics()
     if not report or (report.get("macro_roc_auc") or 0) <= MINIMUM_MACRO_ROC_AUC:
         return False
-    try:
-        return bool(_bundle().get("models"))
-    except (FileNotFoundError, OSError, KeyError, ValueError):
-        return False
+    # The bundle is deliberately not unpickled here. /api/model/status asks this
+    # question on every page load, and on a serverless function reading the
+    # forests costs about 300 MB of memory and a second and a half. ``predict``
+    # loads them and answers 503 if that fails.
+    return True
 
 
 def _features(smiles: str, bundle):

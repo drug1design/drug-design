@@ -1,11 +1,12 @@
-# Backend deployment for Render (https://render.com).
+# Alternative backend deployment for Render (https://render.com). Not in use:
+# Render asks for a bank card even on its free plan, so the backend runs as the
+# Vercel project dti-platform-api, with backend/ as its root directory
+# (see backend/vercel.json).
 #
-# The FastAPI backend cannot run on Vercel: it serves a 28 MB scikit-learn
-# model bundle and reads an 81 MB SQLite file from disk, both of which exceed
-# Vercel's serverless function limits. The frontend goes to Vercel (see
-# frontend/vercel.json) and points at this service through VITE_API_URL.
-#
-# After the first deploy, set CORS_ORIGINS to the deployed frontend's origin.
+# The rewrites in frontend/vercel.json forward /api and /health to the backend.
+# The browser then sees a single origin, which the SameSite=Lax session cookie
+# needs, so VITE_API_URL must stay unset on Vercel. To switch to Render, point
+# those rewrites at the Render address.
 services:
   - type: web
     name: dti-platform-api
@@ -37,5 +38,8 @@ services:
         value: "true"
       - key: RATE_LIMIT_ENABLED
         value: "true"
+      # The Compounds page loads one structure image per row, up to 300 rows.
+      - key: RATE_LIMIT_DEFAULT
+        value: 600/minute
       - key: LOG_LEVEL
         value: INFO
