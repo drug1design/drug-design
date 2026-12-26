@@ -1,4 +1,9 @@
-"""Train and evaluate the Dual-GRU model with a cold-protein holdout.
+"""RETIRED. Train and evaluate the Dual-GRU model with a cold-protein holdout.
+
+Superseded by train_dti_classifier.py. This model scored ROC AUC 0.477 on its
+own holdout, below chance, because its negatives were random unrecorded pairs
+rather than measured inactives. Kept as a research record; its checkpoint is no
+longer shipped and nothing in the API reads it.
 
 Positive labels are ChEMBL pairs with pChEMBL >= 6. Unrecorded pairs are
 sampled as provisional negatives and are not confirmed inactive interactions.

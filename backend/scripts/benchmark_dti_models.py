@@ -1,4 +1,10 @@
-"""Cold-protein benchmark for a hash-feature logistic-regression baseline.
+"""RETIRED. Cold-protein benchmark for a hash-feature logistic-regression baseline.
+
+Superseded by train_dti_classifier.py. This baseline scored ROC AUC 0.464 on
+its own holdout, below chance, for the same reason as the Dual-GRU: random
+unrecorded pairs are not confirmed inactive. Kept as a research record; its
+checkpoint is no longer shipped. classification_metrics() below is still
+imported by other scripts.
 
 Unrecorded compound-protein pairs are provisional negatives, not confirmed
 inactive interactions. This benchmark is exploratory, not clinical validation.

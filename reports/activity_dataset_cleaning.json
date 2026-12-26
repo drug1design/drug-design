@@ -1,0 +1,66 @@
+{
+  "output": "data/processed/activity_dataset.csv",
+  "sources": {
+    "chembl": "backend/data/dti.db activity records, pChEMBL scale",
+    "chembl_api": "backend/data/chembl_api/ pull from the ChEMBL web API, pChEMBL scale, target sequences resolved through UniProt cross references",
+    "davis": "backend/data/tdc/davis.tab, Kd_nM converted to pKd",
+    "bindingdb_kd": "backend/data/tdc/bindingdb_kd.tab, Kd_nM converted to pKd",
+    "kiba": "backend/data/tdc/kiba.tab, KIBA score mapped onto the -log10 molar scale by a calibration fitted on the pairs it shares with the direct sources"
+  },
+  "kiba_calibration": {
+    "status": "calibrated",
+    "fit": "least-squares line from KIBA score to -log10 molar affinity",
+    "slope": 0.9542705647601137,
+    "intercept": -5.678312489970407,
+    "shared_pairs_used": 1962,
+    "rmse_against_direct_measurements": 0.5146209990595882,
+    "spearman_against_direct_measurements": 0.8423377884594452,
+    "label_agreement_with_direct_measurements": 0.965311004784689,
+    "comparable_pairs_for_agreement": 836,
+    "precedence": "KIBA only contributes pairs that no direct source measured; where both exist the direct measurement is kept and the KIBA score is used for calibration only."
+  },
+  "labelling": {
+    "active": "affinity >= 6.0",
+    "inactive": "affinity <= 5.0",
+    "excluded": "5.0 < affinity < 6.0",
+    "censoring_note": "A Kd reported at exactly 10,000 nM is the assays' 'no binding detected' floor and maps to pKd 5.0, so the inactive rule is inclusive at 5.0."
+  },
+  "cleaning": {
+    "records_read": 141831,
+    "bindingdb_kd_rows_read": 52274,
+    "chembl_api_activity_rows_read": 25892,
+    "chembl_api_dropped_unresolved_target": 6256,
+    "chembl_api_rows_usable": 19636,
+    "chembl_api_target_rows_read": 431,
+    "chembl_rows_read": 44149,
+    "davis_rows_read": 25772,
+    "dropped_unscalable_affinity": 2,
+    "duplicate_pair_measurements": 23967,
+    "excluded_ambiguous_band": 94197,
+    "kiba_pairs_already_measured_directly": 1962,
+    "kiba_pairs_contributed": 115695,
+    "kiba_rows_read": 117657,
+    "pairs_whose_label_changed_on_merge": 800,
+    "pairs_after_merge": 139360
+  },
+  "dataset": {
+    "rows": 139360,
+    "positives": 69947,
+    "positive_rate": 0.5019159012629162,
+    "unique_compounds": 54232,
+    "unique_targets": 1658,
+    "rows_per_source": {
+      "bindingdb_kd": 40499,
+      "chembl": 48352,
+      "chembl_api": 13706,
+      "davis": 22803,
+      "kiba": 39984
+    }
+  },
+  "target_census": {
+    "minimum_rows": 30,
+    "minimum_minority_share": 0.15,
+    "targets_total": 1658,
+    "targets_rankable": 394
+  }
+}

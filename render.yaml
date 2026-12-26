@@ -28,10 +28,10 @@ services:
         value: "false"
       - key: API_DOCS_ENABLED
         value: "false"
-      # Leaving Tox21 off keeps torch out of the runtime image; see
-      # backend/requirements-deploy.txt.
+      # The Tox21 assay forests run on scikit-learn and RDKit, which the API
+      # already loads, so the ADMET endpoint no longer needs a torch runtime.
       - key: ENABLE_TOX21
-        value: "false"
+        value: "true"
       - key: SESSION_COOKIE_SECURE
         value: "true"
       - key: TRUST_PROXY_HEADERS

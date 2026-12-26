@@ -197,10 +197,62 @@ class TargetReportingApiTests(unittest.TestCase):
         }
         with patch.object(main.settings, "ENABLE_TOX21", True), patch(
             "app.main.tox21_runtime_available", return_value=True
-        ), patch("run.tox21_response", return_value=expected):
+        ), patch("app.services.admet.predict", return_value=expected):
             result = main.admet(main.AdmetRequest(smiles="CC"))
 
         self.assertEqual(result, expected)
+
+    def test_tox21_serves_every_trained_assay_with_real_weights(self):
+        """The shipped bundle must score each assay it reports a metric for."""
+        from app.services import admet as admet_service
+
+        if not admet_service.available():
+            self.skipTest("No trained Tox21 bundle is present.")
+        with patch.object(main.settings, "ENABLE_TOX21", True):
+            result = main.admet(main.AdmetRequest(smiles="CC(=O)Oc1ccccc1C(=O)O"))
+
+        self.assertTrue(result["available"])
+        reported = {
+            task
+            for task, metrics in (result["metrics"] or {}).get("tasks", {}).items()
+            if metrics.get("roc_auc") is not None
+        }
+        scored = {row["assay"] for row in result["predictions"]}
+        self.assertTrue(reported)
+        self.assertTrue(reported.issubset(scored))
+        for row in result["predictions"]:
+            self.assertGreaterEqual(row["assay_activity_score"], 0.0)
+            self.assertLessEqual(row["assay_activity_score"], 1.0)
+
+    def test_activity_classifier_beats_chance_before_it_is_served(self):
+        """The classifier endpoint must refuse to serve a model at or below chance."""
+        from app.services import dti_classifier
+
+        if not dti_classifier.available():
+            self.skipTest("No trained activity classifier is present.")
+        self.assertGreater(dti_classifier.gate_roc_auc(), 0.5)
+
+        status = main.activity_classifier_status()
+        self.assertTrue(status["available"])
+        self.assertIsNotNone(status["type"])
+
+        with patch("app.services.dti_classifier.available", return_value=False):
+            with self.assertRaises(HTTPException) as raised:
+                main.activity_classify(
+                    main.ActivityClassifyRequest(
+                        target_sequence="M" * 40, smiles=["CC(=O)Oc1ccccc1C(=O)O"]
+                    )
+                )
+        self.assertEqual(raised.exception.status_code, 503)
+
+    def test_model_status_metrics_belong_to_the_served_model(self):
+        """`metrics` must not carry a retired model's numbers."""
+        status = main.model_status()
+        retired = status["retired_models"]
+        self.assertLess(retired["dual_gru_roc_auc"], 0.5)
+        self.assertLess(retired["hashed_ngram_logistic_regression_roc_auc"], 0.5)
+        if status["metrics"] is not None:
+            self.assertEqual(status["metrics"], status["served_model_metrics"])
 
     def test_unknown_target_returns_not_found(self):
         with self.assertRaises(HTTPException) as raised:

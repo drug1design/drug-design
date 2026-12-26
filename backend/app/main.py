@@ -187,6 +187,11 @@ class BaselinePredictRequest(BaseModel):
     smiles: list[str] = Field(min_length=1, max_length=50)
 
 
+class ActivityClassifyRequest(BaseModel):
+    target_sequence: str = Field(min_length=20, max_length=10000)
+    smiles: list[str] = Field(min_length=1, max_length=50)
+
+
 class AdmetRequest(BaseModel):
     smiles: str = Field(min_length=1, max_length=4096)
 
@@ -1104,18 +1109,17 @@ def read_metric(path: Path):
 
 
 def tox21_runtime_available():
+    """Whether the ADMET endpoint can serve.
+
+    The assay forests run on scikit-learn and RDKit, which the API already
+    loads for the affinity models, so there is no deep-learning runtime left to
+    check here.
+    """
     if not settings.ENABLE_TOX21 or not RDKIT_AVAILABLE:
         return False
-    metrics = read_metric(ROOT / "models" / "tox21_metrics.json")
-    if not metrics or metrics.get("macro_roc_auc", 0) <= 0.5:
-        return False
-    if not (ROOT / "models" / "tox21_model.pt").exists():
-        return False
-    try:
-        import torch
-    except (ImportError, OSError):
-        return False
-    return torch is not None
+    from app.services import admet
+
+    return admet.available()
 
 
 @app.get("/api/baseline/status")
@@ -1137,10 +1141,37 @@ def baseline_predict(payload: BaselinePredictRequest):
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+@app.get("/api/activity/status")
+def activity_classifier_status():
+    from app.services import dti_classifier
+
+    return dti_classifier.status()
+
+
+@app.post("/api/activity/classify")
+def activity_classify(payload: ActivityClassifyRequest):
+    from app.services import dti_classifier
+
+    if not dti_classifier.available():
+        raise HTTPException(
+            503,
+            {
+                "error": "unavailable",
+                "detail": "The activity classifier is unavailable or did not beat chance on its holdout.",
+            },
+        )
+    try:
+        return dti_classifier.classify(payload.target_sequence, payload.smiles)
+    except FileNotFoundError as exc:
+        raise HTTPException(503, {"error": "unavailable", "detail": str(exc)}) from exc
+    except ValueError as exc:
+        raise HTTPException(422, {"error": "validation_error", "detail": str(exc)}) from exc
+
+
 @app.get("/api/model/status")
 def model_status():
-    dl = read_metric(ROOT / "models" / "dti_metrics.json")
-    ml = read_metric(ROOT / "models" / "dti_benchmark_metrics.json")
+    from app.services import dti_classifier
+
     served = read_metric(ROOT / "models" / "baseline" / "served_metrics.json")
     tox21 = (
         read_metric(ROOT / "models" / "tox21_metrics.json")
@@ -1169,15 +1200,20 @@ def model_status():
         "per_drug_ci": per_drug_ci,
         "margin": margin,
         "served_model_metrics": served,
-        "dual_gru_metrics": dl,
-        "metrics": dl,
+        # "metrics" used to carry an exploratory Dual-GRU's numbers next to the
+        # RandomForest's name, so a client reading it saw the wrong model's
+        # results. Every metric here now belongs to the model it is nested under.
+        "metrics": served,
         "metrics_caveat": "Not prospective or clinical validation.",
-        "ml_baseline": {
-            "available": bool(ml),
-            "type": "Hashed character n-gram logistic regression" if ml else None,
-            "metrics": ml,
-            "deployment_ready": bool(ml and ml.get("deployment_ready")),
-            "reason": "Cold-protein benchmark is not deployment-ready.",
+        "activity_classifier": dti_classifier.status(),
+        "retired_models": {
+            "note": (
+                "Superseded by activity_classifier. Both scored below chance on their own "
+                "cold-protein holdouts because their negatives were random unrecorded pairs "
+                "rather than measured inactives."
+            ),
+            "dual_gru_roc_auc": 0.4765084342560554,
+            "hashed_ngram_logistic_regression_roc_auc": 0.463630990546701,
         },
         "chemistry_tools": {
             "rdkit_available": rdkit_available,
@@ -1425,10 +1461,16 @@ def admet(payload: AdmetRequest):
             503,
             {"error": "unavailable", "detail": "Tox21 model or runtime dependencies are unavailable."},
         )
+    from app.services import admet as admet_service
+
     try:
-        import run as legacy_runtime
-        result = legacy_runtime.tox21_response(payload.smiles.strip())
-    except (ImportError, OSError, RuntimeError) as exc:
+        result = admet_service.predict(payload.smiles.strip())
+    except ValueError as exc:
+        raise HTTPException(
+            422,
+            {"error": "validation_error", "detail": str(exc)},
+        ) from exc
+    except (FileNotFoundError, OSError, RuntimeError) as exc:
         raise HTTPException(
             503,
             {"error": "unavailable", "detail": f"Unable to run Tox21 inference: {exc}"},
