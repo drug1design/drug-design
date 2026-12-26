@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://dti-platform-api.onrender.com/api/:path*"
+      "destination": "https://dti-platform-api.vercel.app/api/:path*"
     },
     {
       "source": "/health",
-      "destination": "https://dti-platform-api.onrender.com/health"
+      "destination": "https://dti-platform-api.vercel.app/health"
     },
     {
       "source": "/((?!api/).*)",
